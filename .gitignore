@@ -1,0 +1,11 @@
+# Internal working files — must NEVER be published to the public repository or GitHub Pages
+launch/
+qa/
+tests/
+tests.html
+README.md
+*.py
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store

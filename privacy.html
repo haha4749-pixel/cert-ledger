@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy — CertLedger</title>
+<meta name="description" content="CertLedger stores your supplier documents, dates and audit packs in your own browser. No account, no upload, no analytics call in the workspace.">
+<link rel="canonical" href="https://haha4749-pixel.github.io/cert-ledger/privacy.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/app.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/guides.css">
+</head>
+<body class="site">
+
+<header class="sitebar">
+  <div class="inner">
+    <a class="brand" href="index.html"><span class="brand-mark">CL</span> CertLedger</a>
+    <nav>
+      <a href="index.html#pricing" class="hide-sm">Pricing</a>
+      <a href="guides/index.html">Guides</a>
+      <a href="index.html#free-tools" class="hide-sm">Free tools</a>
+      <a class="btn btn-sm btn-primary" href="app.html">Open workspace</a>
+    </nav>
+  </div>
+</header>
+
+<main class="site-wrap doc-wrap doc">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">CertLedger</a><span class="sep">/</span><span>Privacy</span></nav>
+  <div class="guide-head">
+    <div class="eyebrow">Privacy</div>
+    <h1>Your supplier file stays in your browser</h1>
+    <p class="guide-lead">CertLedger is a static web page with no server of its own. There is no account, no sign-in and no upload.</p>
+    <div class="guide-meta"><span>Last updated 18 December 2026</span><span>Written to be read, not skimmed past</span></div>
+  </div>
+
+  <h2>What is stored, and where</h2>
+  <p>Suppliers, document records (dates, references, issuers, file names, links, notes), requirements, audit packs, the change log and settings are saved in your browser's <b>IndexedDB</b> under this site's address. They stay on your device. The app makes no network request when you use the workspace or the two free tools.</p>
+
+  <h2>What is not collected</h2>
+  <ul>
+    <li>No account, email address or password.</li>
+    <li>No payment details and no licence check: there is no checkout in this build, and no server receives a licence key.</li>
+    <li>No analytic script, advertising script or tracking pixel in the workspace or the tools.</li>
+    <li>No original document files. CertLedger stores a file name and an optional link that you type; the PDF itself is not copied into the browser store.</li>
+    <li>No sending of email. Renewal requests are text you copy into your own mail client.</li>
+    <li>No contact form, waitlist form, newsletter or cookie banner, because none of them exist on this site yet.</li>
+  </ul>
+  <p>Nothing you enter is sent to the operator of this site. There is no server-side copy of a workspace, no account that holds it and no way for the operator to read it — which also means the operator cannot restore it for you. Keep the JSON backup.</p>
+
+  <h2>Backups</h2>
+  <p>"Back up (JSON)" creates a file on your computer containing everything listed above. Where you keep that file is up to you. Restoring reads the file locally in the page. The same is true of the CSV exports and the printed audit pack (your browser's print / save-as-PDF dialog).</p>
+
+  <h2>Clearing the data</h2>
+  <p>Settings → "Clear workspace" removes all CertLedger records from this browser. Clearing site data in your browser settings does the same. If you loaded the sample workspace, it is fictional data and can be cleared at any time.</p>
+
+  <h2>Hosting</h2>
+  <p>This site is published on GitHub Pages, a static host. The host receives the usual HTTP request information for the page itself — IP address, browser, time, page address — under that host's own privacy terms. That request information is what any web server sees; it is not combined with anything you type into the workspace, because the workspace data never leaves your browser.</p>
+
+  <h2>Your rights, and how to delete everything</h2>
+  <p>Because the operator holds no record of you, there is nothing to request, correct or export: the record is in your browser and you control it. Deleting everything is Settings → "Clear workspace", or clearing site data for this address in your browser. If a future version collects an email address (for example for a mailing list), this page will state what is collected, why, how long it is kept and how to have it deleted, before that feature is switched on. The operator of this site is <b>Lee Jiyoung</b> (Republic of Korea), and questions about this page can be sent to <b>haha4749@gmail.com</b>.</p>
+
+  <h2>Changes</h2>
+  <p>If a future version adds an optional online feature (for example licence checking or a hosted workspace), it will be named here before it is switched on and will be opt-in. This page describes the build you are looking at now.</p>
+
+  <p class="doc-foot"><a href="index.html">Home</a> · <a href="terms.html">Terms</a> · <a href="refund.html">Refunds</a> · <a href="methodology.html">Rules R1–R10</a></p>
+</main>
+
+<footer class="sitefoot">
+  <div class="site-wrap">
+    <div class="links">
+      <a href="index.html">CertLedger</a>
+      <a href="app.html">Workspace</a>
+      <a href="guides/index.html">Guides</a>
+      <a href="terms.html">Terms</a>
+      <a href="refund.html">Refunds</a>
+    </div>
+    <p>CertLedger records the dates you entered and drafts supplier requests. It does not confirm that a document is genuine and is not regulatory advice.</p>
+    <p>© 2026 CertLedger · Operated by Lee Jiyoung (Republic of Korea) · haha4749@gmail.com</p>
+  </div>
+</footer>
+</body>
+</html>

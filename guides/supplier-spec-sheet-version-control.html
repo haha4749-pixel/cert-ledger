@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supplier Spec Sheet Version Control: Which Revision Did You Approve? — CertLedger Guides</title>
+<meta name="description" content="Spec sheets rarely expire — they get revised. How to track revision, approval date and change notes so the version you approved is the version you can show.">
+<link rel="canonical" href="https://haha4749-pixel.github.io/cert-ledger/guides/supplier-spec-sheet-version-control.html">
+<meta property="og:title" content="Supplier Spec Sheet Version Control: Which Revision Did You Approve?">
+<meta property="og:description" content="Revision beside the date, one line on what changed, and received versus approved: version control for supplier specification sheets.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://haha4749-pixel.github.io/cert-ledger/guides/supplier-spec-sheet-version-control.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/app.css">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/guides.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Supplier Spec Sheet Version Control: Which Revision Did You Approve?","description":"Spec sheets rarely expire — they get revised. How to track revision, approval date and change notes so the version you approved is the version you can show.","datePublished":"2026-12-18","dateModified":"2026-12-18","author":{"@type":"Organization","name":"CertLedger"},"publisher":{"@type":"Organization","name":"CertLedger"},"mainEntityOfPage":"https://haha4749-pixel.github.io/cert-ledger/guides/supplier-spec-sheet-version-control.html"}
+</script>
+</head>
+<body class="site">
+
+<header class="sitebar">
+  <div class="inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">CL</span> CertLedger</a>
+    <nav>
+      <a href="../index.html#how" class="hide-sm">How it works</a>
+      <a href="../index.html#pricing" class="hide-sm">Pricing</a>
+      <a href="index.html">Guides</a>
+      <a href="../index.html#free-tools" class="hide-sm">Free tools</a>
+      <a class="btn btn-sm btn-primary" href="../app.html">Open workspace</a>
+    </nav>
+  </div>
+</header>
+
+<main class="site-wrap doc-wrap doc">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">CertLedger</a><span class="sep">/</span><a href="index.html">Guides</a><span class="sep">/</span><span>Spec versions</span></nav>
+
+  <div class="guide-head">
+    <div class="eyebrow">Guide 14 · Specifications</div>
+    <h1>Supplier Spec Sheet Version Control: Which Revision Did You Approve?</h1>
+    <p class="guide-lead">Certificates expire; spec sheets drift. A supplier revises a specification — a tolerance widens, an allergen statement changes, a packaging format is swapped — and the new PDF lands in someone's inbox with the same filename as the old one. Six months later, during a customer audit, the question is simple and awkward: which revision did you approve, and when? If the answer requires searching email threads, the version control is the problem, not the audit.</p>
+    <div class="guide-meta"><span>Updated 18 December 2026</span><span>8 min read</span><span>Record-keeping guidance, not legal advice</span></div>
+  </div>
+
+  <div class="callout"><b>Decision support, not legal advice.</b> How often a specification must be reviewed is set by your procedure, your customer and the standard you are certified against. Standards references were checked on 18 December 2026; confirm the edition and text you are certified against.</div>
+
+  <div class="toc">
+    <div class="eyebrow">In this guide</div>
+    <ol>
+      <li><a href="#review">Treat revision as the expiry date's cousin</a></li>
+      <li><a href="#change">Record what changed, in one line</a></li>
+      <li><a href="#approval">Approval is a separate fact from receipt</a></li>
+      <li><a href="#sweep">A quarterly sweep</a></li>
+      <li><a href="#standards">What the standards say</a></li>
+      <li><a href="#faq">Questions that come up</a></li>
+    </ol>
+  </div>
+
+  <h2 id="review">Treat revision as the expiry date's cousin</h2>
+  <p>Spec sheets usually have no expiry date, so date-based tracking misses them. Give them a review date instead: the date by which you will ask the supplier whether the current revision still stands. In CertLedger, a spec is a Specification sheet document record: supplier, type, a title naming the product, the revision or version identifier as printed in the reference field, issuer, scope, notes, and a file name or link. The build has no separate review-date or approval-date field. Enter the review date — twelve months out is a common default, sooner where the specification carries safety-relevant fields — in the <b>expiry date</b> field, and write "review date" in the notes or in the document title so nobody reads it as a certificate expiry.</p>
+  <p>When that date approaches, the row flags in the same fixed 30/60/90-day windows as a certificate. The mechanism is identical; only the meaning of the date differs, which is why the label in the notes matters. A row left with no usable date reads No expiry: never counted as current and never in a window. The general routine is in <a href="supplier-questionnaire-spec-sheet-expiry.html">guide 08</a>.</p>
+
+  <h2 id="change">Record what changed, in one line</h2>
+  <p>When a new revision arrives, do not just replace the file. Add a new record, mark the old one superseded, and write one line on what changed in the notes: "Rev 4: moisture max 12% → 13%, allergen statement unchanged." If the supplier did not say what changed, write that too — "supplier did not itemise changes; asked 2026-01-15" is a record, and it prompts the follow-up. The change line is what turns a folder of PDFs into an approval history, and it is the first thing an auditor or a customer technologist will ask about. It also protects you internally: when a production issue traces back to an ingredient, you can see which revision was live at the time.</p>
+  <p>Keeping the old record and marking it superseded is the part that makes this work. Under R4, a superseded record is ignored when the current document is chosen, while it stays visible in the supplier and document history; deleting or overwriting the old row removes the evidence of what you shipped before the change.</p>
+
+  <h2 id="approval">Approval is a separate fact from receipt</h2>
+  <p>Receiving a specification is not approving it. Keep two dates: received, and approved (with the approver's role, not necessarily their name). In this build there is no separate field for either: record them in the notes on the document record — for example "received 2025-11-20; approved QA 2025-12-01" — while the issue date and revision code stay in their own fields. A revision that sat unapproved for four months while goods kept arriving is a finding waiting to happen; a register that shows the gap lets you close it deliberately — approve, reject, or ask for changes — instead of discovering it under audit conditions. This pairs naturally with the fields in <a href="brcgs-supplier-approval-records.html">BRCGS supplier approval records</a> and the pack-building steps in <a href="customer-audit-preparation-checklist.html">customer audit preparation</a>.</p>
+
+  <h2 id="sweep">A quarterly sweep</h2>
+  <p>Each quarter, filter the Documents page to Specification sheet and look at the items in the D-90, D-60, D-30 and Expired windows — the status filter does this, and the dashboard follow-up list collects every non-current required item in one place. Send one combined message per supplier: "Please confirm Rev 4 of the following specs is current, or send the latest revision." CertLedger drafts one request per item; copy them into one email if you want them combined. Most replies are a one-line confirmation, which you record with its date and push the review date forward by editing the expiry date and noting the confirmation. The minority — a new revision, a discontinued grade, a changed allergen statement — are exactly the ones worth catching on your schedule rather than a customer's.</p>
+
+  <h2 id="standards">What the standards say</h2>
+  <ul>
+    <li><b>SQF Food Safety Code: Food Manufacturing, Edition 9, clause 2.3.2.9</b> requires finished product specifications to be documented, current, approved by the site and its customer, and to include, where applicable, microbiological, chemical and physical limits, composition to meet label claims, labelling and packaging requirements, and storage conditions. <b>Clause 2.3.2.10</b> requires specifications for raw materials and packaging to be reviewed as changes occur that impact product safety, with records of reviews maintained. <b>Clause 2.3.4.2</b> lists agreed specifications in the approved supplier programme (checked 18 December 2026). Edition 10 has been published with different numbering — confirm the edition your site is certified against.</li>
+    <li><b>BRCGS Global Standard Food Safety, Issue 9, section 3.5</b> covers supplier and raw material approval and performance monitoring.</li>
+    <li>Annual review is a common practice, not a number these texts state. Your procedure and your customer's specification set the interval; the point is that a review date exists and someone owns it.</li>
+  </ul>
+
+  <h2 id="faq">Questions that come up</h2>
+  <div class="faq">
+    <details open><summary>What if the supplier does not use revision numbers?</summary>
+      <p>Use the issue date as the version identifier in the reference or document title, and record the filename exactly as received. "Spec dated 2025-11-03, received 2025-11-20" is a usable version label.</p></details>
+    <details><summary>Should old revisions be deleted?</summary>
+      <p>No. Mark them superseded and keep them. The history is the evidence that approvals were deliberate.</p></details>
+    <details><summary>How often should specs be reviewed?</summary>
+      <p>Annually is a reasonable default; sooner where the spec carries allergen, microbiological, or labelling-relevant fields, or where the supplier changes process frequently. Your procedure decides.</p></details>
+    <details><summary>Where is the approval date in CertLedger?</summary>
+      <p>There is no separate field in this build — put the received date, the approval date and the approver's role in the notes field on the document record.</p></details>
+    <details><summary>Does CertLedger have a separate review-date field?</summary>
+      <p>No. Enter the review date as the expiry date and write "review date" in the notes or document title so the row is not read as a certificate expiry. The fixed 30/60/90-day windows then flag it.</p></details>
+    <details><summary>Can I see which revision was live at a past date?</summary>
+      <p>Partly — records carry issue dates, expiry dates and notes, and a superseded record keeps its details. The build's change log records edits with timestamps. Keep the received and approval dates in the notes to make the history readable.</p></details>
+  </div>
+
+  <div class="related">
+    <h2>Related guides</h2>
+    <ul>
+      <li><a href="supplier-questionnaire-spec-sheet-expiry.html">Supplier questionnaires and spec sheets expire too</a></li>
+      <li><a href="brcgs-supplier-approval-records.html">Supplier approval records for BRCGS audits</a></li>
+      <li><a href="customer-audit-preparation-checklist.html">Customer audit preparation checklist</a></li>
+      <li><a href="packaging-supplier-document-checklist.html">Packaging supplier documents checklist</a></li>
+      <li><a href="co-packer-supplier-document-checklist.html">Co-packer document checklist</a></li>
+      <li><a href="../tools/supplier-document-expiry-checker.html">Free supplier document expiry checker</a></li>
+      <li><a href="supplier-document-management-spreadsheet-alternative.html">When the supplier document spreadsheet stops working</a></li>
+      <li><a href="supplier-change-notification-records.html">Supplier change notifications: recording what changed</a></li>
+    </ul>
+  </div>
+
+  <div class="cta-card">
+    <h2>Keep the revision and the date in one place</h2>
+    <p>Review-dated documents like spec sheets sit in the same register as expiring certificates, with 30/60/90-day windows and a draft request per non-current item.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="../app.html">Open the workspace</a>
+      <a class="btn" href="../assets/downloads/certledger-register-template.xlsx">Download the register template</a>
+    </div>
+  </div>
+
+  <p class="doc-foot">CertLedger records the dates you entered and drafts supplier requests. It does not confirm that a document is genuine and is not regulatory advice. <a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a> · <a href="../methodology.html">Rules R1–R10</a></p>
+</main>
+
+<footer class="sitefoot">
+  <div class="site-wrap">
+    <div class="links">
+      <a href="../index.html">CertLedger</a>
+      <a href="../app.html">Workspace</a>
+      <a href="../tools/supplier-document-expiry-checker.html">Free expiry checker</a>
+      <a href="../methodology.html">Rules</a>
+      <a href="index.html">Guides</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../terms.html">Terms</a>
+    </div>
+    <p>CertLedger records the dates you entered and drafts supplier requests. It does not confirm that a document is genuine and is not regulatory advice.</p>
+  </div>
+</footer>
+</body>
+</html>

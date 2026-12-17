@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audit Pack Checklist Generator — Supplier documents, held / expired / missing</title>
+<meta name="description" content="Choose the audit type, list your suppliers and the document types you ask for, and print a supplier × document checklist with Held / Expired / Missing boxes. Free and local.">
+<link rel="canonical" href="https://haha4749-pixel.github.io/cert-ledger/tools/audit-pack-checklist.html">
+<meta property="og:title" content="Audit Pack Checklist Generator — CertLedger">
+<meta property="og:description" content="A printable supplier document checklist with Held / Expired / Missing boxes per supplier and document type.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://haha4749-pixel.github.io/cert-ledger/tools/audit-pack-checklist.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/app.css">
+<link rel="stylesheet" href="../assets/css/site.css">
+<style>
+  .tool-page-title { font-size: 1.7rem; margin-bottom: 8px; }
+  .chk-grid { display: grid; grid-template-columns: .9fr 1.2fr; gap: 24px; align-items: start; }
+  @media (max-width: 900px) { .chk-grid { grid-template-columns: 1fr; } }
+  .chk-grid > *, #out, .checklist-doc { min-width: 0; }
+  .chk-table-wrap { width: 100%; }
+  #chk-suppliers { min-height: 130px; font-size: .85rem; }
+  .chk-type-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 12px; margin-bottom: 8px; }
+  @media (max-width: 520px) { .chk-type-grid { grid-template-columns: 1fr; } }
+  .checklist-doc { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 22px 24px; box-shadow: var(--shadow); }
+  .chk-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; border-bottom: 2px solid var(--ink); padding-bottom: 8px; margin-bottom: 10px; }
+  .chk-company { font-size: .86rem; font-weight: 650; color: var(--ink-2); }
+  .chk-head h2 { margin: 2px 0 0; font-size: 1.2rem; }
+  .chk-ref { text-align: right; font-size: .8rem; color: var(--ink-2); white-space: nowrap; }
+  .chk-meta { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: .8rem; color: var(--ink-2); margin-bottom: 12px; }
+  .chk-table { width: 100%; border-collapse: collapse; font-size: .82rem; }
+  .chk-table th, .chk-table td { border: 1px solid #b9c4c7; padding: 5px 7px; text-align: left; vertical-align: top; }
+  .chk-table th { background: #f3f7f8; font-size: .68rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  .chk-table td.box, .chk-table th.boxcol { text-align: center; width: 46px; font-size: 1rem; color: var(--ink-2); }
+  .chk-table td.sup-cell { background: #fafcfc; min-width: 120px; }
+  .chk-table td.note-cell { min-width: 70px; }
+  .chk-foot { margin-top: 10px; font-size: .78rem; color: var(--ink-2); }
+  .chk-foot p { margin: 0 0 10px; }
+  .chk-sign { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; font-size: .8rem; margin: 18px 0 10px; }
+  .chk-disc { color: var(--muted); font-size: .74rem; }
+  @media print {
+    .sitebar, .sitefoot, .no-print { display: none !important; }
+    body.site { background: #fff; }
+    section.band { padding: 0 !important; border: 0 !important; }
+    .site-wrap { max-width: none; padding: 0; }
+    .checklist-doc { border: 0; box-shadow: none; padding: 0; border-radius: 0; }
+    .chk-table { font-size: 8.2pt; }
+    .chk-table tr { break-inside: avoid; }
+    @page { size: A4; margin: 12mm; }
+  }
+  @media (max-width: 640px) { .tool-page-title { font-size: 1.32rem; } .checklist-doc { padding: 14px; } }
+</style>
+</head>
+<body class="site">
+
+<header class="sitebar">
+  <div class="inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">CL</span> CertLedger</a>
+    <nav>
+      <a href="../index.html#how" class="hide-sm">How it works</a>
+      <a href="../guides/index.html" class="hide-sm">Guides</a>
+      <a href="../index.html#free-tools" class="hide-sm">Free tools</a>
+      <a class="btn btn-sm btn-primary" href="../app.html">Open workspace</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="band tight" style="padding-top:34px">
+  <div class="site-wrap">
+    <div class="eyebrow">Free · no account · runs in this page</div>
+    <h1 class="tool-page-title">Audit Pack Checklist Generator</h1>
+    <p class="sec-sub">Pick the audit type, list the suppliers in scope and tick the document types you ask for. Generate a printable checklist with Held / Expired / Missing boxes for every supplier and document type.</p>
+
+    <div class="chk-grid">
+      <div class="card card-pad no-print">
+        <div class="field-row">
+          <label class="field"><span>Audit type</span><select id="chk-kind">
+            <option>Customer audit</option><option>Certification audit</option><option>Internal check</option><option>Other</option>
+          </select></label>
+          <label class="field"><span>Audit date</span><input type="text" id="chk-date" placeholder="YYYY-MM-DD"></label>
+        </div>
+        <div class="field-row">
+          <label class="field"><span>Customer / certification body</span><input type="text" id="chk-body" placeholder="e.g. Nordfood AB"></label>
+          <label class="field"><span>Prepared by</span><input type="text" id="chk-prep" placeholder="Name"></label>
+        </div>
+        <label class="field"><span>Suppliers in scope — one per line</span><textarea id="chk-suppliers" placeholder="Andalusian Grove S.L.&#10;Anatolia Spice Trading"></textarea></label>
+        <div class="eyebrow" style="margin:4px 0 6px">Document types to check</div>
+        <div id="chk-types" class="chk-type-grid"></div>
+        <div class="row" style="margin-bottom:12px">
+          <input type="text" id="chk-add-type" placeholder="Add another document type" style="max-width:230px">
+          <button type="button" class="btn btn-sm" id="chk-add-type-btn">Add type</button>
+        </div>
+        <div class="row">
+          <button type="button" class="btn btn-primary" id="chk-generate">Generate checklist</button>
+          <button type="button" class="btn" id="chk-sample">Load example</button>
+          <button type="button" class="btn" id="chk-print">Print / save as PDF</button>
+        </div>
+        <p class="field-hint">Nothing is uploaded. The checklist is printed from this page; no account is asked for.</p>
+      </div>
+
+      <div id="out">
+        <div class="tool-card">
+          <h3>How to use the checklist</h3>
+          <ul class="small" style="margin:8px 0 0;padding-left:18px;color:var(--ink-2);display:grid;gap:5px">
+            <li>One row per supplier and document type.</li>
+            <li>Tick <b>Held</b>, <b>Expired</b> or <b>Missing</b> after you check the file.</li>
+            <li>Put the file location or follow-up date in <b>Notes</b>.</li>
+            <li>Print it (Ctrl/Cmd + P) for the audit folder.</li>
+          </ul>
+          <p class="small muted" style="margin:10px 0 0">The checklist is blank on purpose: it records what you find. To see the windows filled in from your dates, use the <a href="../app.html">workspace</a>.</p>
+          <p class="small muted" style="margin:8px 0 0">If a document type does not apply to a supplier, write N/A in Notes and leave the boxes empty — an empty box is not a missing document. What you do about a gap is your procedure's call, not the tool's.</p>
+          <p class="small muted" style="margin:8px 0 0">To fill the sheet from saved dates instead of checking by hand, use the free <a href="../assets/downloads/certledger-register-template.xlsx">register template (xlsx)</a> or the <a href="../app.html">workspace</a>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="sitefoot">
+  <div class="site-wrap">
+    <div class="links">
+      <a href="../index.html">CertLedger</a>
+      <a href="../app.html">Workspace</a>
+      <a href="../guides/index.html">Guides</a>
+      <a href="../methodology.html">Rules</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../terms.html">Terms</a>
+      <a href="../refund.html">Refunds</a>
+    </div>
+    <p>The checklist records what you found. It does not verify that a document is genuine and is not regulatory advice.</p>
+  </div>
+</footer>
+</main>
+
+<script src="checklist.js"></script>
+</body>
+</html>

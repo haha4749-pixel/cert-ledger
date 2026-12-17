@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When the Supplier Document Spreadsheet Stops Working — CertLedger Guides</title>
+<meta name="description" content="Signs a supplier document spreadsheet has outgrown itself — mixed date formats, no owner column, silent expiries — and what to move to.">
+<link rel="canonical" href="https://haha4749-pixel.github.io/cert-ledger/guides/supplier-document-management-spreadsheet-alternative.html">
+<meta property="og:title" content="When the Supplier Document Spreadsheet Stops Working">
+<meta property="og:description" content="The signs a supplier document spreadsheet has outgrown itself, the quick fixes, and what still fails.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://haha4749-pixel.github.io/cert-ledger/guides/supplier-document-management-spreadsheet-alternative.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/app.css">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/guides.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"When the Supplier Document Spreadsheet Stops Working","description":"Signs a supplier document spreadsheet has outgrown itself — mixed date formats, no owner column, silent expiries — and what to move to.","datePublished":"2026-12-18","dateModified":"2026-12-18","author":{"@type":"Organization","name":"CertLedger"},"publisher":{"@type":"Organization","name":"CertLedger"},"mainEntityOfPage":"https://haha4749-pixel.github.io/cert-ledger/guides/supplier-document-management-spreadsheet-alternative.html"}
+</script>
+</head>
+<body class="site">
+
+<header class="sitebar">
+  <div class="inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">CL</span> CertLedger</a>
+    <nav>
+      <a href="../index.html#how" class="hide-sm">How it works</a>
+      <a href="../index.html#pricing" class="hide-sm">Pricing</a>
+      <a href="index.html">Guides</a>
+      <a href="../tools/supplier-document-expiry-checker.html" class="hide-sm">Free checker</a>
+      <a class="btn btn-sm btn-primary" href="../app.html">Open workspace</a>
+    </nav>
+  </div>
+</header>
+
+<main class="site-wrap doc-wrap doc">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">CertLedger</a><span class="sep">/</span><a href="index.html">Guides</a><span class="sep">/</span><span>Spreadsheet alternative</span></nav>
+
+  <div class="guide-head">
+    <div class="eyebrow">Guide 05 · Tools</div>
+    <h1>When the Supplier Document Spreadsheet Stops Working</h1>
+    <p class="guide-lead">A spreadsheet is the right place to start a supplier document register. It is the wrong place to end up when three people edit it, dates arrive in four formats and an audit needs a pack produced from it. Here is how to tell which one you are in.</p>
+    <div class="guide-meta"><span>Updated 18 December 2026</span><span>7 min read</span><span>Record-keeping guidance, not legal advice</span></div>
+  </div>
+
+  <div class="callout"><b>Not anti-spreadsheet.</b> For a short list that one person owns, a well-built sheet with data validation is often enough. This guide is about the point where the sheet keeps failing in the same ways, and what to change besides adding another colour.</div>
+
+  <div class="toc">
+    <div class="eyebrow">In this guide</div>
+    <ol>
+      <li><a href="#signs">Five signs the sheet has outgrown itself</a></li>
+      <li><a href="#fixes">Quick repairs that buy time — and what they do not fix</a></li>
+      <li><a href="#what">What a different tool has to do</a></li>
+      <li><a href="#move">Moving the list: order of work</a></li>
+      <li><a href="#faq">Questions that come up</a></li>
+    </ol>
+  </div>
+
+  <h2 id="signs">Five signs the sheet has outgrown itself</h2>
+  <ol>
+    <li><b>The same supplier appears on several rows and nobody agrees which is current.</b> A new certificate is pasted below the old one; both have the same supplier and type. When you filter the column, two rows answer.</li>
+    <li><b>Dates are mixed between real dates and text.</b> One cell has <span class="mono">2027-01-05</span>, another has <span class="mono">5/1/2027</span>, another <span class="mono">Jan-27</span>. A days-to-expiry formula silently returns a wrong number or an error, and the error gets coloured over.</li>
+    <li><b>Blank expiry cells read as fine.</b> A required document that was never received has no expiry date, so no colour appears and the gap survives to audit day.</li>
+    <li><b>Two or more people touch it and the owner column is gone or stale.</b> When someone changes role, there is no way to see which rows they were chasing.</li>
+    <li><b>The audit pack is rebuilt by hand every time.</b> Copy, retype, sort, print. The copy is now a second version of the register, and the two disagree the moment a document arrives.</li>
+  </ol>
+
+  <h2 id="fixes">Quick repairs that buy time — and what they do not fix</h2>
+  <table>
+    <thead><tr><th>Sign</th><th>Quick repair in a spreadsheet</th><th>What still fails</th></tr></thead>
+    <tbody>
+      <tr><td>Mixed date formats</td><td>Data validation on the expiry column (date only), ISO format <span class="mono">YYYY-MM-DD</span></td><td>Pasted values bypass validation unless you re-check; pasted text dates stay text</td></tr>
+      <tr><td>Blank reads as fine</td><td>Conditional formatting: grey fill when the expiry cell is empty</td><td>Formatting does not follow new rows reliably, and "undated" and "missing" look the same</td></tr>
+      <tr><td>No current flag</td><td>A "status" column with a dropdown (active / superseded)</td><td>Formulas have to be rewritten to ignore superseded rows; easy to forget one</td></tr>
+      <tr><td>No windows</td><td>Days-to-expiry formula <span class="mono">=expiry - TODAY()</span> plus colour bands at 30/60/90</td><td>The sheet shows numbers; it does not tell you what to do or who was already chased</td></tr>
+      <tr><td>No owner</td><td>Add owner and contact columns</td><td>Still relies on people filling them in; no log of changes</td></tr>
+      <tr><td>Audit pack by hand</td><td>A pivot table filtered to non-current items</td><td>The pack still has to be typeset and dated; it is a copy, not generated from the source</td></tr>
+    </tbody>
+  </table>
+  <p>If two or three of these repairs are all it takes, keep the sheet. The tipping point is usually the combination: more than one editor, several documents per supplier, and an audit that wants a pack.</p>
+
+  <h2 id="what">What a different tool has to do</h2>
+  <p>The replacement does not need to be a supplier approval suite. For this job, it needs to do these things and stop:</p>
+  <ul>
+    <li><b>One row per supplier and document type</b>, with <b>requirements set per supplier</b> — so a missing required document is visibly Missing, not blank.</li>
+    <li><b>A fixed rule for the current document</b>: the active record with the latest expiry counts; superseded records stay as history and are ignored.</li>
+    <li><b>A fixed expiry calculation</b>: expiry entered, or issue date + validity in months with the result marked as calculated; an impossible date is an error, not a guess.</li>
+    <li><b>Fixed windows</b> (Expired, D-30, D-60, D-90, Current) with boundaries written down so two people count the same way.</li>
+    <li><b>An audit pack generated from the register</b>, with the generated date, the scope and the follow-up list on it.</li>
+    <li><b>A renewal draft per non-current item</b> — text to copy, not an automated email.</li>
+    <li><b>A local change log and a full backup</b>: who changed which date and when; one file to move the workspace to another machine.</li>
+    <li><b>No upload required.</b> A register of supplier names, dates and file paths is commercially sensitive; it does not need to sit on somebody else's server to be useful.</li>
+  </ul>
+  <p>CertLedger is built to exactly that list — and nothing on the list is a quality management system. If you need supplier risk scoring, questionnaires or approval workflows, that is a different category of tool (and a different price band).</p>
+
+  <h2 id="move">Moving the list: order of work</h2>
+  <ol>
+    <li><b>Clean the supplier list first.</b> One row per legal name and site. Fix duplicates before anything else.</li>
+    <li><b>Fix the document types.</b> Use a short list you can filter on: GFSI certificate, ISO 22000, halal, kosher, organic, COI, specification, allergen declaration, business licence, food-contact declaration.</li>
+    <li><b>Write down which type each supplier owes you.</b> This is the requirements grid; it takes ten minutes and catches documents you were never sent.</li>
+    <li><b>Move the documents with dates.</b> Where two records exist for one supplier and type, keep the newer one active and mark the older superseded. Where a sheet has no expiry but has an issue date and validity, enter both.</li>
+    <li><b>Look at the windows before the first audit.</b> The follow-up list is the to-do list for the next two weeks.</li>
+    <li><b>Back up and set a weekly slot.</b> Fifteen minutes on Monday beats any reminder system, because the point is the habit.</li>
+  </ol>
+
+  <h2 id="faq">Questions that come up</h2>
+  <div class="faq">
+    <details open><summary>Can I import my existing spreadsheet?</summary>
+      <p>CertLedger has no spreadsheet importer in this build. The free expiry checker reads pasted rows and shows which dates it can read; the workspace records are then typed or pasted in field by field. For a 40-document list that is usually an hour.</p></details>
+    <details><summary>What if I only have ten documents?</summary>
+      <p>Keep the spreadsheet with real date formatting and a days-to-expiry column. Come back when a second person touches it or an audit pack has to be produced from it.</p></details>
+    <details><summary>Is a cloud document store enough?</summary>
+      <p>A shared folder solves where the files live. It does not solve which record is current, when it expires, or what the audit pack should say. You can keep the originals in the shared folder and the register elsewhere; CertLedger records the file name and link only.</p></details>
+    <details><summary>What about email reminders?</summary>
+      <p>CertLedger does not send email in this build. It flags the windows and writes the request for you to copy; sending stays with you, from your own address.</p></details>
+  </div>
+
+  <div class="related">
+    <h2>Related guides</h2>
+    <ul>
+      <li><a href="supplier-certificate-expiry-tracking.html">Supplier certificate expiry tracking</a></li>
+      <li><a href="audit-document-checklist-suppliers.html">Audit document checklist</a></li>
+      <li><a href="customer-audit-preparation-checklist.html">Customer audit preparation checklist</a></li>
+      <li><a href="../tools/supplier-document-expiry-checker.html">Free supplier document expiry checker</a></li>
+      <li><a href="supplier-questionnaire-spec-sheet-expiry.html">Supplier questionnaires and spec sheets expire too</a></li>
+      <li><a href="../compare/certledger-vs-spreadsheet.html">Spreadsheet vs. a purpose-built register (comparison)</a></li>
+    </ul>
+  </div>
+
+  <div class="cta-card">
+    <h2>Test your list before you move it</h2>
+    <p>Paste supplier, document and expiry date into the free checker. If the bands and the unreadable rows are useful, the sample workspace shows what the full register does — or start from the free spreadsheet template, which keeps the windows and adds the calculation.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="../tools/supplier-document-expiry-checker.html">Check my expiry list — free</a>
+      <a class="btn" href="../assets/downloads/certledger-register-template.xlsx">Download the register template</a>
+    </div>
+  </div>
+
+  <p class="doc-foot">CertLedger records the dates you entered and drafts supplier requests. It does not confirm that a document is genuine and is not regulatory advice. <a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a> · <a href="../refund.html">Refunds</a> · <a href="../methodology.html">Rules R1–R10</a></p>
+</main>
+
+<footer class="sitefoot">
+  <div class="site-wrap">
+    <div class="links">
+      <a href="../index.html">CertLedger</a>
+      <a href="../app.html">Workspace</a>
+      <a href="../tools/supplier-document-expiry-checker.html">Free expiry checker</a>
+      <a href="../methodology.html">Rules</a>
+      <a href="index.html">Guides</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../terms.html">Terms</a>
+    </div>
+    <p>CertLedger records the dates you entered and drafts supplier requests. It does not confirm that a document is genuine and is not regulatory advice.</p>
+  </div>
+</footer>
+</body>
+</html>

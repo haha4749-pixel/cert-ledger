@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rules R1–R10 — CertLedger</title>
+<meta name="description" content="How CertLedger turns document dates into status: fixed 30/60/90-day windows, issue-date calculation, superseded records, missing required types, audit pack classification and the wording scan.">
+<link rel="canonical" href="https://haha4749-pixel.github.io/cert-ledger/methodology.html">
+<meta property="og:title" content="Rules R1–R10 — CertLedger">
+<meta property="og:description" content="The ten rules behind every status in CertLedger, rendered from the same text the engine runs on.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://haha4749-pixel.github.io/cert-ledger/methodology.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/app.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/guides.css">
+</head>
+<body class="site">
+
+<header class="sitebar">
+  <div class="inner">
+    <a class="brand" href="index.html"><span class="brand-mark">CL</span> CertLedger</a>
+    <nav>
+      <a href="index.html#how" class="hide-sm">How it works</a>
+      <a href="index.html#pricing" class="hide-sm">Pricing</a>
+      <a href="guides/index.html">Guides</a>
+      <a href="index.html#free-tools" class="hide-sm">Free tools</a>
+      <a class="btn btn-sm btn-primary" href="app.html">Open workspace</a>
+    </nav>
+  </div>
+</header>
+
+<main class="site-wrap doc-wrap doc">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">CertLedger</a><span class="sep">/</span><span>Rules and method</span></nav>
+
+  <div class="guide-head">
+    <div class="eyebrow">Rules and method</div>
+    <h1>R1–R10: how a date becomes a status</h1>
+    <p class="guide-lead">Every cell on the matrix, every line of the audit pack and every draft comes from these ten rules. The text below is rendered from the same rule list the engine ships, so the screen and the calculation cannot drift apart.</p>
+    <div class="guide-meta"><span>Version 1.0.0</span><span>Updated 18 December 2026</span><span>Deterministic rules, no AI model</span></div>
+  </div>
+
+  <div class="callout"><b>What this is not.</b> CertLedger records the dates you entered and drafts supplier requests. It does not confirm that a document is genuine, does not interpret standards and is not regulatory advice. The follow-up decision remains with your quality team.</div>
+
+  <h2>The ten rules</h2>
+  <div id="rules"></div>
+
+  <h2>Statuses and windows</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Status</th><th>Days to expiry</th><th>Counted as held on file?</th></tr></thead>
+    <tbody>
+      <tr><td><span class="chip v-current">Current</span></td><td class="n">91 or more</td><td>Yes</td></tr>
+      <tr><td><span class="chip v-d90">D-90</span></td><td class="n">61 to 90</td><td>Yes, with a renewal window open</td></tr>
+      <tr><td><span class="chip v-d60">D-60</span></td><td class="n">31 to 60</td><td>Yes, with a renewal window open</td></tr>
+      <tr><td><span class="chip v-d30">D-30</span></td><td class="n">0 to 30 (day 0 = expires today)</td><td>Yes, with a renewal window open</td></tr>
+      <tr><td><span class="chip v-expired">Expired</span></td><td class="n">below 0</td><td>No — follow-up</td></tr>
+      <tr><td><span class="chip v-missing">Missing</span></td><td class="n">no document on file</td><td>No — follow-up</td></tr>
+      <tr><td><span class="chip v-noexpiry">No expiry</span></td><td class="n">no date and no issue date + validity</td><td>No — follow-up</td></tr>
+      <tr><td><span class="chip v-dateerr">Date error</span></td><td class="n">not a real date, or expiry before issue</td><td>No — follow-up</td></tr>
+      <tr><td><span class="chip v-superseded">Superseded</span></td><td class="n">record marked as replaced</td><td>No — kept as history and ignored</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>How the audit pack classifies required items</h2>
+  <p>An audit pack takes the suppliers in scope and, for each one, every required document type. Each item is evaluated as above. The summary counts Required items, Current, Due (D-90 + D-60 + D-30), Expired, Missing, No expiry and Date error. Only <b>Current</b> counts as held on file in the coverage figure. Every item that is not Current goes into the follow-up list with the action spelled out.</p>
+
+  <h2>Working example (sample workspace, 18 December 2026)</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Case</th><th>Record</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>Expiry passed</td><td>GFSI certificate, expiry 2026-12-06</td><td><span class="chip v-expired">Expired 12 d ago</span></td></tr>
+      <tr><td>Inside 30 days</td><td>Halal certificate, expiry 2027-01-05</td><td><span class="chip v-d30">D-30 · 18 d</span></td></tr>
+      <tr><td>Exactly at the boundary</td><td>30 days left, 31 days left</td><td>D-30, then D-60 (R3)</td></tr>
+      <tr><td>No expiry printed</td><td>Specification sheet, issued 2026-06-01, validity 12 months</td><td><span class="chip v-current">Current</span> — calculated 2027-06-01</td></tr>
+      <tr><td>No date at all</td><td>Specification sheet, no issue date, no validity</td><td><span class="chip v-noexpiry">No expiry</span></td></tr>
+      <tr><td>Impossible dates</td><td>Business licence, issued 2026-05-01, expiry 2026-04-30</td><td><span class="chip v-dateerr">Date error</span></td></tr>
+      <tr><td>Old certificate</td><td>Issue 8 certificate marked superseded, Issue 9 on file</td><td><span class="chip v-current">Current</span> (Issue 9; old ignored)</td></tr>
+      <tr><td>Required and not received</td><td>Allergen declaration required, no document</td><td><span class="chip v-missing">Missing</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>What the wording scan refuses</h2>
+  <p>Printed documents, audit packs and renewal drafts are scanned for words that turn a record into a promise: compliant, compliance, guarantee, guaranteed, certified, certifies, audit-proof, world-class, best-in-class, seamless, effortless, leverage, unlock, empower. The engine's own tests check that the sample audit pack and all sample drafts come back clean.</p>
+
+  <div class="related">
+    <h2>Related</h2>
+    <ul>
+      <li><a href="index.html#how">How it works</a></li>
+      <li><a href="guides/index.html">Guides</a></li>
+      <li><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></li>
+    </ul>
+  </div>
+
+  <p class="doc-foot">CertLedger records the dates you entered and drafts supplier requests. It does not confirm that a document is genuine and is not regulatory advice. <a href="index.html">Home</a> · <a href="app.html">Workspace</a></p>
+</main>
+
+<footer class="sitefoot">
+  <div class="site-wrap">
+    <div class="links">
+      <a href="index.html">CertLedger</a>
+      <a href="app.html">Workspace</a>
+      <a href="guides/index.html">Guides</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </div>
+    <p>CertLedger records the dates you entered and drafts supplier requests. It does not confirm that a document is genuine and is not regulatory advice.</p>
+  </div>
+</footer>
+
+<script src="assets/js/engine.js"></script>
+<script>
+(function () {
+  var E = window.CL.Engine;
+  var out = document.getElementById('rules');
+  out.innerHTML = E.RULES.map(function (r) {
+    return '<div class="example"><div class="label">' + r.id + ' — ' + r.title + '</div><p>' + r.text + '</p></div>';
+  }).join('');
+})();
+</script>
+</body>
+</html>

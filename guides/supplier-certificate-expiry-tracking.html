@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supplier Certificate Expiry Tracking Without the Monday Spreadsheet — CertLedger Guides</title>
+<meta name="description" content="How small QA teams track supplier certificate expiry dates, renewal windows and owners — and where a plain spreadsheet starts to break.">
+<link rel="canonical" href="https://haha4749-pixel.github.io/cert-ledger/guides/supplier-certificate-expiry-tracking.html">
+<meta property="og:title" content="Supplier Certificate Expiry Tracking Without the Monday Spreadsheet">
+<meta property="og:description" content="The supplier × document × expiry × owner unit, the 90/60/30 windows, and the fields worth recording.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://haha4749-pixel.github.io/cert-ledger/guides/supplier-certificate-expiry-tracking.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/app.css">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/guides.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Supplier Certificate Expiry Tracking Without the Monday Spreadsheet","description":"How small QA teams track supplier certificate expiry dates, renewal windows and owners — and where a plain spreadsheet starts to break.","datePublished":"2026-12-18","dateModified":"2026-12-18","author":{"@type":"Organization","name":"CertLedger"},"publisher":{"@type":"Organization","name":"CertLedger"},"mainEntityOfPage":"https://haha4749-pixel.github.io/cert-ledger/guides/supplier-certificate-expiry-tracking.html"}
+</script>
+</head>
+<body class="site">
+
+<header class="sitebar">
+  <div class="inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">CL</span> CertLedger</a>
+    <nav>
+      <a href="../index.html#how" class="hide-sm">How it works</a>
+      <a href="../index.html#pricing" class="hide-sm">Pricing</a>
+      <a href="index.html">Guides</a>
+      <a href="../tools/supplier-document-expiry-checker.html" class="hide-sm">Free checker</a>
+      <a class="btn btn-sm btn-primary" href="../app.html">Open workspace</a>
+    </nav>
+  </div>
+</header>
+
+<main class="site-wrap doc-wrap doc">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">CertLedger</a><span class="sep">/</span><a href="index.html">Guides</a><span class="sep">/</span><span>Expiry tracking</span></nav>
+
+  <div class="guide-head">
+    <div class="eyebrow">Guide 01 · Tracking</div>
+    <h1>Supplier Certificate Expiry Tracking Without the Monday Spreadsheet</h1>
+    <p class="guide-lead">Expiry tracking is not a list of dates. It is a weekly routine built on four things: the supplier, the document type, the expiry date and the person who chases it. Get that unit right and the 90/60/30-day windows set themselves.</p>
+    <div class="guide-meta"><span>Updated 18 December 2026</span><span>7 min read</span><span>Record-keeping guidance, not legal advice</span></div>
+  </div>
+
+  <div class="callout"><b>Decision support, not legal advice.</b> This guide describes how an expiry register is kept. Which documents your standard or customer requires, and how long you allow for renewal, remain your procedure's call.</div>
+
+  <div class="toc">
+    <div class="eyebrow">In this guide</div>
+    <ol>
+      <li><a href="#unit">The unit of tracking: one row per supplier and document type</a></li>
+      <li><a href="#fields">The fields worth recording</a></li>
+      <li><a href="#windows">Why 90, 60 and 30 days</a></li>
+      <li><a href="#breaks">Where a spreadsheet starts to break</a></li>
+      <li><a href="#routine">A 15-minute Monday routine</a></li>
+      <li><a href="#faq">Questions that come up</a></li>
+    </ol>
+  </div>
+
+  <h2 id="unit">The unit of tracking: one row per supplier and document type</h2>
+  <p>The most common structural mistake in a supplier document sheet is one row per supplier. A supplier with a GFSI certificate, an allergen declaration, a specification and a certificate of insurance has four documents that expire on four different dates and get chased at four different times. If they share a row, three of them hide behind whichever date was typed in the expiry column.</p>
+  <p>So the unit is a <b>supplier and a document type</b>, and each unit carries its own expiry date. One supplier can then have as many rows as it has documents.</p>
+  <p>Two related distinctions matter:</p>
+  <ul>
+    <li><b>Required versus optional.</b> The same document type can be required from one supplier and irrelevant for another. A packaging supplier owes you a food-contact declaration; a spice supplier does not. Mark requirements per supplier so that a missing document shows up as missing rather than as an empty cell nobody reads.</li>
+    <li><b>Current versus history.</b> A supplier may send you the 2026 certificate while the 2025 one is still on file. Keep the old one as history, but only one record per supplier and type should count as current: the active one with the latest expiry date.</li>
+  </ul>
+  <p>The standard wording supports this structure without prescribing a template. The SQF Food Safety Code: Food Manufacturing, Edition 9, clause 2.3.4.1 (Approved Supplier Program) says a current record of approved suppliers, receiving inspections and supplier audits shall be maintained (text checked 18 December 2026 against the published code; confirm against the edition your site is certified to — Edition 10 has been published and clause numbering can differ). BRCGS Global Standard Food Safety, Issue 9, section 3.5 covers supplier and raw material approval and performance monitoring; the approval method has to be proportionate to the risk. Neither scheme tells you which spreadsheet column to use. They both expect the record to be current.</p>
+
+  <h2 id="fields">The fields worth recording</h2>
+  <p>Keep each row small but complete. These are the fields that actually get looked at during an audit or a chase:</p>
+  <table>
+    <thead><tr><th>Field</th><th>Why it earns its place</th></tr></thead>
+    <tbody>
+      <tr><td><b>Supplier</b> (legal name, site)</td><td>Auditors cross-check the approved supplier list. Two sites of one company can hold separate certificates.</td></tr>
+      <tr><td><b>Document type</b></td><td>Use a fixed list, not free text. Otherwise "Halal", "halal cert" and "HC" cannot be filtered together.</td></tr>
+      <tr><td><b>Reference / certificate number</b></td><td>Lets you trace the file back if the folder path or link changes.</td></tr>
+      <tr><td><b>Issuer / certifying body</b></td><td>An auditor asking who issued it should not have to open the PDF.</td></tr>
+      <tr><td><b>Issue date</b></td><td>Needed when a document prints no expiry date and validity runs from issue.</td></tr>
+      <tr><td><b>Expiry date</b></td><td>The date that drives every window. Keep it as a real date, never text.</td></tr>
+      <tr><td><b>Scope / sites covered</b></td><td>A certificate can be valid for one site or one product range and silent about another. Record what it covers.</td></tr>
+      <tr><td><b>File name or link</b></td><td>Where the document sits. The register records the location; the file stays in your document store.</td></tr>
+      <tr><td><b>Contact for renewal</b></td><td>A named person at the supplier, not a sales inbox. This column decays fastest — check it when you chase.</td></tr>
+      <tr><td><b>Owner (yours)</b></td><td>Who is responsible this month. Add it when more than one person touches the file.</td></tr>
+    </tbody>
+  </table>
+  <p>One rule sits above all the fields: <b>a blank expiry date is not "no expiry"</b>. If the document prints an issue date and a validity period (for example 12 months from issue), enter the issue date and the validity and let the expiry be calculated. If the sheet carries no date at all, the record is incomplete and should read as undated — not as current.</p>
+
+  <h2 id="windows">Why 90, 60 and 30 days</h2>
+  <p>The window sets when the request goes out, and different documents need different runway. A third-party certification audit has to be booked and conducted before the certificate lapses, so 90 days is not early. An allergen declaration is a signature and a return email; 30 days is generous.</p>
+  <table>
+    <thead><tr><th>Window</th><th>What it means</th><th>What you do that week</th></tr></thead>
+    <tbody>
+      <tr><td class="n">D-90</td><td>61–90 days to expiry</td><td>First nudge to the supplier contact. Ask when the renewal audit is booked, and confirm the new certificate will cover the same scope.</td></tr>
+      <tr><td class="n">D-60</td><td>31–60 days to expiry</td><td>Second request. If the reply is "in progress", note the expected issue date in the record.</td></tr>
+      <tr><td class="n">D-30</td><td>0–30 days to expiry</td><td>Escalate: named QA contact or account manager. Start planning replacement sourcing if the document might not arrive in time.</td></tr>
+      <tr><td class="n">Expired</td><td>The expiry date has passed</td><td>The item is on the follow-up list. Your procedure decides whether the supplier can continue to be used in the meantime.</td></tr>
+    </tbody>
+  </table>
+  <p>Two boundaries are worth fixing in writing so two people do not count differently: the expiry date itself is day 0 and is still in date that day; and a boundary belongs to the nearer window (31 days is D-60, not D-90). The CertLedger workspace applies exactly these rules (R2 and R3 on its <a href="../methodology.html">rules page</a>).</p>
+
+  <h2 id="breaks">Where a spreadsheet starts to break</h2>
+  <p>A spreadsheet is a fine place to start, and for a dozen documents it is often enough. The failures below are predictable, and each is a sign the sheet has outgrown itself rather than a sign the person was careless:</p>
+  <ul>
+    <li><b>Mixed date formats.</b> <span class="mono">01/02/2027</span> is 1 February to one reader and 2 January to another. Once one date is stored as text, the days-to-expiry formula either errors or returns plausible nonsense.</li>
+    <li><b>Blank reads as valid.</b> An empty expiry cell is not green and not red — it disappears. A missing certificate is the same problem as an expired one and deserves the same visibility.</li>
+    <li><b>No "current" flag.</b> The new certificate gets pasted below the old one and two rows claim the same supplier and type. Which one counts?</li>
+    <li><b>No owner column.</b> When the person who kept the sheet changes teams, nobody knows whose job the Monday check was.</li>
+    <li><b>No windows, only dates.</b> A date column you have to read one line at a time does not tell you what to do this week. Conditional formatting helps until somebody adds a row outside the formatted range.</li>
+    <li><b>The audit pack is rebuilt by hand.</b> The week before an audit, the list is copied into a fresh document, retyped and re-sorted — and that copy is the one that drifts from the source.</li>
+    <li><b>No record of changes.</b> "I'm sure the expiry used to be March" cannot be answered when nobody wrote down who changed the date and when.</li>
+  </ul>
+  <p>None of these needs a big system to fix. They need a structure that cannot silently treat a blank as current, and a view that groups by window.</p>
+
+  <h2 id="routine">A 15-minute Monday routine</h2>
+  <ol>
+    <li><b>Open the window view.</b> Look at Expired and D-30 first. Everything in those two bands has a move to make today.</li>
+    <li><b>Send or copy the renewal drafts</b> for anything in D-90, D-60 or D-30 that has not been chased this month. The draft names the supplier contact, the document, the reference and the expiry date so the request cannot be misread.</li>
+    <li><b>Record what came back.</b> New document → enter the new expiry and mark the old record superseded so it stops counting. Reply "in progress" → note the expected date.</li>
+    <li><b>Check the missing list.</b> A required document with no record at all is not a gap for next month.</li>
+  </ol>
+  <p>That is the whole routine. The point of tracking is not the register; it is that no supplier document reaches its expiry date without somebody having asked for the renewal months earlier.</p>
+
+  <h2 id="faq">Questions that come up</h2>
+  <div class="faq">
+    <details open><summary>How many suppliers before a spreadsheet is not enough?</summary>
+      <p>There is no clean number. The question is whether more than one person updates it, whether documents of the same type overlap (old and new), and whether an audit needs a pack produced from it. A list where any of those is true usually needs a structure with current records and windows.</p></details>
+    <details><summary>Should I record the expiry date on an issue-date-only certificate myself?</summary>
+      <p>Yes, if the validity period is stated on the document or in the issuing rule you are following. Record the issue date and the validity period, and label the resulting date as calculated so anybody reading the row knows where it came from. If the validity period is not stated, leave the record undated and ask the issuer.</p></details>
+    <details><summary>What if a supplier sends a certificate for a different site or product range?</summary>
+      <p>Record the scope on the document row. A valid certificate that does not cover the material you buy is not evidence for that material. The expiry date can be current while the scope is wrong — the two checks are separate.</p></details>
+    <details><summary>Does the tracker verify that a certificate is genuine?</summary>
+      <p>No, and it should not claim to. Expiry tracking records the dates you entered. Checking the certificate with the issuing body is a separate step in your procedure, and CertLedger does not do it.</p></details>
+  </div>
+
+  <div class="related">
+    <h2>Related guides</h2>
+    <ul>
+      <li><a href="audit-document-checklist-suppliers.html">Audit document checklist: held, expired and missing</a></li>
+      <li><a href="supplier-document-management-spreadsheet-alternative.html">When the supplier document spreadsheet stops working</a></li>
+      <li><a href="halal-certificate-renewal-tracking.html">Halal certificate renewal tracking</a></li>
+      <li><a href="../tools/supplier-document-expiry-checker.html">Free supplier document expiry checker</a></li>
+    </ul>
+  </div>
+
+  <div class="cta-card">
+    <h2>Put your list in the 30/60/90-day windows</h2>
+    <p>Paste supplier, document and expiry date into the free checker and see the bands — or load the sample workspace and click through the matrix and audit pack.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="../tools/supplier-document-expiry-checker.html">Check my expiry list — free</a>
+      <a class="btn" href="../app.html">Open the workspace</a>
+    </div>
+  </div>
+
+  <p class="doc-foot">CertLedger records the dates you entered and drafts supplier requests. It does not confirm that a document is genuine and is not regulatory advice. <a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a> · <a href="../methodology.html">Rules R1–R10</a></p>
+</main>
+
+<footer class="sitefoot">
+  <div class="site-wrap">
+    <div class="links">
+      <a href="../index.html">CertLedger</a>
+      <a href="../app.html">Workspace</a>
+      <a href="../tools/supplier-document-expiry-checker.html">Free expiry checker</a>
+      <a href="../methodology.html">Rules</a>
+      <a href="index.html">Guides</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../terms.html">Terms</a>
+    </div>
+    <p>CertLedger records the dates you entered and drafts supplier requests. It does not confirm that a document is genuine and is not regulatory advice.</p>
+  </div>
+</footer>
+</body>
+</html>

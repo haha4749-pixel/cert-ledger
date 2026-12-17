@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supplier Certificate Tracking: Spreadsheet vs. a Purpose-Built Register — CertLedger</title>
+<meta name="description" content="A spreadsheet can track expiry dates — until scope, fixed lead-time windows, chase notes and audit packs pile up. An honest comparison of where each approach breaks.">
+<link rel="canonical" href="https://haha4749-pixel.github.io/cert-ledger/compare/certledger-vs-spreadsheet.html">
+<meta property="og:title" content="Supplier Certificate Tracking: Spreadsheet vs. a Purpose-Built Register">
+<meta property="og:description" content="Where a spreadsheet is still the right tool, the four places it cracks, and what a local-first expiry register changes.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://haha4749-pixel.github.io/cert-ledger/compare/certledger-vs-spreadsheet.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/app.css">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/guides.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Supplier Certificate Tracking: Spreadsheet vs. a Purpose-Built Register","description":"A spreadsheet can track expiry dates — until scope, fixed lead-time windows, chase notes and audit packs pile up. An honest comparison of where each approach breaks.","datePublished":"2026-12-18","dateModified":"2026-12-18","author":{"@type":"Organization","name":"CertLedger"},"publisher":{"@type":"Organization","name":"CertLedger"},"mainEntityOfPage":"https://haha4749-pixel.github.io/cert-ledger/compare/certledger-vs-spreadsheet.html"}
+</script>
+</head>
+<body class="site">
+
+<header class="sitebar">
+  <div class="inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">CL</span> CertLedger</a>
+    <nav>
+      <a href="../index.html#how" class="hide-sm">How it works</a>
+      <a href="../index.html#pricing" class="hide-sm">Pricing</a>
+      <a href="../guides/index.html">Guides</a>
+      <a href="index.html" class="hide-sm">Compare</a>
+      <a class="btn btn-sm btn-primary" href="../app.html">Open workspace</a>
+    </nav>
+  </div>
+</header>
+
+<main class="site-wrap doc-wrap doc">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">CertLedger</a><span class="sep">/</span><a href="index.html">Compare</a><span class="sep">/</span><span>Spreadsheet vs. register</span></nav>
+
+  <div class="guide-head">
+    <div class="eyebrow">Comparison · Spreadsheet vs. register</div>
+    <h1>Supplier Certificate Tracking: Spreadsheet vs. a Purpose-Built Register</h1>
+    <p class="guide-lead">A spreadsheet is the right starting point, and for a handful of suppliers it may be all you ever need. Dates in a column, conditional formatting, a monthly filter — that covers expiry awareness. The cracks appear in five specific places: scope, lead-time windows, the difference between missing and not due, the chase record and the audit pack.</p>
+    <div class="guide-meta"><span>Updated 18 December 2026</span><span>7 min read</span><span>Record-keeping guidance, not legal advice</span></div>
+  </div>
+
+  <div class="callout"><b>Decision support, not legal advice.</b> This page compares record-keeping approaches. It does not determine what your customer or certification body requires you to hold; confirm that with your QA function. No competitor names or prices are used.</div>
+
+  <h2 id="works">Where a spreadsheet works — and the free template</h2>
+  <p>For a short approved supplier list owned by one person, a well-built sheet with data validation is often enough. The points below are the cases where the sheet stops being a neutral record: when it answers two different things with the same cell, when its formulas drift, when the evidence sits in an inbox.</p>
+  <p>CertLedger also ships a free <a href="../assets/downloads/certledger-register-template.xlsx">xlsx register template</a> that applies the same window rules in a spreadsheet: ten document types, 30/60/90-day status formulas, expiry calculated from an issue date and validity, Date error for text dates and expiry-before-issue, a check date you can set to a planned audit, and an audit pack summary sheet. If a spreadsheet still works for you, the template is a legitimate place to stay.</p>
+
+  <h2 id="cracks">Where the cracks appear</h2>
+
+  <h3>1. Scope: in date, and still not covering what you buy</h3>
+  <p>A certificate can be current and still not cover the ingredient, site or product line you buy from. Spreadsheets rarely keep the scope beside the date: it lives in a notes column that gets merged or dropped, or in the PDF's fine print. In CertLedger each document record has a <b>scope field</b> on the same row as the expiry date, so the matrix cell dialog shows the date and the scope text together. The build records what you type — it does not judge whether the scope is sufficient for your material.</p>
+
+  <h3>2. Lead time: fixed windows, not a formula you maintain</h3>
+  <p>Conditional formatting can colour an expiry date, but renewals need to surface earlier than that, and the formula or colour rule has to follow every new row. CertLedger uses <b>fixed windows</b>: Expired, D-30 (0–30 days), D-60 (31–60 days), D-90 (61–90 days) and Current (more than 90 days), with the expiry date itself as day 0 and boundaries belonging to the nearer window (31 days is D-60, 91 days is Current). The windows are not configurable per supplier in this build — if your procedure uses different lead times, that is an honest reason the sheet may fit better.</p>
+
+  <h3>3. Missing and "nothing due" look identical in one cell</h3>
+  <p>A tracker with a date column has only two answers for a row: a date, or an empty cell. The empty cell is read as "nothing due yet" about half the time, when it means "never received". Those are opposite facts in the same shape, and the difference is exactly what an auditor asks about. In CertLedger a required type with no document reads <b>Missing</b> — its own state, with a request attached — and a document with no usable date reads <b>No expiry</b> or <b>Date error</b>, never Current. What creates that view is a requirement per supplier: you set which document types each supplier owes, so the register can tell absence from silence. In a spreadsheet, the equivalent is a requirements sheet and a lookup formula, which is the point at which most trackers stop being maintained.</p>
+
+  <h3>4. The chase record: who was asked, when, and what they replied</h3>
+  <p>In a spreadsheet, the chase history lives in inboxes, so the same supplier gets asked twice or not at all. CertLedger keeps the supplier contact name and email on the supplier record, a notes field on the document record (where you log a send date and the reply), and a local change log of who changed what and when. It has no separate chase-status field and does not send email: a renewal request draft is generated per non-current item for you to copy and send yourself.</p>
+
+  <h3>5. The audit pack: assembled by hand every time</h3>
+  <p>Turning rows into a per-customer document list in a spreadsheet means filtering, retyping and printing — and the copy is a second version of the register that disagrees the moment a document arrives. In CertLedger you create an audit (customer audit, certification audit or internal check) with a date and the suppliers in scope; the audit detail and the A4 print view (print or save as PDF) list every required item with its status, expiry, reference and issuer, a follow-up line, a sign-off block and the disclaimer. Only Current counts as held; every non-current item — due, expired, missing, no expiry, date error — is on the follow-up list. An audit CSV exports the same scope.</p>
+
+  <h2 id="table">Side by side</h2>
+  <table>
+    <thead><tr><th></th><th>Spreadsheet (including the free template)</th><th>CertLedger build</th></tr></thead>
+    <tbody>
+      <tr><td>Expiry dates</td><td>Typed, or formulas you maintain; mixed date formats are common</td><td>Typed expiry, or issue date + validity months with the expiry calculated and labelled (R5)</td></tr>
+      <tr><td>Scope beside the date</td><td>A notes column if remembered</td><td>One scope field on the document record, shown with the date</td></tr>
+      <tr><td>Status windows</td><td>Whatever formula or colour rule you wrote</td><td>Fixed Expired / D-30 / D-60 / D-90 / Current, plus Missing, No expiry, Date error</td></tr>
+      <tr><td>Undated specs and questionnaires</td><td>An empty date cell, flagged never</td><td>No expiry is a state and never counts as current; enter the review date in the expiry field with "review date" in the notes or title, and the windows pick it up</td></tr>
+      <tr><td>Old and new certificates</td><td>Two rows answer the same question</td><td>One current per supplier and type; superseded records are ignored (R4) and stay in history</td></tr>
+      <tr><td>Renewal requests</td><td>Written by hand</td><td>A draft per non-current item, copied to your mailbox; nothing is sent</td></tr>
+      <tr><td>Chase record</td><td>Inbox threads</td><td>Supplier contact on the supplier record, notes on the document, local change log; no separate chase-status field</td></tr>
+      <tr><td>Audit pack</td><td>Filtered and printed by hand each time</td><td>A4 audit pack (print or PDF) and audit CSV by audit scope; non-current items on the follow-up list</td></tr>
+      <tr><td>Data location</td><td>Copies of a file</td><td>This browser's IndexedDB; CSV exports and a JSON backup/restore you keep</td></tr>
+      <tr><td>Cost to start</td><td>Free — the xlsx template is free</td><td>Free to use in this build; planned Free tier $0 (5 suppliers / 25 documents), Pro $29/mo or $199/yr. Nothing is charged yet; there is no checkout</td></tr>
+      <tr><td>Limits</td><td>Formula drift, duplicates, no single current record</td><td>Ten fixed document types, file names and links only, no certificate PDF reading, no email sending, no supplier portal, one browser workspace, no login or sync</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="limits">Honest limits of the register</h2>
+  <p>CertLedger is single-user and local-first. It does not confirm that a certificate is genuine, does not interpret standards or tell you which documents are required, does not read certificate PDFs (dates, references and issuers are typed), stores file names and links rather than the files, and does not send email. The ten document types are fixed in this build. There is no login, payment, multi-user sync or ERP integration. If your spreadsheet still does the job, keep it — the free template carries the same window rules, a calculated expiry and an audit pack summary sheet.</p>
+
+  <h2 id="start">Start where you are</h2>
+  <p>If you want to test your own dates without moving anything, paste your list into the free <a href="../tools/supplier-document-expiry-checker.html">supplier document expiry checker</a>: it sorts each row into expired, 30, 60, 90 days and later, keeps unreadable or ambiguous dates in a "needs a date fix" list, and runs in the page with nothing uploaded. When the sheet starts hiding the truth, open the sample workspace and see the matrix, the drafts and the audit pack on fictional data.</p>
+
+  <div class="cta-card">
+    <h2>See the register on the sample workspace</h2>
+    <p>Fictional Harbour Foods Import Co. — eight suppliers, ten document types, thirty-five required items. Nothing is uploaded and no account is needed.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="../app.html">Open the sample workspace</a>
+      <a class="btn" href="../assets/downloads/certledger-register-template.xlsx">Download the free template</a>
+    </div>
+  </div>
+
+  <div class="related">
+    <h2>Read next</h2>
+    <ul>
+      <li><a href="certledger-vs-document-management-portal.html">Do you need a supplier portal, or just an expiry register?</a></li>
+      <li><a href="../guides/supplier-document-management-spreadsheet-alternative.html">When the supplier document spreadsheet stops working</a></li>
+      <li><a href="../guides/supplier-certificate-expiry-tracking.html">Supplier certificate expiry tracking</a></li>
+      <li><a href="../guides/audit-document-checklist-suppliers.html">Audit document checklist</a></li>
+    </ul>
+  </div>
+
+  <p class="doc-foot">CertLedger records the dates you entered and drafts supplier requests. It does not confirm that a document is genuine and is not regulatory advice. <a href="index.html">Comparisons</a> · <a href="../guides/index.html">All guides</a> · <a href="../index.html">Home</a></p>
+</main>
+
+<footer class="sitefoot">
+  <div class="site-wrap">
+    <div class="links">
+      <a href="../index.html">CertLedger</a>
+      <a href="../app.html">Workspace</a>
+      <a href="../tools/supplier-document-expiry-checker.html">Free expiry checker</a>
+      <a href="../guides/index.html">Guides</a>
+      <a href="index.html">Compare</a>
+      <a href="../methodology.html">Rules</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../terms.html">Terms</a>
+    </div>
+    <p>CertLedger records the dates you entered and drafts supplier requests. It does not confirm that a document is genuine and is not regulatory advice. Sample data is fictional.</p>
+  </div>
+</footer>
+</body>
+</html>

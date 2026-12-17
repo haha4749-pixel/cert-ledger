@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://haha4749-pixel.github.io/cert-ledger/sitemap.xml

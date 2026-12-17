@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CertLedger — supplier document expiry tracking and audit packs</title>
+<meta name="description" content="Track supplier certificates, specs and declarations in one supplier × document matrix. See what expires in 90, 60 and 30 days, draft the renewal request, and print an audit pack. Runs in your browser; nothing is uploaded.">
+<link rel="canonical" href="https://haha4749-pixel.github.io/cert-ledger/">
+<meta property="og:title" content="CertLedger — supplier document expiry tracking and audit packs">
+<meta property="og:description" content="A supplier × document expiry matrix with 90/60/30-day windows, renewal drafts and a printable audit pack. Local-first.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://haha4749-pixel.github.io/cert-ledger/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/app.css">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body class="site">
+
+<header class="sitebar">
+  <div class="inner">
+    <a class="brand" href="index.html"><span class="brand-mark">CL</span> CertLedger</a>
+    <nav>
+      <a href="#how" class="hide-sm">How it works</a>
+      <a href="#pricing" class="hide-sm">Pricing</a>
+      <a href="guides/index.html">Guides</a>
+      <a href="compare/index.html" class="hide-sm">Compare</a>
+      <a href="#free-tools" class="hide-sm">Free tools</a>
+      <a class="btn btn-sm btn-primary" href="app.html">Open workspace</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="site-wrap">
+    <h1>The expiry dates are in a spreadsheet. The audit is next week.</h1>
+    <p class="lede">
+      CertLedger tracks supplier certificates, specs and declarations in one matrix, flags what expires in
+      30, 60 and 90 days, drafts the renewal request, and builds the audit pack before the auditor asks.
+      A missing or undated document is never shown as current.
+    </p>
+    <div class="cta">
+      <a class="btn btn-primary" href="tools/supplier-document-expiry-checker.html">Check my expiry list — free</a>
+      <a class="btn" href="tools/audit-pack-checklist.html">See the audit pack checklist</a>
+      <span class="note">Runs locally in your browser. No account. Your supplier list is not uploaded.</span>
+    </div>
+    <div class="facts">
+      <span>Sample workspace: <b>8</b> suppliers, <b>10</b> document types, <b>35</b> required items</span>
+      <span>Rules <b>R1–R10</b></span>
+      <span><b>252</b> automated engine tests</span>
+      <span><b>A4</b> audit pack · CSV · JSON backup</span>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="site-wrap">
+    <div class="eyebrow">What goes wrong</div>
+    <h2 class="sec">The dates were always there. Nobody was watching them.</h2>
+    <p class="sec-sub">Three situations that come up in supplier files the week before an audit.</p>
+    <div class="quotes">
+      <div class="quote"><p>A BRCGS certificate expired in November. It sat in a folder nobody had opened since the last audit.</p><cite>Typical finding: expired certificate</cite></div>
+      <div class="quote"><p>A supplier renewed, but the only file on record was still the old certificate — the new one was in someone's inbox.</p><cite>Typical finding: renewal not recorded</cite></div>
+      <div class="quote"><p>Nobody could say which suppliers had a halal certificate within 90 days of expiry.</p><cite>Typical finding: no expiry window</cite></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="how">
+  <div class="site-wrap">
+    <div class="two">
+      <div>
+        <div class="eyebrow">How it works</div>
+        <h2 class="sec">Four steps, in the order a QA file is already kept.</h2>
+        <div class="steps" style="margin-top:18px">
+          <div class="step"><div class="n">1</div><div><h3>List your suppliers and the documents each one owes you</h3>
+            <p>GFSI certificate, ISO 22000, halal, kosher, organic, certificate of insurance, specification, allergen declaration, business licence, food-contact declaration. The workspace ships with these ten types, and requirements are set per supplier, not per company.</p></div></div>
+          <div class="step"><div class="n">2</div><div><h3>Record the dates — or just the issue date and validity</h3>
+            <p>Enter the expiry, reference, issuer and the file name or link. If a sheet prints no expiry date, enter the issue date and validity in months: the expiry is calculated and marked as calculated (R5). No files are uploaded or stored.</p></div></div>
+          <div class="step"><div class="n">3</div><div><h3>Read the windows, not a wall of dates</h3>
+            <p>Expired, D-30, D-60, D-90, Current. The matrix shows every supplier × document cell. A required type with no document reads Missing; a document without a usable date reads No expiry or Date error and is never counted as current.</p></div></div>
+          <div class="step"><div class="n">4</div><div><h3>Before an audit: print the pack, copy the drafts</h3>
+            <p>An audit pack lists every required item in scope — Current, due, expired, missing — with a follow-up line. Print to A4 or export CSV. Each non-current item has a renewal request draft ready to copy; you send it yourself.</p></div></div>
+        </div>
+      </div>
+
+      <div class="demo">
+        <div class="bar"><b>Harbour Foods Import Co.</b> · sample · as recorded 2026-12-18</div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Supplier</th><th>Document</th><th>Expires</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Pacific Kelp Processors</td><td>GFSI certificate</td><td class="n">2026-11-30</td><td><span class="chip v-expired">Expired 18 d ago</span></td></tr>
+            <tr><td>Andalusian Grove S.L.</td><td>Halal certificate</td><td class="n">2027-01-05</td><td><span class="chip v-d30">D-30 · 18 d</span></td></tr>
+            <tr><td>Alpine Dairy GmbH</td><td>Certificate of insurance</td><td class="n">2026-12-31</td><td><span class="chip v-d30">D-30 · 13 d</span></td></tr>
+            <tr><td>Anatolia Spice Trading</td><td>Allergen declaration</td><td class="n">2027-03-10</td><td><span class="chip v-d90">D-90 · 82 d</span></td></tr>
+            <tr><td>Anatolia Spice Trading</td><td>Specification sheet</td><td class="n">2027-06-01</td><td><span class="chip v-current">Current</span></td></tr>
+            <tr><td>Andalusian Grove S.L.</td><td>Allergen declaration</td><td class="n">—</td><td><span class="chip v-missing">Missing</span></td></tr>
+          </tbody>
+        </table></div>
+        <div class="foot"><span class="chip v-expired">4 expired</span> <span class="chip v-d30">4 due in 30 days</span> <span class="chip v-d60">4 due in 60 days</span> <span class="chip v-d90">4 due in 90 days</span> <span class="chip v-missing">1 missing</span> <span class="chip v-noexpiry">1 no expiry</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="site-wrap">
+    <div class="two">
+      <div>
+        <div class="eyebrow">The audit pack</div>
+        <h2 class="sec">One printable document per audit, impossible to overstate.</h2>
+        <p class="sec-sub">Choose an audit type — customer audit, certification audit or internal check — and the suppliers in scope. The pack lists every required document for those suppliers with its status, expiry, reference, issuer and evidence recorded. Only items marked Current count as held on file. Everything else sits in the follow-up list with the action written out.</p>
+        <p class="small" style="color:var(--ink-2)">Status labels are fixed: Current, D-90, D-60, D-30, Expired, Missing, No expiry, Date error. The printed footer says what the pack does not do: it does not confirm that a document is genuine and is not regulatory advice.</p>
+      </div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>What the pack answers before the auditor asks</th><th>Where it comes from</th></tr></thead>
+        <tbody>
+          <tr><td>Which required documents are current this week?</td><td>Matrix, R1–R4</td></tr>
+          <tr><td>Which expire before the audit date?</td><td>30/60/90-day windows, R3</td></tr>
+          <tr><td>Which were never received?</td><td>Requirement with no document → Missing</td></tr>
+          <tr><td>Which dates cannot be right?</td><td>Date error, R6</td></tr>
+          <tr><td>Who do I ask, and what do I say?</td><td>Renewal request drafts, R9</td></tr>
+          <tr><td>Who changed what, and when?</td><td>Local change log + CSV</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="free-tools">
+  <div class="site-wrap">
+    <div class="eyebrow">Free · no account · runs in the page</div>
+    <h2 class="sec">Two free tools before you decide anything</h2>
+    <p class="sec-sub">Both work from what you paste. Nothing is uploaded and no account is asked for. If you would rather stay in a spreadsheet, the register template below applies the same window rules.</p>
+    <div class="guide-strip">
+      <a href="tools/supplier-document-expiry-checker.html">
+        <b>Supplier Document Expiry Checker</b>
+        <span>Paste supplier, document and expiry date one per line (or straight from a spreadsheet). Get the list sorted into expired, 30, 60, 90 days and later. Rows with an unreadable or ambiguous date are kept in a separate "needs a date fix" list instead of being dropped.</span>
+      </a>
+      <a href="tools/audit-pack-checklist.html">
+        <b>Audit Pack Checklist Generator</b>
+        <span>Pick the audit type, list suppliers, tick the document types you ask for. Get a printable checklist with Held / Expired / Missing boxes per supplier and document — a one-page working sheet for the audit folder.</span>
+      </a>
+      <a href="assets/downloads/certledger-register-template.xlsx" download>
+        <b>Register template (xlsx)</b>
+        <span>A spreadsheet register with the same rules: 30/60/90-day windows, calculated expiry from an issue date and validity, Date error for dates that cannot be right, a check date you can set to a planned audit, and an audit pack summary sheet. Ten document types, 200 rows, no macros. Free.</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="guides">
+  <div class="site-wrap">
+    <div class="eyebrow">Guides</div>
+    <h2 class="sec">The practice behind the matrix</h2>
+    <p class="sec-sub">Twenty guides on supplier document expiry, request emails, audit checklists, co-packers, insurance certificates, packaging declarations, BRCGS and SQF approval records, FSVP records, halal and kosher renewals, multi-site scope, retention, onboarding and change notifications, specification review dates and version control, spreadsheet limits and customer audit preparation. Written for the person who keeps the file.</p>
+    <div class="guide-strip">
+      <a href="guides/supplier-certificate-expiry-tracking.html"><b>Supplier certificate expiry tracking</b><span>The supplier × document × expiry × owner unit, and the 90/60/30 windows that set when a request goes out.</span></a>
+      <a href="guides/audit-document-checklist-suppliers.html"><b>Audit document checklist</b><span>Held, expired and missing: how to pull a supplier file together without hiding what lapsed.</span></a>
+      <a href="guides/brcgs-supplier-approval-records.html"><b>Supplier approval records for BRCGS</b><span>What keeps an approval record current between audits, and where expiry dates fit.</span></a>
+      <a href="guides/halal-certificate-renewal-tracking.html"><b>Halal certificate renewal tracking</b><span>Scope, site and certifying body vary per certificate; track them beside the expiry date.</span></a>
+      <a href="guides/supplier-document-management-spreadsheet-alternative.html"><b>When the supplier document spreadsheet stops working</b><span>When a spreadsheet is still right, the signs it has outgrown itself, and what to move to.</span></a>
+      <a href="guides/customer-audit-preparation-checklist.html"><b>Customer audit preparation checklist</b><span>A week-by-week preparation list, from the document list to the printed audit pack.</span></a>
+      <a href="guides/organic-kosher-certificate-expiry-suppliers.html"><b>Organic and kosher certificate expiry</b><span>A certificate can be in date and still not cover your product. Record the scope and check the renewal.</span></a>
+      <a href="guides/supplier-questionnaire-spec-sheet-expiry.html"><b>Questionnaires and spec sheets expire too</b><span>Undated documents never enter a window. Give them a review date and a version code.</span></a>
+      <a href="guides/supplier-document-request-email-templates.html"><b>Supplier document request emails</b><span>Four short templates — first request, monthly batch, escalation, scope-change check — and the register fields behind them.</span></a>
+      <a href="guides/co-packer-supplier-document-checklist.html"><b>Co-packer document checklist</b><span>Site, product and ingredient layers: what to hold before the first production run and what to re-confirm.</span></a>
+      <a href="guides/supplier-insurance-certificate-tracking.html"><b>Tracking supplier insurance certificates</b><span>Policy period, coverage scope and named entities beside the date, with the first request in the 90-day window.</span></a>
+      <a href="guides/packaging-supplier-document-checklist.html"><b>Packaging supplier documents</b><span>Food-contact declarations, migration conditions, recycled-content statements and spec versions — registered by component.</span></a>
+      <a href="guides/kosher-certificate-renewal-tracking.html"><b>Kosher certificate renewal tracking</b><span>One row per certificate with its product list and site attached, and 90/60/30-day renewal windows.</span></a>
+      <a href="guides/supplier-spec-sheet-version-control.html"><b>Supplier spec sheet version control</b><span>Which revision did you approve? Revision beside the date, one line on what changed, received versus approved.</span></a>
+      <a href="guides/sqf-supplier-approval-records.html"><b>SQF supplier approval records</b><span>What clause 2.3.4 expects, which fields go stale, and the review routine between audits.</span></a>
+      <a href="guides/fsvp-supplier-verification-records.html"><b>FSVP supplier verification records</b><span>Evaluations, verification activities and corrective actions in one register instead of five inboxes.</span></a>
+      <a href="guides/multi-site-supplier-certificate-tracking.html"><b>Multi-site certificates: which site does it cover?</b><span>Record site, entity and product scope beside the date, and find the coverage gaps a date list never shows.</span></a>
+      <a href="guides/supplier-document-retention-records.html"><b>Supplier document retention</b><span>Supersede rather than delete, and set the period per document type instead of copying one number.</span></a>
+      <a href="guides/supplier-onboarding-document-checklist.html"><b>Supplier onboarding documents</b><span>The checklist by supplier type, the fields to capture on day one, and the owner and review date.</span></a>
+      <a href="guides/supplier-change-notification-records.html"><b>Supplier change notifications</b><span>Log what changed, name the documents it touches, and update scope and dates in the same motion.</span></a>
+    </div>
+    <p style="margin-top:14px"><a class="btn" href="guides/index.html">All twenty guides</a> <a class="btn" href="compare/index.html">Comparisons</a></p>
+  </div>
+</section>
+
+<section class="band" id="pricing">
+  <div class="site-wrap">
+    <div class="eyebrow">Pricing</div>
+    <h2 class="sec">Priced under the supplier-approval suites, because it does less.</h2>
+    <p class="sec-sub">No supplier portal, no automated chase emails, no certificate reading. A local matrix, the windows, the drafts and the audit pack. Checkout opens after launch; until then the workspace is free to use with your own data.</p>
+    <div class="price-grid">
+      <div class="plan">
+        <h3>Free</h3><div class="tagline">Try it on your own list</div>
+        <div class="price">$0</div>
+        <ul><li>5 suppliers</li><li>25 documents</li><li>Expiry dashboard and matrix</li><li>Matrix CSV export</li><li>JSON backup</li></ul>
+      </div>
+      <div class="plan hi">
+        <h3>Pro</h3><div class="tagline">One QA desk</div>
+        <div class="price">$29<small>/mo</small></div>
+        <div class="small muted">or $199/year</div>
+        <ul><li>Unlimited suppliers and documents</li><li>Audit packs — A4 print and CSV</li><li>Renewal request drafts</li><li>Change log and CSV</li><li>JSON backup and restore</li></ul>
+      </div>
+      <div class="plan">
+        <h3>Consultant</h3><div class="tagline">For a QA consultant</div>
+        <div class="price">$79<small>/mo</small></div>
+        <ul><li>Unlimited suppliers and documents</li><li>One client file per JSON backup</li><li>Client company name on reports</li><li>Switching client files by backup today; a workspace switcher is planned</li></ul>
+      </div>
+      <div class="plan">
+        <h3>Lite</h3><div class="tagline">No recurring card</div>
+        <div class="price">$79<small> once</small></div>
+        <ul><li>One year of Pro features</li><li>Updates included</li></ul>
+      </div>
+    </div>
+    <p class="small muted" style="margin-top:12px">Prices are the planned launch prices. Nothing is charged in this build: there is no checkout, and the plan selector in Settings is a preview. Limits are not enforced in this build.</p>
+  </div>
+</section>
+
+<section class="band" id="not-built">
+  <div class="site-wrap">
+    <div class="eyebrow">Limits</div>
+    <h2 class="sec">What this build does not do</h2>
+    <p class="sec-sub">A document tracker that overstates itself is worse than a spreadsheet, because it looks complete. These are not built.</p>
+    <div class="notbuilt">
+      <div><span class="x">×</span><span>It does not confirm that a certificate is genuine or that its scope covers your material.</span></div>
+      <div><span class="x">×</span><span>It does not interpret standards or say which documents a standard requires. You set the requirements.</span></div>
+      <div><span class="x">×</span><span>It stores file names and links, not your original files.</span></div>
+      <div><span class="x">×</span><span>It never emails a supplier. Renewal requests are drafts you copy and send yourself.</span></div>
+      <div><span class="x">×</span><span>No supplier portal or upload links.</span></div>
+      <div><span class="x">×</span><span>No PDF or OCR reading — dates, references and issuers are typed.</span></div>
+      <div><span class="x">×</span><span>No licence check, payment, login or multi-user sync. One browser holds one workspace; JSON backup moves it.</span></div>
+      <div><span class="x">×</span><span>No ERP integration and no multi-client workspace switcher.</span></div>
+      <div><span class="x">×</span><span>The ten document types are fixed in this build; adding your own types is not built yet.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band tight">
+  <div class="site-wrap">
+    <div class="eyebrow">Questions</div>
+    <h2 class="sec">Straight answers</h2>
+    <div class="faq" style="margin-top:14px">
+      <details open><summary>Where does the data live?</summary>
+        <p>In this browser's IndexedDB, on your machine. There is no account, no upload and no analytics call in the workspace. "Back up (JSON)" writes one file you can keep anywhere and restore on another machine.</p></details>
+      <details><summary>What happens when a certificate has no expiry date printed on it?</summary>
+        <p>If the sheet carries an issue date and you know the validity period, enter the issue date and the number of months: the expiry is calculated as issue date plus months, clamped to the end of the month, and shown as calculated (R5). If the sheet has neither an expiry nor a usable validity, the record shows No expiry and is never counted as current.</p></details>
+      <details><summary>How are the 30, 60 and 90-day windows counted?</summary>
+        <p>In whole calendar days from today to the expiry date. The expiry date itself is day 0: the document is still in date that day and sits in the D-30 window with the note "expires today". Expired means the expiry date has passed. Boundaries belong to the nearer window: 31 days is D-60, 91 days is Current.</p></details>
+      <details><summary>What if the same document type has an old and a new certificate?</summary>
+        <p>The active document with the latest expiry is the current one. A document you mark superseded is ignored even if its date is later. Older active documents stay in the history list.</p></details>
+      <details><summary>Is there an AI model deciding?</summary>
+        <p>No. Every status is date arithmetic and fixed rules on what you entered: comparison against today, month arithmetic, presence checks for required types and the superseded flag. Nothing is generated and nothing leaves the page.</p></details>
+      <details><summary>Can I use this instead of a supplier approval system?</summary>
+        <p>No. CertLedger covers supplier document expiry, the audit pack and renewal drafts. It is not a quality management system, not a supplier approval workflow and not regulatory advice. The approval decision stays with your quality team.</p></details>
+      <details><summary>Who is it for?</summary>
+        <p>Small food manufacturers, importers, distributors, co-packers and QA consultants whose approved supplier list is short enough for a matrix and who keep the file in Excel today.</p></details>
+      <details><summary>Is there a spreadsheet version?</summary>
+        <p>Yes — a free <a href="assets/downloads/certledger-register-template.xlsx">xlsx register template</a> with the same window rules, a calculated expiry and an audit pack summary sheet. It is a file you keep; the workspace adds the matrix, the renewal drafts, the change log and the audit packs.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band tight">
+  <div class="site-wrap">
+    <div class="two">
+      <div>
+        <h2 class="sec" style="font-size:1.1rem">Open the sample workspace</h2>
+        <p class="small" style="color:var(--ink-2)">Fictional companies, eight suppliers, thirty-five required items. One expired certificate, one missing declaration, one undated specification, one date error, one superseded document.</p>
+        <a class="btn btn-primary" href="app.html">Open CertLedger</a>
+      </div>
+      <div>
+        <h2 class="sec" style="font-size:1.1rem">Read the rules first</h2>
+        <p class="small" style="color:var(--ink-2)">R1–R10, the window boundaries, how expiry is calculated from an issue date, and what the wording scan refuses.</p>
+        <a class="btn" href="methodology.html">Rules and method</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="sitefoot">
+  <div class="site-wrap">
+    <div class="links">
+      <a href="app.html">Workspace</a>
+      <a href="tools/supplier-document-expiry-checker.html">Free expiry checker</a>
+      <a href="tools/audit-pack-checklist.html">Audit checklist</a>
+      <a href="guides/index.html">Guides</a>
+      <a href="compare/index.html">Compare</a>
+      <a href="methodology.html">Rules</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="refund.html">Refunds</a>
+    </div>
+    <p>CertLedger records the dates you entered and drafts supplier requests. It does not confirm that a document is genuine and is not regulatory advice. Sample data is fictional.</p>
+    <p>© 2026 CertLedger · Operated by Lee Jiyoung (Republic of Korea) · haha4749@gmail.com</p>
+  </div>
+</footer>
+
+</main>
+</body>
+</html>

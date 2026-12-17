@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tracking Supplier Insurance Certificates Without Chasing Every Renewal — CertLedger Guides</title>
+<meta name="description" content="Insurance certificates expire on their own cycle and rarely match audit dates. How to register policy periods, coverage scope and certificate holders so renewals are requested once, in time.">
+<link rel="canonical" href="https://haha4749-pixel.github.io/cert-ledger/guides/supplier-insurance-certificate-tracking.html">
+<meta property="og:title" content="Tracking Supplier Insurance Certificates Without Chasing Every Renewal">
+<meta property="og:description" content="Policy period, coverage scope and named entities: how to record a supplier's certificate of insurance beside the expiry date, and when to ask for the renewal.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://haha4749-pixel.github.io/cert-ledger/guides/supplier-insurance-certificate-tracking.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/app.css">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/guides.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Tracking Supplier Insurance Certificates Without Chasing Every Renewal","description":"Insurance certificates expire on their own cycle and rarely match audit dates. How to register policy periods, coverage scope and certificate holders so renewals are requested once, in time.","datePublished":"2026-12-18","dateModified":"2026-12-18","author":{"@type":"Organization","name":"CertLedger"},"publisher":{"@type":"Organization","name":"CertLedger"},"mainEntityOfPage":"https://haha4749-pixel.github.io/cert-ledger/guides/supplier-insurance-certificate-tracking.html"}
+</script>
+</head>
+<body class="site">
+
+<header class="sitebar">
+  <div class="inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">CL</span> CertLedger</a>
+    <nav>
+      <a href="../index.html#how" class="hide-sm">How it works</a>
+      <a href="../index.html#pricing" class="hide-sm">Pricing</a>
+      <a href="index.html">Guides</a>
+      <a href="../index.html#free-tools" class="hide-sm">Free tools</a>
+      <a class="btn btn-sm btn-primary" href="../app.html">Open workspace</a>
+    </nav>
+  </div>
+</header>
+
+<main class="site-wrap doc-wrap doc">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">CertLedger</a><span class="sep">/</span><a href="index.html">Guides</a><span class="sep">/</span><span>Insurance certificates</span></nav>
+
+  <div class="guide-head">
+    <div class="eyebrow">Guide 11 · Insurance certificates</div>
+    <h1>Tracking Supplier Insurance Certificates Without Chasing Every Renewal</h1>
+    <p class="guide-lead">Insurance certificates are the quietest documents in a supplier file. Nobody asks for them during onboarding twice, the expiry date sits in a PDF nobody opens, and the first reminder is usually a customer questionnaire asking whether your suppliers carry product liability cover — with a date field you have to fill in honestly.</p>
+    <div class="guide-meta"><span>Updated 18 December 2026</span><span>7 min read</span><span>Record-keeping guidance, not legal advice</span></div>
+  </div>
+
+  <div class="callout"><b>Decision support, not legal advice.</b> Whether a certificate's cover, limits or named entities meet your customer's requirement is a question for your broker, legal contact or customer. This guide covers how to record a certificate of insurance and when to request the renewal. Insurance references were checked on 18 December 2026.</div>
+
+  <div class="toc">
+    <div class="eyebrow">In this guide</div>
+    <ol>
+      <li><a href="#what">What a certificate of insurance is, and is not</a></li>
+      <li><a href="#fields">Three things to record beside the date</a></li>
+      <li><a href="#window">Asking once, at the right window</a></li>
+      <li><a href="#history">Keeping the history when a policy renews</a></li>
+      <li><a href="#build">What CertLedger does, and does not do</a></li>
+      <li><a href="#faq">Questions that come up</a></li>
+    </ol>
+  </div>
+
+  <h2 id="what">What a certificate of insurance is, and is not</h2>
+  <p>A certificate of insurance is evidence that a policy is in force: it summarises the policy's key terms and effective dates for the certificate holder. It is not the policy itself and does not change the policy's terms. US state insurance regulators are consistent on the two points that most often cause trouble: a certificate of insurance is not a contract and is not required by statute, and the certificate holder is not the same thing as an additional insured — naming someone as certificate holder does not add them to the policy; that needs an endorsement (New York State Department of Financial Services, Office of General Counsel opinions 10-09-12 and 06-05-02; ACORD 25 certificate wording, checked 18 December 2026).</p>
+  <p>That is why a certificate issued to a parent company may or may not name the plant that actually ships to you. Whether the legal entity, sites and cover are the right ones belongs to your broker or legal contact; the register's job is to make sure you notice the mismatch before a customer does.</p>
+
+  <h2 id="fields">Three things to record beside the date</h2>
+  <p>The discipline is the same as for food safety certificates, with three extra things to record. In CertLedger, Certificate of insurance (COI) is one of the ten fixed document types; the document record has fields for issuer, reference, issue date, expiry date (or issue date plus validity months), a single scope field, notes, and a file name or link.</p>
+  <table>
+    <thead><tr><th>What to record</th><th>Where it goes in the record</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td><b>Policy period</b> — start and end dates exactly as printed</td><td>Issue date (policy start) and expiry date (policy end), or expiry only</td><td>Insurance renews on the policy anniversary shown on the certificate, not on the date someone sent you the file</td></tr>
+      <tr><td><b>Coverage scope</b> — product liability, public/general liability, recall expense if listed; limits and deductibles if your customers ask</td><td>The scope field (or notes for detail)</td><td>Copied from the certificate, not summarised from memory; the build has no separate limits or deductible fields</td></tr>
+      <tr><td><b>Named entities</b> — the legal entity insured and the sites or additional insureds named</td><td>The scope field or notes, as printed</td><td>The build has no separate named-insured field; the text is what a customer will read</td></tr>
+      <tr><td>Policy number and issuer</td><td>Reference and issuer fields</td><td>What the renewal request and the supplier's broker will refer to</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="window">Asking once, at the right window</h2>
+  <p>Set the first request earlier than for other documents. A renewed food safety certificate usually exists before the old one expires; an insurance renewal can involve underwriting questions and a broker in the middle, so start at the first prompt. CertLedger's windows are fixed at 90, 60 and 30 days (R3): the 90-day window is where a first request belongs for a certificate of insurance, and the 60-day and 30-day windows are the follow-ups. Ask for the renewed certificate, not a promise that coverage continues.</p>
+  <p>If a supplier says coverage auto-renews, record the stated policy period and still request the renewed certificate when the period ends. The file should hold the document, not the assurance. A renewal request draft is one click from any non-current COI row; it names the contact, the document type, the reference, the expiry date and the days left. You copy it into your own mailbox — CertLedger does not send anything.</p>
+
+  <h2 id="history">Keeping the history when a policy renews</h2>
+  <p>Record the new policy period when the renewed certificate arrives instead of overwriting the old record. Customers sometimes ask about cover during a past shipment window, and the history is the answer. Add the new certificate as a new record and mark the old one superseded: under R4 a superseded record is ignored when the current document is chosen, while the old rows stay visible in the supplier and document history. Before filing the new one, check the dates, the scope, the limits and the named entity against the old certificate — a renewal that quietly drops a site or changes the insured entity is exactly what the register is meant to make visible.</p>
+
+  <h2 id="build">What CertLedger does, and does not do</h2>
+  <p>CertLedger (working name) keeps insurance rows in the same supplier × document matrix as certificates, specifications and declarations, with the scope field beside the dates, the fixed 30/60/90-day windows, a renewal draft per non-current item and a printable A4 audit pack. It records what the certificate says. It does not judge whether the cover is sufficient, does not verify that the certificate is genuine, and does not interpret insurance or contract requirements.</p>
+
+  <h2 id="faq">Questions that come up</h2>
+  <div class="faq">
+    <details open><summary>What if a supplier says coverage auto-renews?</summary>
+      <p>Record the stated policy period and still request the renewed certificate when the period ends. The file should hold the document, not the assurance.</p></details>
+    <details><summary>Should limits and deductibles go in the register?</summary>
+      <p>If your customers ask for them, record them as printed — in the scope field or notes, since the build has no separate limits fields. If nobody asks, the expiry, scope and named-entity text matter more.</p></details>
+    <details><summary>Is the certificate holder the same as an additional insured?</summary>
+      <p>No. A certificate holder is the recipient of the certificate; an additional insured is a party added to the policy by endorsement. A certificate naming someone as certificate holder does not make them an additional insured (New York State DFS OGC opinion 10-09-12, checked 18 December 2026). Ask your broker or legal contact what your customer's requirement actually needs.</p></details>
+    <details><summary>Can I record the policy start date separately from the expiry?</summary>
+      <p>Yes — the issue date field holds the policy start, and the expiry date field holds the end date as printed. If the certificate only gives a validity period, enter the issue date and validity months and the expiry is calculated (R5).</p></details>
+    <details><summary>The certificate names a parent company, not the plant that ships to us.</summary>
+      <p>Record exactly what the certificate says, in the scope or notes field, and raise the mismatch with your broker or legal contact. The register cannot decide whether the cover applies to that site.</p></details>
+    <details><summary>Does CertLedger check the certificate's authenticity?</summary>
+      <p>No. Every date, reference and scope line is what you entered. The build does not confirm that a document is genuine and is not regulatory or insurance advice.</p></details>
+  </div>
+
+  <div class="related">
+    <h2>Related guides</h2>
+    <ul>
+      <li><a href="supplier-certificate-expiry-tracking.html">Supplier certificate expiry tracking</a></li>
+      <li><a href="halal-certificate-renewal-tracking.html">Halal certificate renewal tracking</a></li>
+      <li><a href="supplier-document-request-email-templates.html">Supplier document request email templates</a></li>
+      <li><a href="supplier-questionnaire-spec-sheet-expiry.html">Supplier questionnaires and spec sheets expire too</a></li>
+      <li><a href="co-packer-supplier-document-checklist.html">Co-packer document checklist</a></li>
+      <li><a href="../tools/supplier-document-expiry-checker.html">Free supplier document expiry checker</a></li>
+      <li><a href="supplier-document-retention-records.html">Supplier document retention: how long to keep what</a></li>
+    </ul>
+  </div>
+
+  <div class="cta-card">
+    <h2>Put insurance beside the other certificates</h2>
+    <p>On one supplier × document matrix, with fixed 30/60/90-day windows and a renewal draft per non-current item.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="../app.html">Open the workspace</a>
+      <a class="btn" href="../assets/downloads/certledger-register-template.xlsx">Download the register template</a>
+    </div>
+  </div>
+
+  <p class="doc-foot">CertLedger records the dates you entered and drafts supplier requests. It does not confirm that a document is genuine and is not regulatory advice. <a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a> · <a href="../methodology.html">Rules R1–R10</a></p>
+</main>
+
+<footer class="sitefoot">
+  <div class="site-wrap">
+    <div class="links">
+      <a href="../index.html">CertLedger</a>
+      <a href="../app.html">Workspace</a>
+      <a href="../tools/supplier-document-expiry-checker.html">Free expiry checker</a>
+      <a href="../methodology.html">Rules</a>
+      <a href="index.html">Guides</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../terms.html">Terms</a>
+    </div>
+    <p>CertLedger records the dates you entered and drafts supplier requests. It does not confirm that a document is genuine and is not regulatory advice.</p>
+  </div>
+</footer>
+</body>
+</html>

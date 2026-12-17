@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supplier Document Expiry Checker — See What Expires in 30, 60, 90 Days</title>
+<meta name="description" content="Paste your supplier document list and see which certificates, specs and declarations expire in the next 30, 60 and 90 days. Free, runs in your browser, nothing is uploaded.">
+<link rel="canonical" href="https://haha4749-pixel.github.io/cert-ledger/tools/supplier-document-expiry-checker.html">
+<meta property="og:title" content="Supplier Document Expiry Checker — CertLedger">
+<meta property="og:description" content="Paste a supplier document list and see what is expired or expires in 30, 60 and 90 days. Free, local, no account.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://haha4749-pixel.github.io/cert-ledger/tools/supplier-document-expiry-checker.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/app.css">
+<link rel="stylesheet" href="../assets/css/site.css">
+<style>
+  .verdict-box { padding: 12px 15px; border-radius: 10px; background: var(--brand-soft); border: 1px solid #cbe3e8; font-size: .93rem; margin-bottom: 14px; color: var(--ink); }
+  .toolgrid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 24px; align-items: start; }
+  @media (max-width: 900px) { .toolgrid { grid-template-columns: 1fr; } }
+  textarea#paste { min-height: 300px; font-size: .8rem; }
+  .tool-page-title { font-size: 1.7rem; margin-bottom: 8px; }
+  @media (max-width: 640px) { .tool-page-title { font-size: 1.32rem; } }
+  .refrow { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; margin-bottom: 10px; }
+  .refrow .field { margin: 0; }
+  .refrow input[type=date] { max-width: 170px; }
+  .print-only { display: none; }
+  @media print {
+    .sitebar, .sitefoot, .no-print, section.band.tight:last-of-type { display: none !important; }
+    body.site { background: #fff; }
+    section.band { padding: 0 !important; border: 0 !important; }
+    .site-wrap { max-width: none; padding: 0; }
+    .toolgrid { display: block; }
+    .card, .tool-card { box-shadow: none; border-color: #b9c4c7; break-inside: avoid; }
+    .table-wrap { border: 1px solid #b9c4c7; }
+    table.data { font-size: 8.6pt; }
+    tr { break-inside: avoid; }
+    .print-only { display: block; font-size: .78rem; color: #444; margin-top: 12px; }
+    @page { size: A4; margin: 12mm; }
+  }
+</style>
+</head>
+<body class="site">
+
+<header class="sitebar">
+  <div class="inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">CL</span> CertLedger</a>
+    <nav>
+      <a href="../index.html#how" class="hide-sm">How it works</a>
+      <a href="../guides/index.html" class="hide-sm">Guides</a>
+      <a href="../index.html#free-tools" class="hide-sm">Free tools</a>
+      <a class="btn btn-sm btn-primary" href="../app.html">Open workspace</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="band tight" style="padding-top:34px">
+  <div class="site-wrap">
+    <div class="eyebrow">Free · no account · text stays in this page</div>
+    <h1 class="tool-page-title">Supplier Document Expiry Checker — see what expires in 30, 60, 90 days</h1>
+    <p class="sec-sub" id="intro">Paste your supplier document list and see which certificates, specs and declarations expire in the next 30, 60 and 90 days. Free, runs in your browser, nothing is uploaded.</p>
+
+    <div class="toolgrid">
+      <div class="no-print">
+        <div class="refrow">
+          <label class="field"><span>Check dates against</span><input type="date" id="refdate"></label>
+          <button type="button" class="btn btn-sm btn-ghost" id="use-today">Use today</button>
+        </div>
+        <p class="field-hint" style="margin-top:-4px">Today by default. Set a planned audit date to see which documents will have expired by then.</p>
+        <label class="field">
+          <span>Supplier document list — one document per row</span>
+          <textarea id="paste" placeholder="Supplier, Document, Expiry date&#10;Andalusian Grove S.L., BRCGS certificate, 2026-12-06&#10;Nordic Berry Cooperative, Organic certificate, 2027-01-12"></textarea>
+        </label>
+        <div class="row">
+          <button type="button" class="btn btn-primary" id="run">Check expiry windows</button>
+          <button type="button" class="btn" id="sample">Load an example</button>
+          <button type="button" class="btn btn-ghost" id="clear">Clear</button>
+        </div>
+        <p class="field-hint">Columns: Supplier, Document, Expiry date. Comma, semicolon, tab or | all work; two columns (Document, Expiry date) also work. Dates: <span class="mono">YYYY-MM-DD</span> is best; <span class="mono">5 Jan 2027</span> and <span class="mono">Jan 5, 2027</span> are read too. A date like <span class="mono">01/02/2027</span> is reported as ambiguous instead of guessed.</p>
+      </div>
+
+      <div>
+        <div id="out">
+          <div class="tool-card">
+            <h3>What is checked</h3>
+            <ul class="small" style="margin:8px 0 0;padding-left:18px;color:var(--ink-2);display:grid;gap:5px">
+              <li>One row per document: supplier, document, expiry date</li>
+              <li>Sorts rows into expired, 0–30, 31–60, 61–90 days and later</li>
+              <li>Keeps unreadable or ambiguous dates in a separate list</li>
+              <li>Runs in this page — the text you paste is not sent anywhere</li>
+            </ul>
+            <p class="small muted" style="margin:10px 0 0">What it does not do: it does not verify a certificate, does not know which documents you require, and keeps no record. That is what the <a href="../app.html">workspace</a> is for.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band tight">
+  <div class="site-wrap">
+    <div class="eyebrow">Next step</div>
+    <h2 class="sec" style="font-size:1.2rem">A checker gives you a snapshot. The workspace keeps it current.</h2>
+    <p class="small" style="color:var(--ink-2);max-width:48em">Add suppliers, record each document once, and the matrix shows every 30/60/90-day window with the missing, undated and date-error items kept visible. Before an audit, print the A4 audit pack in one go. The renewal request draft for each expiring document is one click away — you send it from your own mail.</p>
+    <div class="row"><a class="btn btn-primary" href="../app.html">Open CertLedger</a><a class="btn" href="audit-pack-checklist.html">Audit pack checklist generator</a></div>
+    <p class="small muted" style="margin:12px 0 0">Want to stay in a spreadsheet? The free <a href="../assets/downloads/certledger-register-template.xlsx">register template (xlsx)</a> applies the same 30/60/90-day windows to 200 rows, with a calculated expiry and an audit pack summary sheet.</p>
+  </div>
+</section>
+
+<footer class="sitefoot">
+  <div class="site-wrap">
+    <div class="links">
+      <a href="../index.html">CertLedger</a>
+      <a href="../app.html">Workspace</a>
+      <a href="../guides/index.html">Guides</a>
+      <a href="../methodology.html">Rules</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../terms.html">Terms</a>
+      <a href="../refund.html">Refunds</a>
+    </div>
+    <p>This checker sorts the dates you paste. It does not verify that a document is genuine and is not regulatory advice.</p>
+  </div>
+</footer>
+</main>
+
+<script src="../assets/js/engine.js"></script>
+<script src="expiry-checker.js"></script>
+</body>
+</html>

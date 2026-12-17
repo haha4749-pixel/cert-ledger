@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQF Supplier Approval Records: Keeping Certificates Current Between Audits — CertLedger Guides</title>
+<meta name="description" content="SQF clause 2.3.4 asks for a current record of approved suppliers. What the record has to hold, which fields go stale, and the review routine between audits.">
+<link rel="canonical" href="https://haha4749-pixel.github.io/cert-ledger/guides/sqf-supplier-approval-records.html">
+<meta property="og:title" content="SQF Supplier Approval Records: Keeping Certificates Current Between Audits">
+<meta property="og:description" content="The approval decision is made once. The records behind it have to stay current. A register routine for clause 2.3.4.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://haha4749-pixel.github.io/cert-ledger/guides/sqf-supplier-approval-records.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/app.css">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/guides.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"SQF Supplier Approval Records: Keeping Certificates Current Between Audits","description":"SQF clause 2.3.4 asks for a current record of approved suppliers. What the record has to hold, which fields go stale, and the review routine between audits.","datePublished":"2026-12-18","dateModified":"2026-12-18","author":{"@type":"Organization","name":"CertLedger"},"publisher":{"@type":"Organization","name":"CertLedger"},"mainEntityOfPage":"https://haha4749-pixel.github.io/cert-ledger/guides/sqf-supplier-approval-records.html"}
+</script>
+</head>
+<body class="site">
+
+<header class="sitebar">
+  <div class="inner">
+    <a class="brand" href="../index.html"><span class="brand-mark">CL</span> CertLedger</a>
+    <nav>
+      <a href="../index.html#how" class="hide-sm">How it works</a>
+      <a href="../index.html#pricing" class="hide-sm">Pricing</a>
+      <a href="index.html">Guides</a>
+      <a href="../tools/supplier-document-expiry-checker.html" class="hide-sm">Free checker</a>
+      <a class="btn btn-sm btn-primary" href="../app.html">Open workspace</a>
+    </nav>
+  </div>
+</header>
+
+<main class="site-wrap doc-wrap doc">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">CertLedger</a><span class="sep">/</span><a href="index.html">Guides</a><span class="sep">/</span><span>SQF approval records</span></nav>
+
+  <div class="guide-head">
+    <div class="eyebrow">Guide 15 · Standards</div>
+    <h1>SQF Supplier Approval Records: Keeping Certificates Current Between Audits</h1>
+    <p class="guide-lead">A supplier is approved on a date, and from that day the evidence behind the approval starts ageing. The clause asks for a current record of approved suppliers; the work is keeping the record true in the eleven months between the audit and the next certificate. This guide covers what the record has to hold and what to check.</p>
+    <div class="guide-meta"><span>Updated 18 December 2026</span><span>8 min read</span><span>Record-keeping guidance, not legal advice</span></div>
+  </div>
+
+  <div class="callout info"><b>Check the code itself.</b> The references here are to the SQF Food Safety Code: Food Manufacturing, <b>Edition 9</b>, clause <b>2.3.4</b> (Approved Supplier Program) and its Edition 9 amendment, checked against the published code on 18 December 2026. <b>Edition 10 has been published</b> and clause numbering can differ, so read the edition your site is audited against before quoting a number. This page describes record keeping; it does not reproduce the code.</div>
+
+  <div class="toc">
+    <div class="eyebrow">In this guide</div>
+    <ol>
+      <li><a href="#what">What clause 2.3.4 asks for, in outline</a></li>
+      <li><a href="#record">The approval record: fields that go stale</a></li>
+      <li><a href="#status">Expiry date is not approval status</a></li>
+      <li><a href="#review">Review dates for documents that never expire</a></li>
+      <li><a href="#routine">The routine: weekly, monthly, quarterly</a></li>
+      <li><a href="#faq">Questions that come up</a></li>
+    </ol>
+  </div>
+
+  <h2 id="what">What clause 2.3.4 asks for, in outline</h2>
+  <p>In Edition 9, the approved supplier program is mandatory. Read together, the clauses ask for four things a record has to support:</p>
+  <ul>
+    <li><b>A documented procedure.</b> 2.3.4.1 requires the responsibility and procedure for selecting, evaluating, approving and monitoring an approved supplier to be documented and implemented, and a <b>current record</b> of approved suppliers, receiving inspections and supplier audits to be maintained.</li>
+    <li><b>A risk-based program.</b> 2.3.4.2 bases the program on the supplier's past performance and the risk level of the material, ingredient, packaging or service, and lists what it must contain at a minimum: agreed specifications, the level of risk applied, a summary of the food safety controls the supplier implements, the methods for granting approved status, the methods and frequency of monitoring, details of certificates of conformance where required, and the methods and frequency of reviewing supplier performance and status.</li>
+    <li><b>Verification of what arrives.</b> 2.3.4.3 puts certificates of conformance, certificates of analysis, or sampling and testing in the verification of raw materials, with the frequency set by the site.</li>
+    <li><b>Contact details in the register.</b> Edition 9 <b>amendment 002</b> (implementation date 20 February 2026) states that approved supplier registers shall include supplier contact details and that all approved and emergency suppliers shall be registered.</li>
+  </ul>
+  <p>None of that is a form design. The test at audit is narrower and harder: is the record still true on the day someone reads it? Most failures are not at the approval decision — they are the certificate that expired in March, the site change nobody recorded, and the renewal that arrived by email and never reached the list.</p>
+
+  <h2 id="record">The approval record: fields that go stale</h2>
+  <p>Each row below is a field an auditor can ask about. The middle column is how the field goes wrong without anyone deciding to let it.</p>
+  <table>
+    <thead><tr><th>Field</th><th>How it goes stale</th><th>What keeps it current</th></tr></thead>
+    <tbody>
+      <tr><td><b>Supplier legal name and site</b></td><td>The supplier acquires, moves or re-registers a production site</td><td>Re-check when a new certificate arrives — the certificate names the site</td></tr>
+      <tr><td><b>Contact for documents</b></td><td>The person who sent certificates leaves; the address bounces</td><td>Contact name and email on the supplier record, checked when a request bounces (amendment 002)</td></tr>
+      <tr><td><b>Scope of approval</b> (materials, products)</td><td>A new ingredient is bought from the same supplier and the scope is not amended</td><td>Record the material or product range on the document row, not only on the supplier</td></tr>
+      <tr><td><b>Basis of approval</b> (certificate, audit, questionnaire)</td><td>The basis changes and the old one stays in the record</td><td>Note the basis beside the evidence document; 2.3.4.2 expects the method to be recorded</td></tr>
+      <tr><td><b>Evidence document, reference, issuer</b></td><td>A renewal replaces the certificate; the old number stays on the list</td><td>Record the new reference and mark the old record superseded rather than deleting it</td></tr>
+      <tr><td><b>Issue and expiry dates</b></td><td>Expiry passes and the row still reads approved</td><td>Windows at 90, 60 and 30 days before expiry; expired shows as expired, never as current</td></tr>
+      <tr><td><b>Approval status</b> (approved, conditional, suspended)</td><td>Status never changed after a lapsed certificate or a failed audit</td><td>Decide the status against the evidence date and log the decision and who made it</td></tr>
+      <tr><td><b>Monitoring frequency and next review</b></td><td>The review is annual by habit, or not set at all</td><td>2.3.4.2 asks for the method and frequency; record the interval and the next date</td></tr>
+    </tbody>
+  </table>
+  <p>A useful pre-audit exercise is to take ten supplier rows at random and ask, for each field, whether the value is true today. It takes twenty minutes and usually finds two rows that are not.</p>
+
+  <h2 id="status">Expiry date is not approval status</h2>
+  <p>An approval record carries two dates that mean different things:</p>
+  <ul>
+    <li>The <b>document expiry date</b> is printed on the certificate. It is a fact about the paper.</li>
+    <li>The <b>approval status</b> is your decision about whether the supplier may still be used. It is a judgement made against your procedure.</li>
+  </ul>
+  <p>Collapsing the two is where honest records turn into convenient ones. "Approved, certificate lapsed six weeks ago" is two facts pretending to be one line. A certificate in date does not by itself approve a supplier for a new material; a lapsed certificate does not always mean immediate suspension, if your procedure sets out an interim measure and who signs it off. What a record cannot do is show "approved" with no note while the evidence behind it is out of date.</p>
+  <p>The practical rule: when a required document moves out of date, the record shows the expiry and the status separately, with the action taken and the date. If the supplier stays in use, the reason is written down where the next person will look for it.</p>
+
+  <h2 id="review">Review dates for documents that never expire</h2>
+  <p>Specification sheets, questionnaires and allergen declarations often carry no expiry. The register never flags them, so they stay in the file for years with the answers they had at intake.</p>
+  <p>Give them a review date. Twelve months from receipt is a workable default for a stable material; six months for a high-risk material or a supplier that reformulates often. A passed review date is treated the same way as an expired certificate: a task, with an owner, not a footnote.</p>
+  <div class="callout"><b>How this fits a register built around expiry dates.</b> CertLedger has no separate review-date field. Enter the <b>review date in the expiry date field</b> and write "review date" in the notes or the document title, so nobody reads the row as a certificate that expires. The fixed 30/60/90-day windows then do the reminding. If you leave the row undated it reads <b>No expiry</b>, is never counted as current and never appears in a window — honest, but nothing will prompt you.</div>
+
+  <h2 id="routine">The routine: weekly, monthly, quarterly</h2>
+  <ol>
+    <li><b>Weekly, ten minutes:</b> look at what expires in the next 90 days. The 90-day window is the point at which a renewal request is still a request and not an apology.</li>
+    <li><b>Monthly, half an hour:</b> sweep the overdue list. For each item, record the status decision — waiting on the supplier, interim measure with a name and a date, or suspended — and send the next request.</li>
+    <li><b>Quarterly:</b> review the oldest review dates and the rows with no usable date, and check that the monitoring frequency recorded for each supplier still matches the risk level you assigned.</li>
+    <li><b>Before every audit:</b> print the pack from the register rather than retyping it. A pack generated from the same rows the daily work uses cannot disagree with them; a copy typed for the auditor becomes a second, competing version the moment a document arrives.</li>
+  </ol>
+  <p>The sequence matters more than the interval. A monthly sweep that starts from the oldest expiry date finds the stale rows first; one that starts from whichever supplier emailed most recently finds the loudest supplier instead.</p>
+
+  <h2 id="faq">Questions that come up</h2>
+  <div class="faq">
+    <details open><summary>Is an approval record the same as an approved supplier list?</summary>
+      <p>No. The list says who is approved for what; the record holds the basis — the certificate, audit or questionnaire, with its reference, scope and expiry — plus the dates and the decisions. An auditor will ask for the evidence behind a line on the list.</p></details>
+    <details><summary>Do we need to re-approve a supplier when a certificate is renewed?</summary>
+      <p>Your procedure decides. At minimum, record the new certificate with its scope and dates, mark the old record superseded, and note that the approval basis is still met. A narrower scope, a failed audit or a gap between certificates can call for a fresh decision, and 2.3.4.2 expects the method for granting approved status to be written down.</p></details>
+    <details><summary>Can a supplier's own SQF or BRCGS certificate be the approval basis?</summary>
+      <p>That is a risk-based decision your procedure makes, and sourcing from an audited supplier is a recognised basis for one. What the record has to show is the certificate itself: its scheme, site, scope and expiry, not just the word "certified". A current certificate for a different site does not cover the material you buy.</p></details>
+    <details><summary>Our auditor asked for the approval date. Which date?</summary>
+      <p>Normally the date the approval decision was made, which is not the certificate's issue date. Record both: "approved by, date approved" and the evidence document with its own issue and expiry dates.</p></details>
+    <details><summary>We have thirty suppliers. Is a spreadsheet enough?</summary>
+      <p>Often, at that size. It stops working when one supplier holds several documents on different dates, when requirements differ per supplier, and when the audit pack has to be produced from the list. The <a href="supplier-certificate-expiry-tracking.html">expiry tracking guide</a> describes the signs.</p></details>
+  </div>
+
+  <div class="related">
+    <h2>Related guides</h2>
+    <ul>
+      <li><a href="brcgs-supplier-approval-records.html">Supplier approval records for BRCGS audits</a></li>
+      <li><a href="supplier-certificate-expiry-tracking.html">Supplier certificate expiry tracking</a></li>
+      <li><a href="supplier-onboarding-document-checklist.html">Supplier onboarding documents: a checklist for the first audit</a></li>
+      <li><a href="supplier-spec-sheet-version-control.html">Supplier spec sheet version control</a></li>
+      <li><a href="audit-document-checklist-suppliers.html">Audit document checklist</a></li>
+    </ul>
+  </div>
+
+  <div class="cta-card">
+    <h2>Keep the approval tied to its evidence</h2>
+    <p>One row per supplier and document type, with the reference, issuer, scope and expiry beside the status, and the audit pack printed from the same rows.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="../app.html">Open the workspace</a>
+      <a class="btn" href="../methodology.html">Read rules R1–R10</a>
+    </div>
+  </div>
+
+  <p class="doc-foot">CertLedger records the dates you entered and drafts supplier requests. It does not confirm that a document is genuine and is not regulatory advice. <a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a> · <a href="../methodology.html">Rules R1–R10</a></p>
+</main>
+
+<footer class="sitefoot">
+  <div class="site-wrap">
+    <div class="links">
+      <a href="../index.html">CertLedger</a>
+      <a href="../app.html">Workspace</a>
+      <a href="../tools/supplier-document-expiry-checker.html">Free expiry checker</a>
+      <a href="../methodology.html">Rules</a>
+      <a href="index.html">Guides</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../terms.html">Terms</a>
+    </div>
+    <p>CertLedger records the dates you entered and drafts supplier requests. It does not confirm that a document is genuine and is not regulatory advice.</p>
+  </div>
+</footer>
+</body>
+</html>
