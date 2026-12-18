@@ -105,3 +105,8 @@ p.sec-sub { color: var(--muted); max-width: 44em; margin-bottom: 22px; }
 
 /* demo card table sits flush inside the card */
 .demo .table-wrap { border: 0; border-radius: 0; }
+
+/* plan call to action (launch notice, mailto — nothing is sent by the page) */
+.plan .plan-cta { margin-top: auto; padding-top: 14px; }
+.plan .plan-cta .btn { width: 100%; justify-content: center; text-align: center; }
+.notify-note { font-size: .8rem; color: var(--muted); margin-top: 8px; }
