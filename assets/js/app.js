@@ -44,6 +44,34 @@
     Lite: { suppliers: Infinity, documents: Infinity }
   };
 
+  /* Paid-launch gate (assets/js/license.js). With PAID_LAUNCH_ENABLED = false nothing changes:
+     the plan selector stays a preview and limits are not enforced, exactly as before. */
+  var L = window.CertLicense;
+  function currentPlan() { return L ? L.effectivePlan(state.settings || {}) : ((state.settings && state.settings.plan) || 'Free'); }
+  function paidLaunch() { return !!(L && L.enabled()); }
+  function planLimits() { return PLAN_LIMITS[currentPlan()] || PLAN_LIMITS.Free; }
+  function upgradeModal(what) {
+    var f = PLAN_LIMITS.Free;
+    var body = '<p>The Free plan keeps ' + f.suppliers + ' suppliers and ' + f.documents + ' documents. You have reached the ' + esc(what) + ' limit.</p>' +
+      '<p class="small muted">' + esc(L.CONFIG.PRO_LABEL) + ' (' + esc(L.CONFIG.PRO_PRICE) + ') removes the limits. Nothing you have recorded is deleted or locked. Already bought? Enter your licence key in Settings.</p>';
+    var foot = (L.showBuyButton() ? '<a class="btn btn-primary" href="' + esc(L.CONFIG.CHECKOUT_URL) + '" target="_blank" rel="noopener">Get ' + esc(L.CONFIG.PRO_LABEL) + '</a>' : '') +
+      '<button type="button" class="btn" data-act="go-settings-licence">Enter licence key</button>';
+    openModal('Free plan limit reached', body, foot);
+  }
+  function licenceCard() {
+    var key = (state.settings || {}).licenseKey;
+    var on = L.isValid(key);
+    var plan = currentPlan();
+    return '<div class="card" id="licence-card"><div class="card-head"><h2>Plan</h2><span class="spacer"></span><span class="plan-chip' + (plan === 'Free' ? ' free' : '') + '">' + esc(plan) + '</span></div><div class="card-body">' +
+      (on
+        ? '<p class="small muted">Licensed on this device (key ' + esc(L.mask(key)) + ').</p><button type="button" class="btn btn-sm" data-act="remove-licence">Remove licence</button>'
+        : '<p class="small muted">Free keeps ' + PLAN_LIMITS.Free.suppliers + ' suppliers and ' + PLAN_LIMITS.Free.documents + ' documents. Bought ' + esc(L.CONFIG.PRO_LABEL) + '? Paste the licence key from your purchase.</p>' +
+          '<div class="row tight"><input type="text" id="licence-key" placeholder="' + L.PREFIX + '-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false" style="max-width:240px">' +
+          '<button type="button" class="btn btn-sm" data-act="activate-licence">Activate</button></div>' +
+          (L.showBuyButton() ? '<p><a class="btn btn-sm btn-primary" href="' + esc(L.CONFIG.CHECKOUT_URL) + '" target="_blank" rel="noopener">Get ' + esc(L.CONFIG.PRO_LABEL) + '</a></p>' : '')) +
+      '</div></div>';
+  }
+
   /* ------------------------------------------------------------------ boot */
 
   function boot() {
@@ -176,7 +204,7 @@
 
     // app bar
     $('#ws-name').textContent = (state.settings && state.settings.company) || 'Workspace';
-    var plan = (state.settings && state.settings.plan) || 'Free';
+    var plan = currentPlan();
     var chipEl = $('#plan-chip');
     chipEl.textContent = plan;
     chipEl.className = 'plan-chip' + (plan === 'Free' ? ' free' : '');
@@ -650,6 +678,7 @@
       '<button type="button" class="btn btn-primary" data-act="save-settings">Save details</button>' +
       '</div></div>' +
 
+      (paidLaunch() ? licenceCard() :
       '<div class="card"><div class="card-head"><h2>Plan preview</h2><span class="spacer"></span><span class="plan-chip' + (plan === 'Free' ? ' free' : '') + '">' + esc(plan) + '</span></div><div class="card-body">' +
       '<label class="field"><span>Planned plan</span><select id="set-plan">' +
       ['Free', 'Pro', 'Consultant', 'Lite'].map(function (p) { return '<option value="' + p + '"' + (plan === p ? ' selected' : '') + '>' + p + '</option>'; }).join('') +
@@ -657,7 +686,7 @@
       '<p class="small muted">Limit shown for this plan: ' + (lim.suppliers === Infinity ? 'unlimited' : lim.suppliers) + ' suppliers, ' + (lim.documents === Infinity ? 'unlimited' : lim.documents) + ' documents. ' +
       'Nothing is charged in this build: there is no checkout and the limits are not enforced — the selector is a preview.</p>' +
       '<button type="button" class="btn" data-act="save-settings">Save plan</button>' +
-      '</div></div>' +
+      '</div></div>') +
 
       '<div class="card"><div class="card-head"><h2>Backup and restore</h2></div><div class="card-body">' +
       '<p class="small" style="color:var(--ink-2)">The workspace lives in this browser only. A JSON backup holds every supplier, document record, requirement, audit and log entry.</p>' +
@@ -714,6 +743,7 @@
     var id = $('#sup-id').value;
     var name = $('#sup-name').value.trim();
     if (!name) { toast('A supplier needs a name.', true); return; }
+    if (!id && !L.canAdd(state.suppliers.length, planLimits().suppliers).allowed) { upgradeModal('supplier'); return; }
     var obj = {
       id: id || S.newId('sup'), name: name,
       category: $('#sup-category').value, country: $('#sup-country').value.trim(),
@@ -763,6 +793,7 @@
     var supplierId = $('#doc-supplier-select').value;
     var typeId = $('#doc-type').value;
     if (!typeId) { toast('Choose a document type.', true); return; }
+    if (!id && !L.canAdd(state.documents.length, planLimits().documents).allowed) { upgradeModal('document'); return; }
     var issued = $('#doc-issued').value.trim();
     var expires = $('#doc-expires').value.trim();
     var validity = $('#doc-validity').value.trim();
@@ -944,6 +975,22 @@
       case 'new-supplier': openSupplierModal(null); break;
       case 'edit-supplier': openSupplierModal(supplierById(el.getAttribute('data-id'))); break;
       case 'save-supplier': saveSupplier(); break;
+      case 'activate-licence': {
+        var lk = $('#licence-key') ? $('#licence-key').value : '';
+        if (!L.isValid(lk)) { toast('That licence key is not valid. Copy it again from your purchase.', true); break; }
+        var ls = state.settings || {};
+        ls.licenseKey = L.normalize(lk); ls.plan = L.CONFIG.PRO_PLAN;
+        S.saveSettings(ls).then(function () { state.settings = ls; toast(L.CONFIG.PRO_LABEL + ' activated on this device'); render(); });
+        break;
+      }
+      case 'remove-licence': {
+        if (!window.confirm('Remove the licence from this device and go back to the Free limits?')) break;
+        var rs = state.settings || {};
+        delete rs.licenseKey; rs.plan = L.CONFIG.FREE_PLAN;
+        S.saveSettings(rs).then(function () { state.settings = rs; toast('Licence removed — back on Free'); render(); });
+        break;
+      }
+      case 'go-settings-licence': closeModal(); location.hash = '#/settings'; render(); break;
       case 'delete-supplier': {
         var sid = el.getAttribute('data-id');
         var sup = supplierById(sid);
