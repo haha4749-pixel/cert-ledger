@@ -9,6 +9,9 @@
  * buttons, the card under the guide, the same-maker box). Those are found by their English
  * text (the dictionary's English entry), so the markup stays plain. Pressing a language
  * link saves the choice, like the app's switcher; a shared ?lang= link alone does not.
+ * 0010: the links in those boxes (the one-click sample, Pro pricing, the other two tools)
+ * carry ?lang= for Spanish or French, so the app, the landing and the sibling tools open in
+ * the language the visitor is reading; English links stay as they are in the HTML.
  * No network, nothing sent.
  */
 (function (root) {
@@ -55,6 +58,21 @@
         n++;
       });
     });
+    carryLang(doc, I, l);
+    return n;
+  }
+
+  function carryLang(doc, I, l) {
+    if (!doc || !I || !I.withLang) return 0;
+    var n = 0;
+    Array.prototype.forEach.call(doc.querySelectorAll('.cta-card, [data-guide-cta]'), function (box) {
+      Array.prototype.forEach.call(box.querySelectorAll('a'), function (a) {
+        var h = a.getAttribute('href');
+        if (!h || h.charAt(0) === '#' || /^mailto:/i.test(h) || a.getAttribute('data-guide-setlang') !== null) return;
+        var next = I.withLang(h, l);
+        if (next !== h) { a.setAttribute('href', next); n++; }
+      });
+    });
     return n;
   }
 
@@ -77,7 +95,7 @@
     return l;
   }
 
-  var api = { pickLang: pickLang, keysFor: keysFor, apply: apply, run: run };
+  var api = { pickLang: pickLang, keysFor: keysFor, apply: apply, carryLang: carryLang, run: run };
   if (root.CL) root.CL.GuideLang = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   run();

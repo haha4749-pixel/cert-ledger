@@ -70,7 +70,10 @@
       "faq.pro.q": "What would Pro add that Free does not?",
       "faq.pro.a": "Free keeps 5 suppliers and 25 documents with the expiry dashboard, the matrix, matrix CSV export and JSON backup. Pro removes the supplier and document limits and adds audit packs (A4 print and CSV), renewal request drafts and the change log, for $29/month or $199/year once checkout opens. Until then the workspace is free to use with your own data, and nothing in this build takes payment.",
       "faq.try.q": "Can I try it before deciding?",
-      "faq.try.a": "Yes. “Try the sample workspace” opens a sample supplier file in one click, without limits, so you can open the matrix, draft a renewal request and print an audit pack. When you are ready for your own suppliers, press “Start my own, free” on the sample guide: the sample is cleared and the ten standard document types stay. A licence bought later stays on this device when you load a sample, clear the workspace or restore a backup."
+      "faq.try.a": "Yes. “Try the sample workspace” opens a sample supplier file in one click, without limits, so you can open the matrix, draft a renewal request and print an audit pack. When you are ready for your own suppliers, press “Start my own, free” on the sample guide: the sample is cleared and the ten standard document types stay. A licence bought later stays on this device when you load a sample, clear the workspace or restore a backup.",
+      "landing.sib.h": "Other tools from the same maker",
+      "landing.sib.al": "AllergenLedger: allergen matrix, supplier evidence and label audit",
+      "landing.sib.coa": "CoaDesk: lot release decisions against each customer’s specification"
     },
     "es": {
       "fr.aria": "Recorrido por el ejemplo",
@@ -129,7 +132,10 @@
       "faq.pro.q": "¿Qué añadiría Pro que Free no tiene?",
       "faq.pro.a": "Free guarda 5 proveedores y 25 documentos con el panel de caducidades, la matriz, la exportación CSV de la matriz y la copia de seguridad JSON. Pro elimina los límites de proveedores y documentos y añade paquetes de auditoría (impresión A4 y CSV), borradores de solicitud de renovación y el registro de cambios, por 29 US$ al mes o 199 US$ al año cuando abra el pago. Hasta entonces, el espacio de trabajo es gratuito con sus propios datos, y nada en esta versión cobra.",
       "faq.try.q": "¿Puedo probarlo antes de decidir?",
-      "faq.try.a": "Sí. «Probar el espacio de ejemplo» abre un archivo de proveedores de ejemplo con un clic, sin límites, para que pueda abrir la matriz, redactar una solicitud de renovación e imprimir un paquete de auditoría. Cuando esté listo para sus propios proveedores, pulse «Empezar el mío, gratis» en la guía del ejemplo: el ejemplo se borra y se mantienen los diez tipos de documento estándar. Una licencia comprada más tarde se mantiene en este dispositivo al cargar un ejemplo, vaciar el espacio de trabajo o restaurar una copia de seguridad."
+      "faq.try.a": "Sí. «Probar el espacio de ejemplo» abre un archivo de proveedores de ejemplo con un clic, sin límites, para que pueda abrir la matriz, redactar una solicitud de renovación e imprimir un paquete de auditoría. Cuando esté listo para sus propios proveedores, pulse «Empezar el mío, gratis» en la guía del ejemplo: el ejemplo se borra y se mantienen los diez tipos de documento estándar. Una licencia comprada más tarde se mantiene en este dispositivo al cargar un ejemplo, vaciar el espacio de trabajo o restaurar una copia de seguridad.",
+      "landing.sib.h": "Otras herramientas del mismo creador",
+      "landing.sib.al": "AllergenLedger: matriz de alérgenos, evidencia de proveedores y auditoría de etiquetas",
+      "landing.sib.coa": "CoaDesk: decisiones de liberación de lotes según la especificación de cada cliente"
     },
     "fr": {
       "fr.aria": "Visite guidée de l’exemple",
@@ -188,7 +194,10 @@
       "faq.pro.q": "Qu’apporterait Pro que Free n’a pas ?",
       "faq.pro.a": "Free conserve 5 fournisseurs et 25 documents avec le tableau des échéances, la matrice, l’export CSV de la matrice et la sauvegarde JSON. Pro supprime les limites de fournisseurs et de documents et ajoute les dossiers d’audit (impression A4 et CSV), les brouillons de demande de renouvellement et le journal des modifications, pour 29 $ US par mois ou 199 $ US par an à l’ouverture du paiement. D’ici là, l’espace de travail est gratuit avec vos propres données, et rien dans cette version ne prend de paiement.",
       "faq.try.q": "Puis-je l’essayer avant de décider ?",
-      "faq.try.a": "Oui. « Essayer l’espace d’exemple » ouvre un dossier fournisseurs d’exemple en un clic, sans limites : vous pouvez ouvrir la matrice, rédiger une demande de renouvellement et imprimer un dossier d’audit. Quand vous êtes prêt pour vos propres fournisseurs, appuyez sur « Créer le mien, gratuitement » dans le guide de l’exemple : l’exemple est effacé et les dix types de documents standard restent. Une licence achetée plus tard reste sur cet appareil quand vous chargez un exemple, videz l’espace de travail ou restaurez une sauvegarde."
+      "faq.try.a": "Oui. « Essayer l’espace d’exemple » ouvre un dossier fournisseurs d’exemple en un clic, sans limites : vous pouvez ouvrir la matrice, rédiger une demande de renouvellement et imprimer un dossier d’audit. Quand vous êtes prêt pour vos propres fournisseurs, appuyez sur « Créer le mien, gratuitement » dans le guide de l’exemple : l’exemple est effacé et les dix types de documents standard restent. Une licence achetée plus tard reste sur cet appareil quand vous chargez un exemple, videz l’espace de travail ou restaurez une sauvegarde.",
+      "landing.sib.h": "Autres outils du même éditeur",
+      "landing.sib.al": "AllergenLedger : matrice allergènes, preuves fournisseurs et contrôle d’étiquette",
+      "landing.sib.coa": "CoaDesk : décisions de libération des lots selon la spécification de chaque client"
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);

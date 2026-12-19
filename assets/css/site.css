@@ -140,3 +140,10 @@ section[id] { scroll-margin-top: 66px; }
 
 /* paid launch (paid-launch.js): the hidden wording stays hidden even on .btn or grid rows */
 [data-paid][hidden] { display: none !important; }
+
+/* same-maker box on the landing (the guides carry the same box, styled in guides.css) */
+.sibling-sec { padding: 6px 0 34px; }
+.sibling-sec .sibling-tools { border-top: 1px solid var(--line); padding-top: 18px; font-size: .9rem; }
+.sibling-sec .sibling-tools h2 { font-size: 1rem; margin: 0 0 10px; }
+.sibling-sec .sibling-tools ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 7px; }
+.sibling-sec .sibling-tools span { color: var(--muted); }

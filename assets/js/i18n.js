@@ -65,10 +65,42 @@
 
   function getLang() { return lang; }
 
-  function restore() {
+  /* 0010: ?lang=es / ?lang=fr on a shared link (a guide, the landing, another tool from the same maker) */
+  function queryLang(search) {
+    var q = null;
+    try { q = new URLSearchParams(search || '').get('lang'); } catch (e) { q = null; }
+    return supported(q) ? String(q).toLowerCase() : null;
+  }
+
+  /* language for this page: ?lang= first, then the choice saved on this device, then English.
+     A ?lang= link is used for this visit only; it never overwrites the saved choice. */
+  function restore(search) {
     var saved = null;
     try { saved = root.localStorage && root.localStorage.getItem(STORE_KEY); } catch (e) { saved = null; }
-    return setLang(supported(saved) ? saved : DEFAULT, { persist: false });
+    if (search === undefined) search = root.location ? root.location.search : '';
+    var q = queryLang(search);
+    return setLang(q || (supported(saved) ? saved : DEFAULT), { persist: false });
+  }
+
+  /* the same link with ?lang=<l> (none for English); other parameters and the #hash are kept */
+  function withLang(href, l) {
+    var s = String(href == null ? '' : href), hash = '', i = s.indexOf('#');
+    if (i !== -1) { hash = s.slice(i); s = s.slice(0, i); }
+    var j = s.indexOf('?');
+    var base = j === -1 ? s : s.slice(0, j);
+    var parts = (j === -1 ? '' : s.slice(j + 1)).split('&').filter(function (p) { return p && p.split('=')[0] !== 'lang'; });
+    var next = supported(l) ? String(l).toLowerCase() : DEFAULT;
+    if (next !== DEFAULT) parts.push('lang=' + next);
+    return base + (parts.length ? '?' + parts.join('&') : '') + hash;
+  }
+
+  /* a page opened from a ?lang= link: after a pick in the switcher the address follows,
+     so a reload shows the picked language (the switcher has saved it) */
+  function syncUrlLang(l) {
+    var loc = root.location, hist = root.history;
+    if (!loc || !hist || !hist.replaceState || !queryLang(loc.search)) return false;
+    try { hist.replaceState(hist.state, '', withLang(loc.pathname + loc.search + loc.hash, l)); } catch (e) { return false; }
+    return true;
   }
 
   function onChange(fn) { listeners.push(fn); return function () { listeners = listeners.filter(function (x) { return x !== fn; }); }; }
@@ -94,6 +126,7 @@
     }).join('');
     select.addEventListener('change', function () {
       setLang(select.value);
+      syncUrlLang(select.value);
       apply(rootEl || root.document);
     });
   }
@@ -150,6 +183,7 @@
   NS.I18n = {
     LANGS: LANGS, DEFAULT: DEFAULT, STORE_KEY: STORE_KEY,
     register: register, t: t, has: has, setLang: setLang, getLang: getLang, restore: restore,
+    queryLang: queryLang, withLang: withLang, syncUrlLang: syncUrlLang,
     onChange: onChange, apply: apply, mountSwitcher: mountSwitcher, missingKeys: missingKeys,
     interpolate: interpolate, dicts: dicts,
     printPageCss: printPageCss, syncPrintStyle: syncPrintStyle

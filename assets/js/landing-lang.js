@@ -7,6 +7,8 @@
  * now, so each translated element gets its own lang attribute. No network, nothing sent.
  * Elements are found by their English text (the dictionary's English entry), so the
  * markup does not change. Text lives in i18n-firstrun.js.
+ * 0010: the same-maker box follows too, and the links into the app and to the other two
+ * tools carry ?lang= so they open in the language the visitor is reading.
  */
 (function (root) {
   'use strict';
@@ -50,6 +52,28 @@
       put(d.querySelector('summary'), 'faq.pro.qOn');
       put(d.querySelector('p'), 'faq.pro.aOn');
     });
+    /* 0010: the same-maker box */
+    var sib = doc.querySelector('[data-sibling-tools]');
+    if (sib) {
+      var sibKeys = Object.keys(I.dicts[I.DEFAULT]).filter(function (k) { return /^landing\.sib\./.test(k); });
+      all('h2, span', sib).forEach(function (el) {
+        var txt = (el.textContent || '').trim();
+        sibKeys.forEach(function (k) { if (en(k) === txt) put(el, k); });
+      });
+    }
+    return n;
+  }
+
+  function carryLang(doc, I, l) {
+    if (!doc || !I || !I.withLang) return 0;
+    var n = 0;
+    var sib = doc.querySelector('[data-sibling-tools]');
+    var links = Array.prototype.slice.call(doc.querySelectorAll('a[href^="app.html"]'))
+      .concat(sib ? Array.prototype.slice.call(sib.querySelectorAll('a')) : []);
+    links.forEach(function (a) {
+      var h = a.getAttribute('href'), next = I.withLang(h, l);
+      if (next !== h) { a.setAttribute('href', next); n++; }
+    });
     return n;
   }
 
@@ -60,10 +84,11 @@
     try { saved = root.localStorage && root.localStorage.getItem(I.STORE_KEY); } catch (e) { saved = null; }
     var l = pickLang(I, root.location && root.location.search, saved);
     apply(root.document, I, l);
+    if (l !== I.DEFAULT) carryLang(root.document, I, l);
     return l;
   }
 
-  var api = { pickLang: pickLang, apply: apply, run: run };
+  var api = { pickLang: pickLang, apply: apply, carryLang: carryLang, run: run };
   if (root.CL) root.CL.LandingLang = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   run();
