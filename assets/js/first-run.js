@@ -4,6 +4,12 @@
  * engine has already computed and gets back what to point the visitor at, so
  * the guide can only name a document the rules really flagged and plan
  * numbers that match the real limits. Tested in tests/first-run.test.js.
+ *
+ * 7th pass: finding(), steps() and planLines() take an optional translator
+ * tx(key, vars) (the app passes CL.I18n.t). Without it, or when tx has no entry
+ * for a key, the English template written here is used, so the English text is
+ * exactly what it was before; i18n-firstrun.js carries the same English strings
+ * plus Spanish and French.
  */
 (function (root, factory) {
   var api = factory();
@@ -40,41 +46,69 @@
     return null;
   }
 
-  function plural(n, word) { return n + ' ' + word + (n === 1 ? '' : 's'); }
+  function fill(str, vars) {
+    if (!vars) return str;
+    return String(str).replace(/\{(\w+)\}/g, function (m, name) {
+      return Object.prototype.hasOwnProperty.call(vars, name) && vars[name] != null ? String(vars[name]) : m;
+    });
+  }
 
-  /* One plain sentence about the flagged document. */
-  function finding(h) {
+  /* translated text when tx knows the key, otherwise the English template */
+  function say(tx, key, en, vars) {
+    var s = typeof tx === 'function' ? tx(key, vars) : undefined;
+    if (typeof s !== 'string' || s === key) s = fill(en, vars);
+    return s;
+  }
+
+  /* "1 day" / "3 days"; word is 'day', 'supplier' or 'document' */
+  function plural(n, word, tx) {
+    var one = n === 1;
+    return say(tx, 'fr.' + word + (one ? '.one' : '.other'), '{n} ' + word + (one ? '' : 's'), { n: n });
+  }
+
+  /* '$29/month or $199/year' in the chosen language; any other wording is left as written */
+  function priceText(price, tx) {
+    var m = /^\$(\d+(?:\.\d+)?)\/month or \$(\d+(?:\.\d+)?)\/year$/.exec(String(price || ''));
+    return m ? say(tx, 'fr.price', '${monthly}/month or ${annual}/year', { monthly: m[1], annual: m[2] }) : String(price || '');
+  }
+
+  /* One plain sentence about the flagged document. tx: optional translator (7th pass). */
+  function finding(h, tx) {
     if (!h) return '';
+    var date = h.expiryDate ? ' (' + h.expiryDate + ')' : '';
+    var v = { supplier: h.supplierName, doc: h.docTypeName, date: date };
     if (h.status === 'EXPIRED') {
       var ago = h.daysLeft != null ? -h.daysLeft : null;
-      return h.supplierName + ': the ' + h.docTypeName + ' expired ' + (ago === 0 ? 'today' : ago != null ? plural(ago, 'day') + ' ago' : '') +
-        (h.expiryDate ? ' (' + h.expiryDate + ')' : '') + '.';
+      v.ago = ago === 0 ? say(tx, 'fr.ago.today', 'today')
+        : ago != null ? say(tx, 'fr.ago.days', '{days} ago', { days: plural(ago, 'day', tx) }) : '';
+      return say(tx, 'fr.finding.expired', '{supplier}: the {doc} expired {ago}{date}.', v);
     }
-    if (h.status === 'MISSING') return h.supplierName + ': the ' + h.docTypeName + ' is required and there is no document on record.';
-    return h.supplierName + ': the ' + h.docTypeName + ' expires in ' + plural(h.daysLeft || 0, 'day') + (h.expiryDate ? ' (' + h.expiryDate + ')' : '') + '.';
+    if (h.status === 'MISSING') return say(tx, 'fr.finding.missing', '{supplier}: the {doc} is required and there is no document on record.', v);
+    v.days = plural(h.daysLeft || 0, 'day', tx);
+    return say(tx, 'fr.finding.due', '{supplier}: the {doc} expires in {days}{date}.', v);
   }
 
   /* Three places to look, in the order an auditor would. auditId: first audit in the workspace, if any. */
-  function steps(h, auditId) {
+  function steps(h, auditId, tx) {
     var out = [];
     if (h) {
       out.push({
         key: 'supplier',
-        title: 'Open ' + h.supplierName,
-        text: 'Press Draft next to the ' + h.docTypeName + ' for a renewal request you can copy into your own email.',
+        title: say(tx, 'fr.step.supplier.title', 'Open {supplier}', { supplier: h.supplierName }),
+        text: say(tx, 'fr.step.supplier.text', 'Press Draft next to the {doc} for a renewal request you can copy into your own email.', { doc: h.docTypeName }),
         href: '#/supplier/' + h.supplierId
       });
     }
     out.push({
       key: 'matrix',
-      title: 'Open the matrix',
-      text: 'Every supplier against every required document, coloured by the 30, 60 and 90-day windows.',
+      title: say(tx, 'fr.step.matrix.title', 'Open the matrix'),
+      text: say(tx, 'fr.step.matrix.text', 'Every supplier against every required document, coloured by the 30, 60 and 90-day windows.'),
       href: '#/matrix'
     });
     out.push({
       key: 'audit',
-      title: 'Open the audit pack',
-      text: 'The documents an auditor will ask for, as an A4 print or CSV.',
+      title: say(tx, 'fr.step.audit.title', 'Open the audit pack'),
+      text: say(tx, 'fr.step.audit.text', 'The documents an auditor will ask for, as an A4 print or CSV.'),
       href: auditId ? '#/audit/' + auditId : '#/audits'
     });
     return out;
@@ -109,20 +143,26 @@
    * (the Pro card on index.html). onSale: false while PAID_LAUNCH_ENABLED is false — the lines then say the paid plan
    * is planned, not on sale.
    */
-  function planLines(fit, label, price, onSale, proFeatures) {
+  function planLines(fit, label, price, onSale, proFeatures, tx) {
     var lines = [];
-    lines.push('This sample: ' + plural(fit.suppliers, 'supplier') + ', ' + plural(fit.documents, 'document') + '.');
-    lines.push('Free keeps ' + plural(fit.free.suppliers, 'supplier') + ' and ' + plural(fit.free.documents, 'document') +
-      ': ' + joinList(FREE_FEATURES) + '.');
-    lines.push(label + ' (' + price + (onSale ? '' : ' once checkout opens') + '): ' +
-      joinList(proFeatures && proFeatures.length ? proFeatures : ['Unlimited suppliers and documents']) + '.');
+    var and = ' ' + say(tx, 'fr.and', 'and') + ' ';
+    lines.push(say(tx, 'fr.plan.sample', 'This sample: {suppliers}, {documents}.',
+      { suppliers: plural(fit.suppliers, 'supplier', tx), documents: plural(fit.documents, 'document', tx) }));
+    lines.push(say(tx, 'fr.plan.free', 'Free keeps {suppliers} and {documents}: {features}.',
+      { suppliers: plural(fit.free.suppliers, 'supplier', tx), documents: plural(fit.free.documents, 'document', tx),
+        features: say(tx, 'fr.features.free', joinList(FREE_FEATURES)) }));
+    var hasList = !!(proFeatures && proFeatures.length);
+    var feat = joinList(hasList ? proFeatures : ['Unlimited suppliers and documents']);
+    lines.push(say(tx, onSale ? 'fr.plan.pro' : 'fr.plan.proSoon', onSale ? '{label} ({price}): {features}.' : '{label} ({price} once checkout opens): {features}.',
+      { label: label, price: priceText(price, tx), features: say(tx, hasList ? 'fr.features.pro' : 'fr.features.unlimited', feat) }));
     if (fit.fitsFree) {
-      lines.push('A workspace this size fits on Free.');
+      lines.push(say(tx, 'fr.plan.fits', 'A workspace this size fits on Free.'));
     } else {
       var over = [];
-      if (fit.overFree.suppliers) over.push(plural(fit.overFree.suppliers, 'supplier'));
-      if (fit.overFree.documents) over.push(plural(fit.overFree.documents, 'document'));
-      lines.push('A workspace like this one is ' + over.join(' and ') + ' over the Free limit, so it would need ' + label + '.');
+      if (fit.overFree.suppliers) over.push(plural(fit.overFree.suppliers, 'supplier', tx));
+      if (fit.overFree.documents) over.push(plural(fit.overFree.documents, 'document', tx));
+      lines.push(say(tx, 'fr.plan.over', 'A workspace like this one is {over} over the Free limit, so it would need {label}.',
+        { over: over.join(and), label: label }));
     }
     return lines;
   }
@@ -132,5 +172,6 @@
     return !!(settings && settings.demoLoaded === true && !settings.firstRunHidden);
   }
 
-  return { FREE_FEATURES: FREE_FEATURES, headline: headline, finding: finding, steps: steps, planFit: planFit, planLines: planLines, shouldShow: shouldShow };
+  return { FREE_FEATURES: FREE_FEATURES, headline: headline, finding: finding, steps: steps, planFit: planFit, planLines: planLines, shouldShow: shouldShow,
+    say: say, priceText: priceText, joinList: joinList };
 }));

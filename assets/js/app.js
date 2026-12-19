@@ -419,13 +419,20 @@
     var F = window.CL && CL.FirstRun;
     if (!F || !F.shouldShow(state.settings)) return '';
     var h = F.headline(d.followUps);
-    var title = !h ? 'Every required document in this sample is current'
-      : h.status === 'EXPIRED' ? 'An expired ' + (/^[A-Z][a-z]/.test(h.docTypeName) ? h.docTypeName.charAt(0).toLowerCase() + h.docTypeName.slice(1) : h.docTypeName) + ' is the first thing an auditor would find'
-      : h.status === 'MISSING' ? 'A required document is missing'
-      : 'A document expires within 30 days';
-    var lead = (h ? esc(F.finding(h)) + ' ' : '') + esc(d.followUps.length + ' item' + (d.followUps.length === 1 ? '' : 's') + ' not current in this sample.') + ' Where to look:';
+    /* 7th pass: the card follows the language switcher (text in i18n-firstrun.js; English is the fallback) */
+    var tx = I18N ? function (k, v) { return I18N.t(k, v); } : null;
+    var say = function (k, en, v) { return F.say ? F.say(tx, k, en, v) : en; };
+    var title = !h ? say('fr.title.none', 'Every required document in this sample is current')
+      : h.status === 'EXPIRED' ? say('fr.title.expired', 'An expired {doc} is the first thing an auditor would find',
+        { doc: /^[A-Z][a-z]/.test(h.docTypeName) ? h.docTypeName.charAt(0).toLowerCase() + h.docTypeName.slice(1) : h.docTypeName })
+      : h.status === 'MISSING' ? say('fr.title.missing', 'A required document is missing')
+      : say('fr.title.due', 'A document expires within 30 days');
+    var n = d.followUps.length;
+    var lead = (h ? esc(F.finding(h, tx)) + ' ' : '') +
+      esc(n === 1 ? say('fr.notCurrent.one', '{n} item not current in this sample.', { n: n }) : say('fr.notCurrent.other', '{n} items not current in this sample.', { n: n })) +
+      ' ' + esc(say('fr.where', 'Where to look:'));
     var auditId = state.audits.length ? state.audits[0].id : '';
-    var stepsHtml = F.steps(h, auditId).map(function (st, i) {
+    var stepsHtml = F.steps(h, auditId, tx).map(function (st, i) {
       return '<li><a href="' + esc(st.href) + '" data-first-run="' + esc(st.key) + '"><span class="fr-n">' + (i + 1) + '</span>' +
         '<span><b>' + esc(st.title) + '</b><span class="small muted">' + esc(st.text) + '</span></span></a></li>';
     }).join('');
@@ -433,28 +440,29 @@
     var price = L ? L.CONFIG.PRO_PRICE : '';
     var planHtml;
     if (paidLaunch() && L.isValid(state.settings.licenseKey)) {
-      planHtml = '<h3>Your ' + esc(label) + ' licence</h3>' +
-        '<p class="small muted">' + esc(label) + ' is active on this device (key ' + esc(L.mask(state.settings.licenseKey)) + '). Loading a sample or clearing the workspace keeps the licence.</p>' +
-        '<div class="row tight"><button type="button" class="btn btn-primary" data-act="start-own">Start my own workspace</button></div>';
+      planHtml = '<h3>' + esc(say('fr.licence.title', 'Your {label} licence', { label: label })) + '</h3>' +
+        '<p class="small muted">' + esc(say('fr.licence.text', '{label} is active on this device (key {key}). Loading a sample or clearing the workspace keeps the licence.',
+          { label: label, key: L.mask(state.settings.licenseKey) })) + '</p>' +
+        '<div class="row tight"><button type="button" class="btn btn-primary" data-act="start-own">' + esc(say('fr.licence.startOwn', 'Start my own workspace')) + '</button></div>';
     } else {
       var fit = F.planFit(workspaceCounts(), PLAN_LIMITS.Free);
-      planHtml = '<h3>Free or ' + esc(label) + ', for your own suppliers</h3>' +
-        '<ul class="fr-plan">' + F.planLines(fit, label, price, paidLaunch(), L ? L.PRO_FEATURES : null).map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul>' +
+      planHtml = '<h3>' + esc(say('fr.plan.title', 'Free or {label}, for your own suppliers', { label: label })) + '</h3>' +
+        '<ul class="fr-plan">' + F.planLines(fit, label, price, paidLaunch(), L ? L.PRO_FEATURES : null, tx).map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul>' +
         (paidLaunch()
-          ? '<p class="small muted">The sample opens without limits so all of it fits. Clear it and your own workspace starts on Free.</p>' +
+          ? '<p class="small muted">' + esc(say('fr.plan.note', 'The sample opens without limits so all of it fits. Clear it and your own workspace starts on Free.')) + '</p>' +
             '<div class="row tight">' +
-            (L.showBuyButton() ? '<a class="btn btn-primary" href="' + esc(L.CONFIG.CHECKOUT_URL) + '" target="_blank" rel="noopener" data-first-run="pro">Get ' + esc(label) + '</a>' : '') +
-            '<button type="button" class="btn" data-act="go-settings-licence">Enter licence key</button>' +
-            '<button type="button" class="btn" data-act="start-own">Start my own, free</button></div>' +
-            '<p class="small muted" style="margin-top:8px">' + L.CONFIG.REFUND_DAYS + '-day refund. The licence key is checked on this device, no account.</p>'
-          : '<p class="small muted">Paid plans are not on sale yet. Until checkout opens your own workspace is free to use; nothing in this build takes payment.</p>' +
-            '<div class="row tight"><a class="btn" href="index.html#pricing" data-first-run="pricing">Compare plans</a>' +
-            '<button type="button" class="btn btn-primary" data-act="start-own">Start my own, free</button></div>');
+            (L.showBuyButton() ? '<a class="btn btn-primary" href="' + esc(L.CONFIG.CHECKOUT_URL) + '" target="_blank" rel="noopener" data-first-run="pro">' + esc(say('fr.plan.buy', 'Get {label}', { label: label })) + '</a>' : '') +
+            '<button type="button" class="btn" data-act="go-settings-licence">' + esc(say('fr.plan.enterKey', 'Enter licence key')) + '</button>' +
+            '<button type="button" class="btn" data-act="start-own">' + esc(say('fr.plan.startOwn', 'Start my own, free')) + '</button></div>' +
+            '<p class="small muted" style="margin-top:8px">' + esc(say('fr.plan.refund', '{days}-day refund. The licence key is checked on this device, no account.', { days: L.CONFIG.REFUND_DAYS })) + '</p>'
+          : '<p class="small muted">' + esc(say('fr.plan.notOnSale', 'Paid plans are not on sale yet. Until checkout opens your own workspace is free to use; nothing in this build takes payment.')) + '</p>' +
+            '<div class="row tight"><a class="btn" href="index.html#pricing" data-first-run="pricing">' + esc(say('fr.plan.compare', 'Compare plans')) + '</a>' +
+            '<button type="button" class="btn btn-primary" data-act="start-own">' + esc(say('fr.plan.startOwn', 'Start my own, free')) + '</button></div>');
     }
-    return '<section class="card first-run" id="first-run" aria-label="Sample walkthrough">' +
-      '<button type="button" class="btn btn-ghost btn-sm fr-close" data-act="hide-first-run" aria-label="Hide this guide">Hide</button>' +
+    return '<section class="card first-run" id="first-run" aria-label="' + esc(say('fr.aria', 'Sample walkthrough')) + '">' +
+      '<button type="button" class="btn btn-ghost btn-sm fr-close" data-act="hide-first-run" aria-label="' + esc(say('fr.hideAria', 'Hide this guide')) + '">' + esc(say('fr.hide', 'Hide')) + '</button>' +
       '<div class="fr-grid"><div class="fr-main">' +
-      '<div class="eyebrow">Sample workspace · start here</div>' +
+      '<div class="eyebrow">' + esc(say('fr.eyebrow', 'Sample workspace · start here')) + '</div>' +
       '<h2>' + esc(title) + '</h2>' +
       '<p class="muted">' + lead + '</p>' +
       '<ol class="fr-steps">' + stepsHtml + '</ol>' +
