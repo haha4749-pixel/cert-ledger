@@ -125,9 +125,11 @@
          A workspace that already holds data is never replaced from a link. */
       if (/^#\/try-sample/.test(location.hash || '')) {
         var isEmpty = state.suppliers.length === 0 && state.docTypes.length === 0;
+        /* #/try-sample/<pack> opens an industry pack (assets/js/sample-packs.js); unknown or missing pack = the original sample */
+        var packId = (location.hash.match(/^#\/try-sample\/([a-z0-9-]+)/) || [])[1];
         if (history.replaceState) history.replaceState(null, '', location.pathname + location.search + '#/');
         else location.hash = '#/';
-        if (isEmpty) return S.loadSample(Sample.build()).then(function () { return boot(); }).then(function () { toast('Sample workspace loaded — fictional data, stored in this browser only'); });
+        if (isEmpty) return S.loadSample(sampleDataset(packId)).then(function () { return boot(); }).then(function () { toast('Sample workspace loaded — fictional data, stored in this browser only'); });
       }
       render();
     }).catch(function (err) {
@@ -293,7 +295,22 @@
       '<p>Add your suppliers and the documents you require from them, or open the sample workspace to see how the windows and the audit pack work.</p>' +
       '<button type="button" class="btn btn-primary" data-act="load-sample">Load the sample workspace</button>' +
       '<p class="small muted" style="margin-top:14px">Everything is stored in this browser only. No account, no upload.</p>' +
+      samplePackPicker('Or start from a sample that looks like your trade') +
       '</div>';
+  }
+
+  /* Industry sample packs (assets/js/sample-packs.js). Fictional suppliers; dates are set relative to today. */
+  function sampleDataset(packId) {
+    var P = window.CL && CL.SamplePacks;
+    return (packId && P && P.has(packId)) ? P.build(packId, today()) : Sample.build();
+  }
+  function samplePackPicker(title) {
+    var P = window.CL && CL.SamplePacks;
+    if (!P) return '';
+    return '<div class="pack-picker"><h4>' + esc(title) + '</h4><div class="pack-grid">' +
+      P.list().map(function (p) {
+        return '<button type="button" class="pack" data-act="load-pack" data-id="' + esc(p.id) + '"><b>' + esc(p.label) + '</b><span>' + esc(p.blurb) + '</span></button>';
+      }).join('') + '</div></div>';
   }
 
   /* ------------------------------------------------------------- dashboard */
@@ -641,7 +658,7 @@
       doc.summaryRows.map(function (r) { return '<tr><td>' + esc(r.label) + '</td><td class="n">' + esc(r.value) + '</td></tr>'; }).join('') + '</tbody></table></div>';
 
     doc.sections.forEach(function (sec) {
-      h += '<section class="pack-section">';
+      h += '<section class="pack-section' + (sec.rows.length <= 8 ? ' short' : '') + '">';
       h += '<h2 class="sec-title">' + esc(sec.supplierName) + '</h2>';
       h += '<div class="subline">' + esc(sec.supplierMeta) + ' — ' + esc(sec.countsLine) + '</div>';
       h += '<div class="sheet-table-wrap"><table><thead><tr>' + sec.columns.map(function (c) { return '<th>' + esc(c) + '</th>'; }).join('') + '</tr></thead><tbody>' +
@@ -686,6 +703,8 @@
       '<button type="button" class="btn btn-sm btn-primary" data-act="print-doc">Print / Save as PDF</button>' +
       '<button type="button" class="btn btn-sm" data-act="audit-csv" data-audit="' + esc(id) + '">Export CSV</button>' +
       '<span class="small muted">A4 · ' + esc(doc.company) + ' · ' + esc(audit.date || '') + '</span>' +
+      '<p class="print-tip">For a clean PDF: Destination <b>Save as PDF</b>, Paper <b>A4</b>, Margins <b>Default</b>, and untick <b>Headers and footers</b>. ' +
+      'Long sections continue on the next page with their header row repeated; a row is never cut in half.</p>' +
       '</div>' +
       '<div class="sheet" id="pack-sheet">' + sheetHtml(pack, doc) + '</div></div>';
     document.title = 'Supplier Document Audit Pack — ' + (audit.name || '');
@@ -741,6 +760,7 @@
       '<div class="row"><button type="button" class="btn btn-hold" data-act="load-sample">Load the sample workspace</button>' +
       '<button type="button" class="btn btn-danger" data-act="clear-workspace">Clear workspace</button></div>' +
       '<p class="small muted" style="margin-top:8px">Loading the sample or clearing replaces what is stored in this browser. Back up first if you need to keep it.</p>' +
+      samplePackPicker('Sample packs by trade') +
       '</div></div>' +
       '</div>' +
 
@@ -1014,6 +1034,12 @@
       case 'load-sample': {
         if (state.suppliers.length && !window.confirm('Replace the current workspace with the sample workspace?')) return;
         S.loadSample(Sample.build()).then(function () { return boot(); }).then(function () { toast('Sample workspace loaded'); });
+        break;
+      }
+      case 'load-pack': {
+        var pid = el.getAttribute('data-id');
+        if (state.suppliers.length && !window.confirm('Replace the current workspace with this sample pack?')) return;
+        S.loadSample(sampleDataset(pid)).then(function () { return boot(); }).then(function () { toast('Sample pack loaded — fictional data'); });
         break;
       }
       case 'new-supplier': openSupplierModal(null); break;

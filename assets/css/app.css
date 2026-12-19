@@ -224,12 +224,29 @@ details[open] > summary { margin-bottom: 6px; }
 .sheet .foot { border-top: 1px solid #999; margin-top: 14px; padding-top: 6px; font-size: 7.9pt; color: #333; }
 .sheet .specline { font-size: 8.4pt; color: #222; margin-top: 2px; }
 
+/* ---------- print / PDF ---------- */
+.print-tip { flex-basis: 100%; margin: 2px 0 0; font-size: .8rem; color: var(--muted); line-height: 1.45; }
+.sheet td, .sheet th { overflow-wrap: anywhere; }
+
+/* A4 with a wider bottom margin for the page number. Margin boxes are ignored by browsers that do not support them. */
+@page {
+  size: A4;
+  margin: 14mm 12mm 16mm;
+  @bottom-right { content: "Page " counter(page) " of " counter(pages); font-size: 8pt; color: #555; }
+}
 @media print {
-  body { background: #fff; }
+  body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .appbar, main.shell, .appfoot, .toast, .modal-backdrop, .doc-toolbar { display: none !important; }
-  .docwrap { background: #fff; padding: 0; }
+  .docwrap { background: #fff; padding: 0; min-height: 0; }
   .sheet { box-shadow: none; width: auto; min-height: 0; margin: 0; padding: 0; font-size: 9.6pt; }
-  @page { size: A4; margin: 12mm; }
+  /* tables: header row repeats on every page, rows are never cut in half */
+  .sheet thead { display: table-header-group; }
+  .sheet tfoot { display: table-footer-group; }
+  .sheet tr, .sheet td, .sheet th { break-inside: avoid; page-break-inside: avoid; }
+  .sheet h2, .sheet h3 { break-after: avoid; page-break-after: avoid; }
+  .sheet .meta, .sheet .foot, .sheet table.summary { break-inside: avoid; page-break-inside: avoid; }
+  .sheet p, .sheet li { orphans: 3; widows: 3; }
+  a[href]::after { content: none !important; }
 }
 
 /* ---------- responsive ---------- */
@@ -315,11 +332,16 @@ table.matrix tbody tr:last-child td { border-bottom: 0; }
 .sheet td.v.ok { color: #0b6b46; }
 .sheet td.v.warn { color: #8f5a05; }
 .sheet td.v.bad { color: #a7291f; }
-.sheet section.pack-section { break-inside: avoid; page-break-inside: avoid; }
+/* A section longer than the space left used to jump whole to the next page and leave a blank half page.
+   Sections may now break between rows (rows and the header row are protected in the print block above);
+   short sections (8 rows or fewer, marked .short) still stay together. */
+.sheet section.pack-section.short { break-inside: avoid; page-break-inside: avoid; }
 .sheet .foot p { margin: 0 0 3px; }
 @media print {
-  .sheet section.pack-section { break-inside: avoid; }
-  .sheet h2.sec-title { break-after: avoid; }
+  .sheet section.pack-section { break-inside: auto; page-break-inside: auto; }
+  .sheet section.pack-section.short { break-inside: avoid; page-break-inside: avoid; }
+  .sheet h2.sec-title { break-after: avoid; page-break-after: avoid; }
+  .sheet h2.sec-title + .subline { break-after: avoid; page-break-after: avoid; }
 }
 
 /* ---------- grid children must be allowed to shrink so tables scroll inside ---------- */
@@ -369,3 +391,13 @@ table.matrix td.rowhead a { display: block; }
   .modal-foot { border-radius: 0; padding-bottom: calc(13px + env(safe-area-inset-bottom, 0px)); }
   .modal-foot .btn { flex: 1 1 auto; }
 }
+
+/* ---------- sample packs ---------- */
+.pack-picker { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 14px; text-align: left; }
+.pack-picker h4 { margin: 0 0 8px; font-size: .92rem; color: var(--ink); }
+.pack-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.pack { display: grid; gap: 3px; text-align: left; padding: 10px 12px; min-height: 44px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface, #fff); cursor: pointer; font: inherit; color: var(--ink); }
+.pack:hover, .pack:focus-visible { border-color: var(--brand); outline: none; box-shadow: 0 0 0 3px rgba(13,95,110,.14); }
+.pack b { font-size: .9rem; }
+.pack span { font-size: .8rem; color: var(--muted); line-height: 1.4; }
+@media (max-width: 760px) { .pack-grid { grid-template-columns: 1fr; } }
