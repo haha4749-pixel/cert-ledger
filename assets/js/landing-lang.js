@@ -45,6 +45,11 @@
         put(d.querySelector('p'), k + '.a');
       });
     });
+    /* Paid launch: the on-sale plan entry (its own <details data-paid="on">, shown by paid-launch.js once the plan is on sale) */
+    all('.faq details[data-paid="on"]').forEach(function (d) {
+      put(d.querySelector('summary'), 'faq.pro.qOn');
+      put(d.querySelector('p'), 'faq.pro.aOn');
+    });
     return n;
   }
 

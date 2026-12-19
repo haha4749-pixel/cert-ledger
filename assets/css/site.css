@@ -137,3 +137,6 @@ section[id] { scroll-margin-top: 66px; }
 @media (max-width: 640px) { .sitebar nav a .lbl-short { display: inline; } }
 /* one-click sample: say what the visitor will see after the click */
 .hero-try { font-size: .86rem; color: var(--ink-2); margin: 10px 0 0; max-width: 60ch; line-height: 1.55; }
+
+/* paid launch (paid-launch.js): the hidden wording stays hidden even on .btn or grid rows */
+[data-paid][hidden] { display: none !important; }

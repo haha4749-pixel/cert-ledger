@@ -40,7 +40,8 @@
   <h2>What is not collected</h2>
   <ul>
     <li>No account, email address or password.</li>
-    <li>No payment details and no licence check: there is no checkout in this build, and no server receives a licence key.</li>
+    <li data-paid="pre">No payment details and no licence check: there is no checkout in this build, and no server receives a licence key.</li>
+    <li data-paid="on" hidden>No payment details: payment happens on the checkout provider’s page, not on this site. The licence key is checked in your browser and no server receives it.</li>
     <li>No analytic script, advertising script or tracking pixel in the workspace or the tools.</li>
     <li>No original document files. CertLedger stores a file name and an optional link that you type; the PDF itself is not copied into the browser store.</li>
     <li>No sending of email. Renewal requests are text you copy into your own mail client.</li>
@@ -79,5 +80,7 @@
     <p>© 2026 CertLedger · Operated by Lee Jiyoung (Republic of Korea) · haha4749@gmail.com</p>
   </div>
 </footer>
+<script src="assets/js/license.js"></script>
+<script src="assets/js/paid-launch.js"></script>
 </body>
 </html>

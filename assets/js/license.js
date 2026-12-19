@@ -90,7 +90,36 @@
     var ok = count < limit;
     return { allowed: ok, limit: limit, gated: !ok && !!cfg.PAID_LAUNCH_ENABLED };
   }
-  function showBuyButton(cfg) { cfg = cfg || CONFIG; return !!cfg.PAID_LAUNCH_ENABLED && /^https:\/\//.test(cfg.CHECKOUT_URL || ''); }
+  /* Paid launch: one https link and nothing else (a pasted space or quote used to pass and break the button). */
+  function showBuyButton(cfg) { cfg = cfg || CONFIG; return !!cfg.PAID_LAUNCH_ENABLED && /^https:\/\/[^\s"'<>]+$/.test(String(cfg.CHECKOUT_URL || '')); }
+  /* Why a key was refused, so the message can say what to do. null = valid; 'empty'; 'other-product' (a key from
+     another of our products, e.g. AllergenLedger, pasted here); 'typo' (wrong length, letter or checksum). */
+  function keyProblem(key) {
+    var k = normalize(key);
+    if (!k) return 'empty';
+    if (isValid(k)) return null;
+    if (k.length === PREFIX.length + 12 && /^[A-Z]{2}PRO/.test(k) && k.indexOf(PREFIX) !== 0) return 'other-product';
+    return 'typo';
+  }
+  /* Launch check: what would stop the paid launch from charging once the flag is flipped. Read by the tests and
+     the verify script; the page never shows it. Flag on needs one https checkout link; a link filled while the
+     flag is off is only a reminder (nothing shows until the flag is on). */
+  function launchCheck(cfg) {
+    cfg = cfg || CONFIG;
+    var url = String(cfg.CHECKOUT_URL || ''), problems = [];
+    if (cfg.PAID_LAUNCH_ENABLED) {
+      if (!url) problems.push('CHECKOUT_URL is empty: the Free limits apply but there is no buy button');
+      else if (!/^https:\/\/[^\s"'<>]+$/.test(url)) problems.push('CHECKOUT_URL must be one https:// link with no spaces or quotes');
+    } else if (url) problems.push('CHECKOUT_URL is filled but PAID_LAUNCH_ENABLED is false: nothing is on sale yet');
+    return { on: !!cfg.PAID_LAUNCH_ENABLED, onSale: showBuyButton(cfg), ready: !!cfg.PAID_LAUNCH_ENABLED && !problems.length, problems: problems };
+  }
+  /* Kinds of record at or over a plan limit (kept from before the launch, or after a licence was removed).
+     Nothing is deleted: the app only explains why adding is blocked. [{ what, count, limit, over }] */
+  function limitStatus(counts, limits) {
+    counts = counts || {}; limits = limits || {};
+    return Object.keys(limits).filter(function (k) { return limits[k] != null && limits[k] !== Infinity && (Number(counts[k]) || 0) >= limits[k]; })
+      .map(function (k) { var n = Number(counts[k]) || 0; return { what: k, count: n, limit: limits[k], over: n > limits[k] }; });
+  }
   /* Yearly saving against twelve monthly payments, in whole dollars (pricing copy and tests use the same number). */
   function annualSaving(cfg) { cfg = cfg || CONFIG; return Math.max(0, cfg.PRO_MONTHLY * 12 - cfg.PRO_YEARLY); }
   /* Usage of one workspace against plan limits. Pure: counts in, numbers out. */
@@ -117,7 +146,7 @@
     if (near.length) return { level: 'near', what: near, usage: u };
     return null;
   }
-  return { CONFIG: CONFIG, PREFIX: PREFIX, PRO_FEATURES: PRO_FEATURES, normalize: normalize, isValid: isValid, format: format, mask: mask, make: make,
+  return { keyProblem: keyProblem, launchCheck: launchCheck, limitStatus: limitStatus, CONFIG: CONFIG, PREFIX: PREFIX, PRO_FEATURES: PRO_FEATURES, normalize: normalize, isValid: isValid, format: format, mask: mask, make: make,
     enabled: enabled, isSampleWorkspace: isSampleWorkspace, effectivePlan: effectivePlan, keepLicence: keepLicence, canAdd: canAdd, showBuyButton: showBuyButton,
     annualSaving: annualSaving, usage: usage, upgradeNudge: upgradeNudge };
 }));

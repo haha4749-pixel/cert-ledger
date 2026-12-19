@@ -186,7 +186,8 @@
   <div class="site-wrap">
     <div class="eyebrow">Pricing</div>
     <h2 class="sec">Priced under the supplier-approval suites, because it does less.</h2>
-    <p class="sec-sub">No supplier portal, no automated chase emails, no certificate reading. A local matrix, the windows, the drafts and the audit pack. Checkout opens after launch; until then the workspace is free to use with your own data.</p>
+    <p data-paid="pre" class="sec-sub">No supplier portal, no automated chase emails, no certificate reading. A local matrix, the windows, the drafts and the audit pack. Checkout opens after launch; until then the workspace is free to use with your own data.</p>
+    <p class="sec-sub" data-paid="on" hidden>No supplier portal, no automated chase emails, no certificate reading. A local matrix, the windows, the drafts and the audit pack. Pro is on sale: checkout gives you a licence key that unlocks this browser, with no account.</p>
     <div class="price-grid">
       <div class="plan">
         <h3>Free</h3><div class="tagline">Try it on your own list</div>
@@ -199,7 +200,7 @@
         <div class="price">$29<small>/mo</small></div>
         <div class="small muted">or $199/year · <span class="save">save $149</span> vs monthly</div>
         <ul><li>Unlimited suppliers and documents</li><li>Audit packs — A4 print and CSV</li><li>Renewal request drafts</li><li>Change log and CSV</li><li>JSON backup and restore</li></ul>
-        <div class="plan-cta"><a class="btn btn-primary" href="mailto:haha4749@gmail.com?subject=CertLedger%20launch%3A%20Pro&amp;body=Plan%3A%20Pro%0ACompany%3A%0AWhat%20you%20make%20or%20review%3A%0ARoughly%20how%20many%20suppliers%20on%20file%3A%0AAnything%20the%20plan%20must%20do%20before%20you%20would%20pay%20for%20it%3A%0A">Tell me when Pro opens</a></div>
+        <div class="plan-cta"><a class="btn btn-primary" data-paid="pre" href="mailto:haha4749@gmail.com?subject=CertLedger%20launch%3A%20Pro&amp;body=Plan%3A%20Pro%0ACompany%3A%0AWhat%20you%20make%20or%20review%3A%0ARoughly%20how%20many%20suppliers%20on%20file%3A%0AAnything%20the%20plan%20must%20do%20before%20you%20would%20pay%20for%20it%3A%0A">Tell me when Pro opens</a><a class="btn btn-primary" data-paid="on" data-checkout hidden href="#pricing">Get Pro</a></div>
       </div>
       <div class="plan">
         <h3>Consultant</h3><div class="tagline">For a QA consultant</div>
@@ -216,11 +217,13 @@
     </div>
     <ul class="trust-row" aria-label="Before you decide">
       <li>Your supplier data stays in this browser — nothing is uploaded</li>
-      <li><a href="refund.html">14-day refund</a> once checkout opens</li>
+      <li data-paid="pre"><a href="refund.html">14-day refund</a> once checkout opens</li>
+      <li data-paid="on" hidden><a href="refund.html">14-day refund</a> on every purchase</li>
       <li>Every status follows <a href="methodology.html">published rules R1–R10</a></li>
       <li>252 automated engine tests</li>
     </ul>
-    <p class="small muted" style="margin-top:12px">Prices are the planned launch prices. Nothing is charged in this build: there is no checkout, and the plan selector in Settings is a preview. Limits are not enforced in this build.</p>
+    <p data-paid="pre" class="small muted" style="margin-top:12px">Prices are the planned launch prices. Nothing is charged in this build: there is no checkout, and the plan selector in Settings is a preview. Limits are not enforced in this build.</p>
+    <p class="small muted" style="margin-top:12px" data-paid="on" hidden>Pro is sold through the checkout provider, which takes the payment and issues refunds. Your own workspace starts on Free (5 suppliers, 25 documents) and keeps everything recorded before; the sample stays unlimited. Consultant and Lite are not on sale yet.</p>
     <p class="notify-note">The “Tell me when” buttons open an email to us in your own mail app, with the plan already filled in. Nothing is sent until you press send, and we write back once, when checkout opens.</p>
   </div>
 </section>
@@ -237,7 +240,8 @@
       <div><span class="x">×</span><span>It never emails a supplier. Renewal requests are drafts you copy and send yourself.</span></div>
       <div><span class="x">×</span><span>No supplier portal or upload links.</span></div>
       <div><span class="x">×</span><span>No PDF or OCR reading — dates, references and issuers are typed.</span></div>
-      <div><span class="x">×</span><span>No licence check, payment, login or multi-user sync. One browser holds one workspace; JSON backup moves it.</span></div>
+      <div data-paid="pre"><span class="x">×</span><span>No licence check, payment, login or multi-user sync. One browser holds one workspace; JSON backup moves it.</span></div>
+      <div data-paid="on" hidden><span class="x">×</span><span>No login, licence server or multi-user sync: the licence key is checked in your browser only. One browser holds one workspace; JSON backup moves it.</span></div>
       <div><span class="x">×</span><span>No ERP integration and no multi-client workspace switcher.</span></div>
       <div><span class="x">×</span><span>The ten document types are fixed in this build; adding your own types is not built yet.</span></div>
     </div>
@@ -261,8 +265,10 @@
         <p>No. Every status is date arithmetic and fixed rules on what you entered: comparison against today, month arithmetic, presence checks for required types and the superseded flag. Nothing is generated and nothing leaves the page.</p></details>
       <details><summary>Can I use this instead of a supplier approval system?</summary>
         <p>No. CertLedger covers supplier document expiry, the audit pack and renewal drafts. It is not a quality management system, not a supplier approval workflow and not regulatory advice. The approval decision stays with your quality team.</p></details>
-      <details><summary>What would Pro add that Free does not?</summary>
+      <details data-paid="pre"><summary>What would Pro add that Free does not?</summary>
         <p>Free keeps 5 suppliers and 25 documents with the expiry dashboard, the matrix, matrix CSV export and JSON backup. Pro removes the supplier and document limits and adds audit packs (A4 print and CSV), renewal request drafts and the change log, for $29/month or $199/year once checkout opens. Until then the workspace is free to use with your own data, and nothing in this build takes payment.</p></details>
+      <details data-paid="on" hidden><summary>What does Pro add, and how do I get it?</summary>
+        <p>Free keeps 5 suppliers and 25 documents with the expiry dashboard, the matrix, matrix CSV export and JSON backup. Pro removes the supplier and document limits and adds audit packs (A4 print and CSV), renewal request drafts and the change log, for $29/month or $199/year. Checkout gives you a licence key that unlocks Pro in this browser, with no account; everything you recorded on Free stays.</p></details>
       <details><summary>Can I try it before deciding?</summary>
         <p>Yes. “Try the sample workspace” opens a sample supplier file in one click, without limits, so you can open the matrix, draft a renewal request and print an audit pack. When you are ready for your own suppliers, press “Start my own, free” on the sample guide: the sample is cleared and the ten standard document types stay. A licence bought later stays on this device when you load a sample, clear the workspace or restore a backup.</p></details>
       <details><summary>Who is it for?</summary>
@@ -313,8 +319,11 @@
   <a class="btn btn-primary" href="tools/supplier-document-expiry-checker.html">Check my list — free</a>
   <a class="btn" href="#pricing">Pricing</a>
 </div>
+<script src="assets/js/license.js"></script>
+<script src="assets/js/paid-launch.js"></script>
 <script src="assets/js/i18n.js"></script>
 <script src="assets/js/i18n-firstrun.js"></script>
+<script src="assets/js/i18n-paid.js"></script>
 <script src="assets/js/landing-lang.js"></script>
 </body>
 </html>
