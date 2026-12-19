@@ -21,11 +21,11 @@
     <a class="brand" href="index.html"><span class="brand-mark">CL</span> CertLedger</a>
     <nav>
       <a href="#how" class="hide-sm">How it works</a>
-      <a href="#pricing" class="hide-sm">Pricing</a>
+      <a href="#pricing">Pricing</a>
       <a href="guides/index.html">Guides</a>
       <a href="compare/index.html" class="hide-sm">Compare</a>
       <a href="#free-tools" class="hide-sm">Free tools</a>
-      <a class="btn btn-sm btn-primary" href="app.html">Open workspace</a>
+      <a class="btn btn-sm btn-primary" href="app.html"><span class="lbl-long">Open workspace</span><span class="lbl-short">Workspace</span></a>
     </nav>
   </div>
 </header>
@@ -42,7 +42,7 @@
     </p>
     <div class="cta">
       <a class="btn btn-primary" href="tools/supplier-document-expiry-checker.html">Check my expiry list — free</a>
-      <a class="btn" href="tools/audit-pack-checklist.html">See the audit pack checklist</a>
+      <a class="btn" href="app.html#/try-sample">Try the sample workspace</a>
       <span class="note">Runs locally in your browser. No account. Your supplier list is not uploaded.</span>
     </div>
     <div class="facts">
@@ -194,9 +194,9 @@
         <div class="plan-cta"><a class="btn" href="tools/supplier-document-expiry-checker.html">Check my list — free</a></div>
       </div>
       <div class="plan hi">
-        <h3>Pro</h3><div class="tagline">One QA desk</div>
+        <span class="badge">Recommended</span><h3>Pro</h3><div class="tagline">One QA desk</div>
         <div class="price">$29<small>/mo</small></div>
-        <div class="small muted">or $199/year</div>
+        <div class="small muted">or $199/year · <span class="save">save $149</span> vs monthly</div>
         <ul><li>Unlimited suppliers and documents</li><li>Audit packs — A4 print and CSV</li><li>Renewal request drafts</li><li>Change log and CSV</li><li>JSON backup and restore</li></ul>
         <div class="plan-cta"><a class="btn btn-primary" href="mailto:haha4749@gmail.com?subject=CertLedger%20launch%3A%20Pro&amp;body=Plan%3A%20Pro%0ACompany%3A%0AWhat%20you%20make%20or%20review%3A%0ARoughly%20how%20many%20suppliers%20on%20file%3A%0AAnything%20the%20plan%20must%20do%20before%20you%20would%20pay%20for%20it%3A%0A">Tell me when Pro opens</a></div>
       </div>
@@ -213,6 +213,12 @@
         <div class="plan-cta"><a class="btn" href="mailto:haha4749@gmail.com?subject=CertLedger%20launch%3A%20Lite&amp;body=Plan%3A%20Lite%0ACompany%3A%0AWhat%20you%20make%20or%20review%3A%0ARoughly%20how%20many%20suppliers%20on%20file%3A%0AAnything%20the%20plan%20must%20do%20before%20you%20would%20pay%20for%20it%3A%0A">Tell me when Lite opens</a></div>
       </div>
     </div>
+    <ul class="trust-row" aria-label="Before you decide">
+      <li>Your supplier data stays in this browser — nothing is uploaded</li>
+      <li><a href="refund.html">14-day refund</a> once checkout opens</li>
+      <li>Every status follows <a href="methodology.html">published rules R1–R10</a></li>
+      <li>252 automated engine tests</li>
+    </ul>
     <p class="small muted" style="margin-top:12px">Prices are the planned launch prices. Nothing is charged in this build: there is no checkout, and the plan selector in Settings is a preview. Limits are not enforced in this build.</p>
     <p class="notify-note">The “Tell me when” buttons open an email to us in your own mail app, with the plan already filled in. Nothing is sent until you press send, and we write back once, when checkout opens.</p>
   </div>
@@ -268,7 +274,7 @@
       <div>
         <h2 class="sec" style="font-size:1.1rem">Open the sample workspace</h2>
         <p class="small" style="color:var(--ink-2)">Fictional companies, eight suppliers, thirty-five required items. One expired certificate, one missing declaration, one undated specification, one date error, one superseded document.</p>
-        <a class="btn btn-primary" href="app.html">Open CertLedger</a>
+        <a class="btn btn-primary" href="app.html#/try-sample">Open the sample workspace</a>
       </div>
       <div>
         <h2 class="sec" style="font-size:1.1rem">Read the rules first</h2>
@@ -298,5 +304,9 @@
 </footer>
 
 </main>
+<div class="mobile-cta" role="navigation" aria-label="Quick actions">
+  <a class="btn btn-primary" href="tools/supplier-document-expiry-checker.html">Check my list — free</a>
+  <a class="btn" href="#pricing">Pricing</a>
+</div>
 </body>
 </html>

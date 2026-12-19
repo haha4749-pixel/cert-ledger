@@ -14,8 +14,14 @@
     PRO_PLAN: 'Pro',
     FREE_PLAN: 'Free',
     PRO_LABEL: 'Pro',
-    PRO_PRICE: '$29/month or $199/year'
+    PRO_PRICE: '$29/month or $199/year',
+    PRO_MONTHLY: 29,
+    PRO_YEARLY: 199,
+    REFUND_DAYS: 14,
+    NUDGE_AT: 0.8               // Free usage share at which a calm "close to the limit" note appears (flag on only)
   };
+  /* What Pro adds — the same lines as the Pro card on index.html (kept in sync by tests). */
+  var PRO_FEATURES = ['Unlimited suppliers and documents', 'Audit packs — A4 print and CSV', 'Renewal request drafts', 'Change log and CSV', 'JSON backup and restore'];
   var ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   var PREFIX = 'CLPRO';
   var SALT = 'certledger-pro-v1';
@@ -68,6 +74,33 @@
     return { allowed: ok, limit: limit, gated: !ok && !!cfg.PAID_LAUNCH_ENABLED };
   }
   function showBuyButton(cfg) { cfg = cfg || CONFIG; return !!cfg.PAID_LAUNCH_ENABLED && /^https:\/\//.test(cfg.CHECKOUT_URL || ''); }
-  return { CONFIG: CONFIG, PREFIX: PREFIX, normalize: normalize, isValid: isValid, format: format, mask: mask, make: make,
-    enabled: enabled, effectivePlan: effectivePlan, canAdd: canAdd, showBuyButton: showBuyButton };
+  /* Yearly saving against twelve monthly payments, in whole dollars (pricing copy and tests use the same number). */
+  function annualSaving(cfg) { cfg = cfg || CONFIG; return Math.max(0, cfg.PRO_MONTHLY * 12 - cfg.PRO_YEARLY); }
+  /* Usage of one workspace against plan limits. Pure: counts in, numbers out. */
+  function meter(used, limit) {
+    used = Math.max(0, Number(used) || 0);
+    if (limit === Infinity || limit == null) return { used: used, limit: Infinity, left: Infinity, pct: 0 };
+    return { used: used, limit: limit, left: Math.max(0, limit - used), pct: Math.min(100, Math.round(used / limit * 100)) };
+  }
+  function usage(counts, limits) {
+    counts = counts || {}; limits = limits || {};
+    return { suppliers: meter(counts.suppliers, limits.suppliers), documents: meter(counts.documents, limits.documents) };
+  }
+  /* Upgrade note for the dashboard. Never shown with the flag off (limits are not enforced in the public build),
+     never shown on a paid or sample plan. level 'full' = a limit is reached, 'near' = NUDGE_AT share used. */
+  function upgradeNudge(settings, counts, limits, cfg) {
+    cfg = cfg || CONFIG;
+    if (!cfg.PAID_LAUNCH_ENABLED) return null;
+    if (effectivePlan(settings, cfg) !== cfg.FREE_PLAN) return null;
+    var u = usage(counts, limits);
+    var parts = ['suppliers', 'documents'].filter(function (k) { return u[k].limit !== Infinity; });
+    var full = parts.filter(function (k) { return u[k].used >= u[k].limit; });
+    if (full.length) return { level: 'full', what: full, usage: u };
+    var near = parts.filter(function (k) { return u[k].used / u[k].limit >= cfg.NUDGE_AT; });
+    if (near.length) return { level: 'near', what: near, usage: u };
+    return null;
+  }
+  return { CONFIG: CONFIG, PREFIX: PREFIX, PRO_FEATURES: PRO_FEATURES, normalize: normalize, isValid: isValid, format: format, mask: mask, make: make,
+    enabled: enabled, effectivePlan: effectivePlan, canAdd: canAdd, showBuyButton: showBuyButton,
+    annualSaving: annualSaving, usage: usage, upgradeNudge: upgradeNudge };
 }));

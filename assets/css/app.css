@@ -345,3 +345,27 @@ table.matrix td.rowhead a { display: block; }
 @media print {
   html, body, #doc-root, .docwrap, .sheet { background: #fff !important; }
 }
+
+/* ---------- plan usage, upgrade dialog, dashboard nudge ---------- */
+.usage { display: grid; gap: 4px; margin: 4px 0 12px; font-size: .84rem; }
+.usage-row { display: flex; justify-content: space-between; gap: 10px; color: var(--ink-2); }
+.usage .meter { margin-bottom: 6px; }
+.meter.near > i { background: var(--hold); }
+.meter.full > i { background: var(--fail); }
+.upgrade-list { margin: 6px 0 12px; padding-left: 18px; font-size: .88rem; color: var(--ink-2); display: grid; gap: 3px; }
+.banner.nudge { align-items: center; flex-wrap: wrap; }
+
+/* ---------- touch and small screens ---------- */
+@media (pointer: coarse) {
+  .btn { min-height: 40px; }
+  .btn-sm { min-height: 34px; }
+}
+@media (max-width: 760px) {
+  /* 16px inputs stop iOS Safari from zooming the page on focus */
+  input[type=text], input[type=date], input[type=number], input[type=search], select, textarea { font-size: 16px; }
+  /* dialogs become bottom sheets with thumb-reachable, full-width actions */
+  .modal-backdrop { place-items: end center; padding: 0; }
+  .modal, .modal.wide { width: 100%; max-height: 92vh; border-radius: 16px 16px 0 0; }
+  .modal-foot { border-radius: 0; padding-bottom: calc(13px + env(safe-area-inset-bottom, 0px)); }
+  .modal-foot .btn { flex: 1 1 auto; }
+}

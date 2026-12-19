@@ -50,13 +50,45 @@
   function currentPlan() { return L ? L.effectivePlan(state.settings || {}) : ((state.settings && state.settings.plan) || 'Free'); }
   function paidLaunch() { return !!(L && L.enabled()); }
   function planLimits() { return PLAN_LIMITS[currentPlan()] || PLAN_LIMITS.Free; }
+  function workspaceCounts() { return { suppliers: state.suppliers.length, documents: state.documents.length }; }
+  /* Usage bars against the plan limits (Settings and the upgrade dialog). */
+  function usageHtml(limits) {
+    var u = L ? L.usage(workspaceCounts(), limits) : null;
+    if (!u) return '';
+    function row(label, m) {
+      var lim = m.limit === Infinity ? 'unlimited' : String(m.limit);
+      return '<div class="usage-row"><span>' + label + '</span><span class="mono">' + m.used + ' / ' + lim + '</span></div>' +
+        (m.limit === Infinity ? '' : '<div class="meter' + (m.pct >= 100 ? ' full' : (m.pct >= 80 ? ' near' : '')) + '" role="progressbar" aria-label="' + label + ' used" aria-valuemin="0" aria-valuemax="' + m.limit + '" aria-valuenow="' + Math.min(m.used, m.limit) + '"><i style="width:' + m.pct + '%"></i></div>');
+    }
+    return '<div class="usage">' + row('Suppliers', u.suppliers) + row('Documents', u.documents) + '</div>';
+  }
+  function proFeaturesHtml() {
+    return '<ul class="upgrade-list">' + L.PRO_FEATURES.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>';
+  }
   function upgradeModal(what) {
     var f = PLAN_LIMITS.Free;
     var body = '<p>The Free plan keeps ' + f.suppliers + ' suppliers and ' + f.documents + ' documents. You have reached the ' + esc(what) + ' limit.</p>' +
-      '<p class="small muted">' + esc(L.CONFIG.PRO_LABEL) + ' (' + esc(L.CONFIG.PRO_PRICE) + ') removes the limits. Nothing you have recorded is deleted or locked. Already bought? Enter your licence key in Settings.</p>';
+      usageHtml(f) +
+      '<p style="margin-top:12px"><b>' + esc(L.CONFIG.PRO_LABEL) + '</b> · ' + esc(L.CONFIG.PRO_PRICE) + ' (the yearly price saves $' + L.annualSaving() + ')</p>' +
+      proFeaturesHtml() +
+      '<p class="small muted">Nothing you have recorded is deleted or locked: existing records stay editable and the JSON backup still works. ' +
+      'Refunds within ' + L.CONFIG.REFUND_DAYS + ' days — see <a href="refund.html" target="_blank" rel="noopener">refund policy</a>. Already bought? Enter your licence key in Settings.</p>';
     var foot = (L.showBuyButton() ? '<a class="btn btn-primary" href="' + esc(L.CONFIG.CHECKOUT_URL) + '" target="_blank" rel="noopener">Get ' + esc(L.CONFIG.PRO_LABEL) + '</a>' : '') +
-      '<button type="button" class="btn" data-act="go-settings-licence">Enter licence key</button>';
+      '<button type="button" class="btn" data-act="go-settings-licence">Enter licence key</button>' +
+      '<a class="btn btn-ghost" href="index.html#pricing" target="_blank" rel="noopener">Compare plans</a>';
     openModal('Free plan limit reached', body, foot);
+  }
+  /* Calm dashboard note when a Free workspace is close to (or at) a limit. Flag off: never shown. */
+  function nudgeBanner() {
+    if (!L) return '';
+    var n = L.upgradeNudge(state.settings || {}, workspaceCounts(), PLAN_LIMITS.Free);
+    if (!n) return '';
+    var names = n.what.join(' and ');
+    var msg = n.level === 'full'
+      ? 'This workspace has reached the Free ' + names + ' limit. New ' + names + ' need ' + esc(L.CONFIG.PRO_LABEL) + '; everything already recorded stays as it is.'
+      : 'This workspace is close to the Free ' + names + ' limit (' + n.what.map(function (k) { return n.usage[k].used + ' of ' + n.usage[k].limit + ' ' + k; }).join(', ') + ').';
+    return '<div class="banner nudge" style="margin-bottom:14px"><div>' + msg + '</div><span class="spacer"></span>' +
+      '<a class="btn btn-sm" href="#/settings">Plan and licence</a></div>';
   }
   function licenceCard() {
     var key = (state.settings || {}).licenseKey;
@@ -65,8 +97,9 @@
     return '<div class="card" id="licence-card"><div class="card-head"><h2>Plan</h2><span class="spacer"></span><span class="plan-chip' + (plan === 'Free' ? ' free' : '') + '">' + esc(plan) + '</span></div><div class="card-body">' +
       (on
         ? '<p class="small muted">Licensed on this device (key ' + esc(L.mask(key)) + ').</p><button type="button" class="btn btn-sm" data-act="remove-licence">Remove licence</button>'
-        : '<p class="small muted">Free keeps ' + PLAN_LIMITS.Free.suppliers + ' suppliers and ' + PLAN_LIMITS.Free.documents + ' documents. Bought ' + esc(L.CONFIG.PRO_LABEL) + '? Paste the licence key from your purchase.</p>' +
-          '<div class="row tight"><input type="text" id="licence-key" placeholder="' + L.PREFIX + '-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false" style="max-width:240px">' +
+        : usageHtml(PLAN_LIMITS.Free) +
+          '<p class="small muted">Free keeps ' + PLAN_LIMITS.Free.suppliers + ' suppliers and ' + PLAN_LIMITS.Free.documents + ' documents. Bought ' + esc(L.CONFIG.PRO_LABEL) + '? Paste the licence key from your purchase.</p>' +
+          '<div class="row tight"><input type="text" id="licence-key" placeholder="' + L.PREFIX + '-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" style="max-width:240px">' +
           '<button type="button" class="btn btn-sm" data-act="activate-licence">Activate</button></div>' +
           (L.showBuyButton() ? '<p><a class="btn btn-sm btn-primary" href="' + esc(L.CONFIG.CHECKOUT_URL) + '" target="_blank" rel="noopener">Get ' + esc(L.CONFIG.PRO_LABEL) + '</a></p>' : '')) +
       '</div></div>';
@@ -88,6 +121,14 @@
       state.audits = rows[5].sort(function (a, b) { return String(a.date || '').localeCompare(String(b.date || '')); });
       state.log = rows[6].sort(function (a, b) { return String(b.at).localeCompare(String(a.at)); });
       state.ready = true;
+      /* index.html "Try the sample workspace" links to app.html#/try-sample: an empty workspace gets the sample in one click.
+         A workspace that already holds data is never replaced from a link. */
+      if (/^#\/try-sample/.test(location.hash || '')) {
+        var isEmpty = state.suppliers.length === 0 && state.docTypes.length === 0;
+        if (history.replaceState) history.replaceState(null, '', location.pathname + location.search + '#/');
+        else location.hash = '#/';
+        if (isEmpty) return S.loadSample(Sample.build()).then(function () { return boot(); }).then(function () { toast('Sample workspace loaded — fictional data, stored in this browser only'); });
+      }
       render();
     }).catch(function (err) {
       $('#view').innerHTML = '<div class="banner err">Could not open the local database: ' + esc(err && err.message) + '</div>';
@@ -266,6 +307,8 @@
       '<a class="btn" href="#/matrix">Open matrix</a>' +
       '<a class="btn" href="#/audits">Audit packs</a>' +
       '<a class="btn btn-primary" href="#/documents">All documents</a></div>';
+
+    html += nudgeBanner();
 
     html += '<div class="band-cards">' +
       '<a class="bc expired" href="#/documents?status=EXPIRED"><b>' + c.expired + '</b><span>Expired</span></a>' +
@@ -683,6 +726,7 @@
       '<label class="field"><span>Planned plan</span><select id="set-plan">' +
       ['Free', 'Pro', 'Consultant', 'Lite'].map(function (p) { return '<option value="' + p + '"' + (plan === p ? ' selected' : '') + '>' + p + '</option>'; }).join('') +
       '</select></label>' +
+      usageHtml(lim) +
       '<p class="small muted">Limit shown for this plan: ' + (lim.suppliers === Infinity ? 'unlimited' : lim.suppliers) + ' suppliers, ' + (lim.documents === Infinity ? 'unlimited' : lim.documents) + ' documents. ' +
       'Nothing is charged in this build: there is no checkout and the limits are not enforced — the selector is a preview.</p>' +
       '<button type="button" class="btn" data-act="save-settings">Save plan</button>' +
