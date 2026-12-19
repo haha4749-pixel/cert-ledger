@@ -10,6 +10,11 @@
   var E = CL.Engine, S = CL.Store, Docs = CL.Docs, Sample = CL.Sample;
   var I18N = CL.I18n || null;
   function tr(key, vars) { return I18N ? I18N.t(key, vars) : key; }
+  /* 5th pass: English stays in the code as the fallback when a key is not in the dictionary */
+  function trOr(key, fallback, vars) {
+    if (I18N && I18N.has(key, 'en')) return I18N.t(key, vars);
+    return I18N && vars ? I18N.interpolate(fallback, vars) : fallback;
+  }
   var i18nReady = false;
   function initI18n() {
     if (i18nReady || !I18N) return;
@@ -646,7 +651,7 @@
       '<div class="sub">' + esc([audit.kind, audit.body, audit.date ? 'Audit date ' + audit.date : ''].filter(Boolean).join(' · ')) + ' · ' + pack.sections.length + ' suppliers · generated ' + today() + '</div></div>' +
       '<span class="spacer"></span>' +
       '<a class="btn btn-primary" href="#/audit/' + esc(id) + '/print">Print audit pack (A4)</a>' +
-      '<button type="button" class="btn" data-act="audit-csv" data-audit="' + esc(id) + '">Export CSV</button>' +
+      '<button type="button" class="btn" data-act="audit-csv" data-audit="' + esc(id) + '">' + esc(trOr('ui.exportCsv', 'Export CSV')) + '</button>' +
       '<button type="button" class="btn btn-danger" data-act="delete-audit" data-id="' + esc(id) + '">Delete</button>' +
       '<a class="btn" href="#/audits">All audits</a></div>';
     if (audit.notes) html += '<div class="banner" style="margin-bottom:14px"><div>' + esc(audit.notes) + '</div></div>';
@@ -694,10 +699,10 @@
   function sheetHtml(pack, doc) {
     var h = '';
     h += '<div class="doc-head"><div><div class="company">' + esc(doc.company) + '</div><h1>' + esc(doc.title) + '</h1></div>' +
-      '<div class="ref"><b>' + esc(doc.ref) + '</b><br>Generated ' + esc(doc.meta.filter(function (m) { return m.label === 'Generated'; })[0].value) + '</div></div>';
+      '<div class="ref"><b>' + esc(doc.ref) + '</b><br>' + esc(trOr('doc.meta.generated', 'Generated')) + ' ' + esc(doc.meta.filter(function (m) { return m.key === 'generated'; })[0].value) + '</div></div>';
     h += '<div class="subline">' + esc(doc.subline) + '</div>';
     h += '<div class="meta">' + doc.meta.map(function (m) { return '<div><dt>' + esc(m.label) + '</dt><dd>' + esc(m.value) + '</dd></div>'; }).join('') + '</div>';
-    h += '<h2 class="sec-title">Summary</h2><div class="sheet-table-wrap"><table class="summary"><tbody>' +
+    h += '<h2 class="sec-title">' + esc(trOr('doc.summary', 'Summary')) + '</h2><div class="sheet-table-wrap"><table class="summary"><tbody>' +
       doc.summaryRows.map(function (r) { return '<tr><td>' + esc(r.label) + '</td><td class="n">' + esc(r.value) + '</td></tr>'; }).join('') + '</tbody></table></div>';
 
     doc.sections.forEach(function (sec) {
@@ -713,18 +718,18 @@
         }).join('') + '</tbody></table></div></section>';
     });
 
-    h += '<h2 class="sec-title">Follow-up list (' + pack.followUps.length + ')</h2>';
+    h += '<h2 class="sec-title">' + esc(trOr('doc.followUps', 'Follow-up list ({n})', { n: pack.followUps.length })) + '</h2>';
     if (pack.followUps.length) {
-      h += '<div class="sheet-table-wrap"><table><thead><tr><th>Supplier</th><th>Document</th><th>Status</th><th>Action</th></tr></thead><tbody>' +
+      h += '<div class="sheet-table-wrap"><table><thead><tr>' + [['doc.fcol.supplier', 'Supplier'], ['doc.fcol.document', 'Document'], ['doc.col.status', 'Status'], ['doc.fcol.action', 'Action']].map(function (c) { return '<th>' + esc(trOr(c[0], c[1])) + '</th>'; }).join('') + '</tr></thead><tbody>' +
         pack.followUps.map(function (f) {
-          return '<tr><td>' + esc(f.supplierName) + '</td><td>' + esc(f.docTypeName) + '</td><td class="dt">' + esc(E.statusText(f.status, f.daysLeft)) + '</td><td>' + esc(f.action) + '</td></tr>';
+          return '<tr><td>' + esc(f.supplierName) + '</td><td>' + esc(f.docTypeName) + '</td><td class="dt">' + esc(Docs.statusText(f.status, f.daysLeft)) + '</td><td>' + esc(Docs.actionText(f)) + '</td></tr>';
         }).join('') + '</tbody></table></div>';
     } else {
-      h += '<p style="font-size:9pt">Every required item in scope is current on the generated date.</p>';
+      h += '<p style="font-size:9pt">' + esc(trOr('doc.allCurrent', 'Every required item in scope is current on the generated date.')) + '</p>';
     }
 
-    h += '<div class="sign"><div><div class="line">Prepared by — ' + esc(doc.approval.preparedBy || '') + '<br>' + esc(doc.approval.preparedDate || '') + '</div></div>' +
-      '<div><div class="line">Reviewed by —<br>Date</div></div></div>';
+    h += '<div class="sign"><div><div class="line">' + esc(trOr('doc.meta.preparedBy', 'Prepared by')) + ' — ' + esc(doc.approval.preparedBy || '') + '<br>' + esc(doc.approval.preparedDate || '') + '</div></div>' +
+      '<div><div class="line">' + esc(trOr('doc.reviewedBy', 'Reviewed by')) + ' —<br>' + esc(trOr('doc.date', 'Date')) + '</div></div></div>';
     h += '<div class="subline" style="margin-top:8px">' + esc(doc.approval.statement) + '</div>';
     h += '<div class="foot">' + doc.footnotes.map(function (f) { return '<p style="margin:0 0 3px">' + esc(f) + '</p>'; }).join('') +
       '<p style="margin:4px 0 0"><b>' + esc(doc.footer) + '</b></p></div>';
@@ -742,15 +747,15 @@
     var doc = Docs.auditPackDoc(pack, state.settings, { generatedOn: today() });
     docRoot.innerHTML = '<div class="docwrap">' +
       '<div class="doc-toolbar">' +
-      '<a class="btn btn-sm" href="#/audit/' + esc(id) + '">← Back to audit</a>' +
-      '<button type="button" class="btn btn-sm btn-primary" data-act="print-doc">Print / Save as PDF</button>' +
-      '<button type="button" class="btn btn-sm" data-act="audit-csv" data-audit="' + esc(id) + '">Export CSV</button>' +
+      '<a class="btn btn-sm" href="#/audit/' + esc(id) + '">← ' + esc(trOr('ui.backToAudit', 'Back to audit')) + '</a>' +
+      '<button type="button" class="btn btn-sm btn-primary" data-act="print-doc">' + esc(trOr('ui.printPdf', 'Print / Save as PDF')) + '</button>' +
+      '<button type="button" class="btn btn-sm" data-act="audit-csv" data-audit="' + esc(id) + '">' + esc(trOr('ui.exportCsv', 'Export CSV')) + '</button>' +
       '<span class="small muted">A4 · ' + esc(doc.company) + ' · ' + esc(audit.date || '') + '</span>' +
-      '<p class="print-tip">For a clean PDF: Destination <b>Save as PDF</b>, Paper <b>A4</b>, Margins <b>Default</b>, and untick <b>Headers and footers</b>. ' +
-      'Long sections continue on the next page with their header row repeated; a row is never cut in half.</p>' +
+      '<p class="print-tip">' + trOr('ui.printTip', 'For a clean PDF: Destination <b>Save as PDF</b>, Paper <b>A4</b>, Margins <b>Default</b>, and untick <b>Headers and footers</b>. ' +
+      'Long sections continue on the next page with their header row repeated; a row is never cut in half.') + '</p>' +
       '</div>' +
       '<div class="sheet" id="pack-sheet">' + sheetHtml(pack, doc) + '</div></div>';
-    document.title = 'Supplier Document Audit Pack — ' + (audit.name || '');
+    document.title = doc.title + ' — ' + (audit.name || '');
   }
 
   /* ------------------------------------------------------------------- log */

@@ -445,3 +445,27 @@ table.matrix td.rowhead a { display: block; }
   .ci-foot .btn { flex: 1 1 auto; }
 }
 @media print { .ci-backdrop { display: none !important; } }
+
+/* ---------------------------------------------------------------- 5th pass: print layout, any language
+   Spanish and French labels run 20–60% longer than English. Long words hyphenate and wrap inside
+   their cell instead of pushing the table past the right margin; a heading never sits alone at the
+   bottom of a page; the outcome, the signature and the footer each stay on one page. */
+@media print {
+  .sheet { hyphens: auto; -webkit-hyphens: auto; }
+  .sheet table { width: 100%; break-inside: auto; page-break-inside: auto; }
+  .sheet thead { break-inside: avoid; page-break-inside: avoid; }
+  .sheet h1, .sheet h2, .sheet h3, .sheet .sec-title { break-after: avoid; page-break-after: avoid; }
+  .sheet h2 + table, .sheet h2 + .sheet-table-wrap, .sheet .sec-title + .subline { break-before: avoid; page-break-before: avoid; }
+  .sheet th { overflow-wrap: break-word; word-break: normal; }
+  .sheet td.dt { white-space: nowrap; }
+  .sheet .meta dt { overflow-wrap: break-word; }
+  .sheet .doc-head h1 { overflow-wrap: anywhere; }
+  .sheet .sign { break-inside: avoid; page-break-inside: avoid; }
+  .sheet .foot { break-before: avoid; page-break-before: avoid; }
+  .print-tip { display: none !important; }
+  /* no blank trailing page */
+  .sheet > :last-child { margin-bottom: 0; padding-bottom: 0; }
+  /* status column readable without colour */
+  .sheet td.v { border-left-width: 3px; }
+  .sheet table.summary { break-inside: avoid; page-break-inside: avoid; }
+}

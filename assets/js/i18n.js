@@ -58,6 +58,7 @@
       try { root.localStorage && root.localStorage.setItem(STORE_KEY, next); } catch (e) { /* private mode */ }
     }
     if (root.document && root.document.documentElement) root.document.documentElement.setAttribute('lang', next);
+    syncPrintStyle(next);
     listeners.slice().forEach(function (fn) { try { fn(next); } catch (e) { /* keep others */ } });
     return next;
   }
@@ -111,11 +112,47 @@
     return out;
   }
 
+  /* 5th pass: the printed page number ("Page 2 of 5") follows the chosen language.
+     CSS margin boxes cannot read the dictionary, so one small print-only <style> is rewritten
+     whenever the language changes. The stylesheet keeps the English rule as the fallback. */
+  function cssString(s) {
+    return '"' + String(s).replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/[\r\n]+/g, ' ') + '"';
+  }
+
+  function printPageCss(l) {
+    var tpl = t('print.pageOf', null, l);
+    if (tpl === 'print.pageOf') tpl = 'Page {page} of {pages}';
+    var parts = [], re = /\{(page|pages)\}/g, last = 0, m;
+    while ((m = re.exec(tpl))) {
+      if (m.index > last) parts.push(cssString(tpl.slice(last, m.index)));
+      parts.push('counter(' + m[1] + ')');
+      last = re.lastIndex;
+    }
+    if (last < tpl.length) parts.push(cssString(tpl.slice(last)));
+    return '@' + 'page { @bottom-right { content: ' + parts.join(' ') + '; } }';
+  }
+
+  var PRINT_STYLE_ID = 'i18n-print-page';
+  function syncPrintStyle(l) {
+    var doc = root.document;
+    if (!doc || !doc.head || !doc.createElement) return null;
+    var el = doc.getElementById(PRINT_STYLE_ID);
+    if (!el) {
+      el = doc.createElement('style');
+      el.id = PRINT_STYLE_ID;
+      el.setAttribute('media', 'print');
+      doc.head.appendChild(el);
+    }
+    el.textContent = printPageCss(l || lang);
+    return el;
+  }
+
   NS.I18n = {
     LANGS: LANGS, DEFAULT: DEFAULT, STORE_KEY: STORE_KEY,
     register: register, t: t, has: has, setLang: setLang, getLang: getLang, restore: restore,
     onChange: onChange, apply: apply, mountSwitcher: mountSwitcher, missingKeys: missingKeys,
-    interpolate: interpolate, dicts: dicts
+    interpolate: interpolate, dicts: dicts,
+    printPageCss: printPageCss, syncPrintStyle: syncPrintStyle
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = NS.I18n;
 })(typeof window !== 'undefined' ? window : globalThis);
