@@ -56,13 +56,30 @@
     return format(PREFIX + b + checksum(b));
   }
   function enabled(cfg) { return !!(cfg || CONFIG).PAID_LAUNCH_ENABLED; }
+  /* A loaded sample workspace: sample-data.js and sample-packs.js save demoLoaded: true (with plan 'Pro', which is
+     only a preview label). A first visit and a cleared workspace carry demoLoaded: false. */
+  function isSampleWorkspace(settings) {
+    settings = settings || {};
+    return settings.plan === 'sample' || settings.demoLoaded === true;
+  }
   /* Plan the app should use. Flag off: whatever the settings say (today's preview selector).
-     Flag on: Pro only with a valid key on this device, otherwise Free (sample workspace keeps its own plan). */
+     Flag on: a valid key on this device gives Pro (checked first); otherwise the loaded sample keeps the
+     'sample' plan (no limits, so the whole sample fits); everything else is Free. */
   function effectivePlan(settings, cfg) {
     cfg = cfg || CONFIG; settings = settings || {};
     if (!cfg.PAID_LAUNCH_ENABLED) return settings.plan || cfg.FREE_PLAN;
-    if (settings.plan === 'sample') return 'sample';
-    return isValid(settings.licenseKey) ? cfg.PRO_PLAN : cfg.FREE_PLAN;
+    if (isValid(settings.licenseKey)) return cfg.PRO_PLAN;
+    if (isSampleWorkspace(settings)) return 'sample';
+    return cfg.FREE_PLAN;
+  }
+  /* The licence belongs to this device, not to the data. Settings written by a sample load, a clear or a
+     backup restore get the device key back (and the Pro plan label, as Activate stores it). Pure. */
+  function keepLicence(next, key, cfg) {
+    cfg = cfg || CONFIG; next = next || {};
+    if (!isValid(key) || isValid(next.licenseKey)) return next;
+    next.licenseKey = normalize(key);
+    next.plan = cfg.PRO_PLAN;
+    return next;
   }
   /* Limit check for adding one more record. Returns { allowed, limit, gated }.
      enforceWhenOff: whether the build already enforced limits before this patch (keeps old behaviour when the flag is off). */
@@ -101,6 +118,6 @@
     return null;
   }
   return { CONFIG: CONFIG, PREFIX: PREFIX, PRO_FEATURES: PRO_FEATURES, normalize: normalize, isValid: isValid, format: format, mask: mask, make: make,
-    enabled: enabled, effectivePlan: effectivePlan, canAdd: canAdd, showBuyButton: showBuyButton,
+    enabled: enabled, isSampleWorkspace: isSampleWorkspace, effectivePlan: effectivePlan, keepLicence: keepLicence, canAdd: canAdd, showBuyButton: showBuyButton,
     annualSaving: annualSaving, usage: usage, upgradeNudge: upgradeNudge };
 }));

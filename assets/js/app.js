@@ -57,8 +57,11 @@
     Free: { suppliers: 5, documents: 25 },
     Pro: { suppliers: Infinity, documents: Infinity },
     Consultant: { suppliers: Infinity, documents: Infinity },
-    Lite: { suppliers: Infinity, documents: Infinity }
+    Lite: { suppliers: Infinity, documents: Infinity },
+    sample: { suppliers: Infinity, documents: Infinity }
   };
+  /* Plan name on the chip: the loaded sample (flag on) reads 'Sample', every other plan as stored. */
+  function planLabel(plan) { return plan === 'sample' ? 'Sample' : plan; }
 
   /* Paid-launch gate (assets/js/license.js). With PAID_LAUNCH_ENABLED = false nothing changes:
      the plan selector stays a preview and limits are not enforced, exactly as before. */
@@ -110,7 +113,7 @@
     var key = (state.settings || {}).licenseKey;
     var on = L.isValid(key);
     var plan = currentPlan();
-    return '<div class="card" id="licence-card"><div class="card-head"><h2>Plan</h2><span class="spacer"></span><span class="plan-chip' + (plan === 'Free' ? ' free' : '') + '">' + esc(plan) + '</span></div><div class="card-body">' +
+    return '<div class="card" id="licence-card"><div class="card-head"><h2>Plan</h2><span class="spacer"></span><span class="plan-chip' + (plan === 'Free' ? ' free' : '') + '">' + esc(planLabel(plan)) + '</span></div><div class="card-body">' +
       (on
         ? '<p class="small muted">Licensed on this device (key ' + esc(L.mask(key)) + ').</p><button type="button" class="btn btn-sm" data-act="remove-licence">Remove licence</button>'
         : usageHtml(PLAN_LIMITS.Free) +
@@ -176,7 +179,8 @@
         var packId = (location.hash.match(/^#\/try-sample\/([a-z0-9-]+)/) || [])[1];
         if (history.replaceState) history.replaceState(null, '', location.pathname + location.search + '#/');
         else location.hash = '#/';
-        if (isEmpty) return S.loadSample(sampleDataset(packId)).then(function () { return boot(); }).then(function () { toast('Sample workspace loaded — fictional data, stored in this browser only'); });
+        var linkKey = keptLicenceKey();
+        if (isEmpty) return S.loadSample(sampleDataset(packId)).then(function () { return restoreLicenceKey(linkKey); }).then(function () { return boot(); }).then(function () { toast('Sample workspace loaded — fictional data, stored in this browser only'); });
       }
       render();
     }).catch(function (err) {
@@ -296,7 +300,7 @@
     $('#ws-name').textContent = (state.settings && state.settings.company) || 'Workspace';
     var plan = currentPlan();
     var chipEl = $('#plan-chip');
-    chipEl.textContent = plan;
+    chipEl.textContent = planLabel(plan);
     chipEl.className = 'plan-chip' + (plan === 'Free' ? ' free' : '');
     $$('.nav a').forEach(function (a) {
       var nav = a.getAttribute('data-nav');
@@ -341,6 +345,7 @@
       '<h3>No workspace data yet</h3>' +
       '<p>Add your suppliers and the documents you require from them, or open the sample workspace to see how the windows and the audit pack work.</p>' +
       '<button type="button" class="btn btn-primary" data-act="load-sample">Load the sample workspace</button>' +
+      ' <button type="button" class="btn" data-act="start-own">Start with my own suppliers</button>' +
       '<p class="small muted" style="margin-top:14px">Everything is stored in this browser only. No account, no upload.</p>' +
       samplePackPicker('Or start from a sample that looks like your trade') +
       '</div>';
@@ -372,6 +377,7 @@
       '<a class="btn" href="#/audits">Audit packs</a>' +
       '<a class="btn btn-primary" href="#/documents">All documents</a></div>';
 
+    html += firstRunCard(d);
     html += nudgeBanner();
 
     html += '<div class="band-cards">' +
@@ -402,6 +408,58 @@
 
     html += '<div class="banner" style="margin-top:16px"><div><b>What this does not do.</b> CertLedger tracks the dates you enter and drafts renewal requests. It does not confirm that a document is genuine, interpret standards, or send any email.</div></div>';
     return html;
+  }
+
+  /*
+   * A loaded sample opens with this guide: the document the rules flagged, the matrix and the audit pack, and what
+   * Free and Pro mean for a workspace this size. Text comes from CL.FirstRun (tested) and the real limits above.
+   * Nothing is tracked or sent.
+   */
+  function firstRunCard(d) {
+    var F = window.CL && CL.FirstRun;
+    if (!F || !F.shouldShow(state.settings)) return '';
+    var h = F.headline(d.followUps);
+    var title = !h ? 'Every required document in this sample is current'
+      : h.status === 'EXPIRED' ? 'An expired ' + (/^[A-Z][a-z]/.test(h.docTypeName) ? h.docTypeName.charAt(0).toLowerCase() + h.docTypeName.slice(1) : h.docTypeName) + ' is the first thing an auditor would find'
+      : h.status === 'MISSING' ? 'A required document is missing'
+      : 'A document expires within 30 days';
+    var lead = (h ? esc(F.finding(h)) + ' ' : '') + esc(d.followUps.length + ' item' + (d.followUps.length === 1 ? '' : 's') + ' not current in this sample.') + ' Where to look:';
+    var auditId = state.audits.length ? state.audits[0].id : '';
+    var stepsHtml = F.steps(h, auditId).map(function (st, i) {
+      return '<li><a href="' + esc(st.href) + '" data-first-run="' + esc(st.key) + '"><span class="fr-n">' + (i + 1) + '</span>' +
+        '<span><b>' + esc(st.title) + '</b><span class="small muted">' + esc(st.text) + '</span></span></a></li>';
+    }).join('');
+    var label = L ? L.CONFIG.PRO_LABEL : 'Pro';
+    var price = L ? L.CONFIG.PRO_PRICE : '';
+    var planHtml;
+    if (paidLaunch() && L.isValid(state.settings.licenseKey)) {
+      planHtml = '<h3>Your ' + esc(label) + ' licence</h3>' +
+        '<p class="small muted">' + esc(label) + ' is active on this device (key ' + esc(L.mask(state.settings.licenseKey)) + '). Loading a sample or clearing the workspace keeps the licence.</p>' +
+        '<div class="row tight"><button type="button" class="btn btn-primary" data-act="start-own">Start my own workspace</button></div>';
+    } else {
+      var fit = F.planFit(workspaceCounts(), PLAN_LIMITS.Free);
+      planHtml = '<h3>Free or ' + esc(label) + ', for your own suppliers</h3>' +
+        '<ul class="fr-plan">' + F.planLines(fit, label, price, paidLaunch(), L ? L.PRO_FEATURES : null).map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul>' +
+        (paidLaunch()
+          ? '<p class="small muted">The sample opens without limits so all of it fits. Clear it and your own workspace starts on Free.</p>' +
+            '<div class="row tight">' +
+            (L.showBuyButton() ? '<a class="btn btn-primary" href="' + esc(L.CONFIG.CHECKOUT_URL) + '" target="_blank" rel="noopener" data-first-run="pro">Get ' + esc(label) + '</a>' : '') +
+            '<button type="button" class="btn" data-act="go-settings-licence">Enter licence key</button>' +
+            '<button type="button" class="btn" data-act="start-own">Start my own, free</button></div>' +
+            '<p class="small muted" style="margin-top:8px">' + L.CONFIG.REFUND_DAYS + '-day refund. The licence key is checked on this device, no account.</p>'
+          : '<p class="small muted">Paid plans are not on sale yet. Until checkout opens your own workspace is free to use; nothing in this build takes payment.</p>' +
+            '<div class="row tight"><a class="btn" href="index.html#pricing" data-first-run="pricing">Compare plans</a>' +
+            '<button type="button" class="btn btn-primary" data-act="start-own">Start my own, free</button></div>');
+    }
+    return '<section class="card first-run" id="first-run" aria-label="Sample walkthrough">' +
+      '<button type="button" class="btn btn-ghost btn-sm fr-close" data-act="hide-first-run" aria-label="Hide this guide">Hide</button>' +
+      '<div class="fr-grid"><div class="fr-main">' +
+      '<div class="eyebrow">Sample workspace · start here</div>' +
+      '<h2>' + esc(title) + '</h2>' +
+      '<p class="muted">' + lead + '</p>' +
+      '<ol class="fr-steps">' + stepsHtml + '</ol>' +
+      '</div><div class="fr-plan-col">' + planHtml + '</div></div>' +
+      '</section>';
   }
 
   function followUpsTable(list, limit) {
@@ -1064,9 +1122,25 @@
       var check = E.validateBackup(backup);
       if (!check.ok) { toast('Not a CertLedger backup: ' + check.problems[0], true); return; }
       if (state.suppliers.length && !window.confirm('Replace the current workspace with this backup?')) return;
-      S.importAll(backup, 'replace').then(function () { return boot(); }).then(function () { toast('Backup restored'); });
+      var importKey = keptLicenceKey();
+      S.importAll(backup, 'replace').then(function () { return restoreLicenceKey(importKey); }).then(function () { return boot(); }).then(function () { toast('Backup restored'); });
     };
     reader.readAsText(file);
+  }
+
+  /* The licence belongs to this device, not to the data: loading a sample, clearing the workspace or restoring a
+     backup used to wipe the settings record and drop a bought licence back to Free. The key is read before and
+     written back after (license.js keepLicence). */
+  function keptLicenceKey() {
+    var k = state.settings && state.settings.licenseKey;
+    return (L && L.isValid(k)) ? L.normalize(k) : '';
+  }
+  function restoreLicenceKey(key) {
+    if (!key || !L) return Promise.resolve();
+    return S.getSettings().then(function (s) {
+      if (L.isValid(s.licenseKey)) return null;
+      return S.saveSettings(L.keepLicence(s, key));
+    });
   }
 
   /* ---------------------------------------------------------------- events */
@@ -1081,13 +1155,15 @@
       case 'close-modal': closeModal(); break;
       case 'load-sample': {
         if (state.suppliers.length && !window.confirm('Replace the current workspace with the sample workspace?')) return;
-        S.loadSample(Sample.build()).then(function () { return boot(); }).then(function () { toast('Sample workspace loaded'); });
+        var sampleKey = keptLicenceKey();
+        S.loadSample(Sample.build()).then(function () { return restoreLicenceKey(sampleKey); }).then(function () { return boot(); }).then(function () { toast('Sample workspace loaded'); });
         break;
       }
       case 'load-pack': {
         var pid = el.getAttribute('data-id');
         if (state.suppliers.length && !window.confirm('Replace the current workspace with this sample pack?')) return;
-        S.loadSample(sampleDataset(pid)).then(function () { return boot(); }).then(function () { toast('Sample pack loaded — fictional data'); });
+        var packKey = keptLicenceKey();
+        S.loadSample(sampleDataset(pid)).then(function () { return restoreLicenceKey(packKey); }).then(function () { return boot(); }).then(function () { toast('Sample pack loaded — fictional data'); });
         break;
       }
       case 'new-supplier': openSupplierModal(null); break;
@@ -1187,9 +1263,30 @@
       case 'audit-csv': exportAuditCSV(el.getAttribute('data-audit')); break;
       case 'export-log-csv': exportLogCSV(); break;
       case 'export-json': exportJSON(); break;
+      case 'hide-first-run': {
+        var hs = state.settings || {};
+        hs.firstRunHidden = true;
+        S.saveSettings(hs).then(function () { state.settings = hs; render(); });
+        break;
+      }
+      case 'start-own': {
+        /* Sample guide and empty workspace: clear suppliers and documents, keep the ten standard document types (there is
+           no other way to create them, and an empty workspace without them can only show the sample offer), keep the licence. */
+        if (state.suppliers.length && !window.confirm('Clear the sample and start your own workspace? Suppliers, documents and audits are removed; the ten standard document types stay.')) break;
+        var ownKey = keptLicenceKey();
+        var ownTypes = JSON.parse(JSON.stringify(Sample.build().docTypes || []));
+        S.clearAll().then(function () { return ownTypes.length ? S.putMany('docTypes', ownTypes) : null; })
+          .then(function () { return restoreLicenceKey(ownKey); })
+          .then(function () {
+            if (history.replaceState) history.replaceState(null, '', location.pathname + location.search + '#/suppliers'); else location.hash = '#/suppliers';
+            return boot();
+          }).then(function () { toast('Your own workspace: add your first supplier'); });
+        break;
+      }
       case 'clear-workspace': {
         if (!window.confirm('Clear all CertLedger data in this browser?')) break;
-        S.clearAll().then(function () { return boot(); }).then(function () { toast('Workspace cleared'); });
+        var clearKey = keptLicenceKey();
+        S.clearAll().then(function () { return restoreLicenceKey(clearKey); }).then(function () { return boot(); }).then(function () { toast('Workspace cleared'); });
         break;
       }
       case 'save-settings': {

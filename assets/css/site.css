@@ -135,3 +135,5 @@ section[id] { scroll-margin-top: 66px; }
 }
 @media (min-width: 641px) { .sitebar nav a .lbl-short { display: none; } }
 @media (max-width: 640px) { .sitebar nav a .lbl-short { display: inline; } }
+/* one-click sample: say what the visitor will see after the click */
+.hero-try { font-size: .86rem; color: var(--ink-2); margin: 10px 0 0; max-width: 60ch; line-height: 1.55; }
