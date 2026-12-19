@@ -8,6 +8,17 @@
   'use strict';
 
   var E = CL.Engine, S = CL.Store, Docs = CL.Docs, Sample = CL.Sample;
+  var I18N = CL.I18n || null;
+  function tr(key, vars) { return I18N ? I18N.t(key, vars) : key; }
+  var i18nReady = false;
+  function initI18n() {
+    if (i18nReady || !I18N) return;
+    i18nReady = true;
+    I18N.restore();
+    I18N.mountSwitcher($('#lang-switch'), document);
+    I18N.apply(document);
+    I18N.onChange(function () { render(); });
+  }
 
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
@@ -107,7 +118,38 @@
 
   /* ------------------------------------------------------------------ boot */
 
+  /* CSV import of documents with row-level recovery (csv-import.js + csv-import-ui.js): only valid rows are saved. */
+  function documentCapacity() {
+    var lim = planLimits().documents;
+    /* same rule as saveDocument(): L.canAdd decides whether the limit applies in this build */
+    if (!L) return Infinity;
+    if (L.canAdd(1e9, lim).allowed) return Infinity;
+    return Math.max(0, lim - state.documents.length);
+  }
+
+  function importDocuments() {
+    if (!CL.CsvImportUI || !CL.ImportSchema) return;
+    if (!state.suppliers.length || !state.docTypes.length) { toast('Add suppliers and document types first: every imported row must name both.', true); return; }
+    var ctx = { suppliers: state.suppliers, docTypes: state.docTypes, documents: state.documents, today: today(), newId: S.newId };
+    CL.CsvImportUI.open({
+      titleKey: 'csv.title.documents',
+      introKey: 'csv.intro.documents',
+      schema: CL.ImportSchema.documents(ctx),
+      ctx: ctx,
+      templateName: 'certledger-documents',
+      capacity: documentCapacity(),
+      onLimit: function () { upgradeModal('document'); },
+      toast: toast,
+      onImport: function (records) {
+        return records.reduce(function (p, d) { return p.then(function () { return save('documents', d); }); }, Promise.resolve())
+          .then(function () { return log('documents.imported', 'document', records.length + ' documents', 'CSV import'); })
+          .then(function () { if (location.hash.indexOf('#/documents') !== 0) location.hash = '#/documents'; else render(); });
+      }
+    });
+  }
+
   function boot() {
+    initI18n();
     return Promise.all([
       S.getSettings(),
       S.getAll('suppliers'), S.getAll('docTypes'), S.getAll('documents'),
@@ -540,7 +582,8 @@
     });
 
     var html = '<div class="page-head"><div><h1>Documents</h1><div class="sub">' + state.documents.length + ' document records · ' + filtered.length + ' shown · ' + list.filter(function (x) { return x.ev.status === 'SUPERSEDED'; }).length + ' superseded</div></div>' +
-      '<span class="spacer"></span><a class="btn" href="#/matrix">Matrix</a></div>';
+      '<span class="spacer"></span><button type="button" class="btn" data-act="import-docs">' + esc(tr('csv.import')) + '</button>' +
+      '<a class="btn" href="#/matrix">Matrix</a></div>';
 
     html += '<div class="card card-pad" style="margin-bottom:14px"><div class="row">' +
       '<input type="search" id="docs-q" placeholder="Search supplier, reference, issuer…" value="' + esc(f.q) + '" style="max-width:250px">' +
@@ -1103,6 +1146,7 @@
         }
         break;
       }
+      case 'import-docs': importDocuments(); break;
       case 'add-doc': closeModal(); openDocumentModal(el.getAttribute('data-supplier'), el.getAttribute('data-type') || '', null); break;
       case 'edit-doc': closeModal(); openDocumentModal(null, null, docById(el.getAttribute('data-id'))); break;
       case 'save-doc': saveDocument(); break;
