@@ -89,3 +89,18 @@
   .guide-meta { gap: 8px; }
   .guide-meta span + span::before { margin-right: 8px; }
 }
+
+/* 0009: guides in English, Spanish and French — language links, the one-click box under the
+   heading, the related list and the same-maker box. Hidden blocks stay hidden. */
+[data-guide-lang][hidden] { display: none !important; }
+.lang-switch { display: flex; flex-wrap: wrap; gap: 6px; margin: -6px 0 18px; font-size: .84rem; }
+.lang-switch a { padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); text-decoration: none; }
+.lang-switch a[aria-current="true"] { border-color: var(--brand); color: var(--brand); font-weight: 650; }
+.guide-cta { border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin: 22px 0 8px; }
+.guide-cta .guide-cta-note { font-size: .86rem; color: var(--muted); margin: 10px 0 0; }
+.related-list { display: block; }
+.related-list ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 7px; font-size: .9rem; }
+.sibling-tools { border-top: 1px solid var(--line); margin-top: 30px; padding-top: 18px; font-size: .9rem; }
+.sibling-tools h2 { font-size: 1rem; margin: 0 0 10px; }
+.sibling-tools ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 7px; }
+.sibling-tools span { color: var(--muted); }
