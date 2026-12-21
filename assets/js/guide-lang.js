@@ -45,18 +45,25 @@
     var head = doc.querySelector('[data-guide-lang="' + l + '"][data-title]');
     if (head) doc.title = head.getAttribute('data-title');
     var keys = keysFor(I), n = 0;
+    var swap = function (el) {
+      if (el.children.length) return 0;
+      var en = el.getAttribute('data-guide-en') || (el.textContent || '').trim();
+      var key = null;
+      for (var i = 0; i < keys.length && !key; i++) if (I.t(keys[i], null, I.DEFAULT) === en) key = keys[i];
+      if (!key || !I.has(key, l)) return 0;
+      el.setAttribute('data-guide-en', en);
+      el.textContent = I.t(key, null, l);
+      if (l === I.DEFAULT) el.removeAttribute('lang'); else el.setAttribute('lang', l);
+      return 1;
+    };
     all('.cta-card, [data-guide-cta]').forEach(function (box) {
-      all('h2, p, a, span', box).forEach(function (el) {
-        if (el.children.length) return;
-        var en = el.getAttribute('data-guide-en') || (el.textContent || '').trim();
-        var key = null;
-        for (var i = 0; i < keys.length && !key; i++) if (I.t(keys[i], null, I.DEFAULT) === en) key = keys[i];
-        if (!key || !I.has(key, l)) return;
-        el.setAttribute('data-guide-en', en);
-        el.textContent = I.t(key, null, l);
-        if (l === I.DEFAULT) el.removeAttribute('lang'); else el.setAttribute('lang', l);
-        n++;
-      });
+      all('h2, p, a, span', box).forEach(function (el) { n += swap(el); });
+    });
+    /* 0015 (D-1 audit): the footnote under the article and the site footer ([data-guide-foot]) follow the
+       same language, so a Spanish or French guide does not end in English. Links keep their href; the
+       count returned is still the boxes only. */
+    all('[data-guide-foot]').forEach(function (box) {
+      all('h4, p, a, span', box).forEach(swap);
     });
     carryLang(doc, I, l);
     return n;

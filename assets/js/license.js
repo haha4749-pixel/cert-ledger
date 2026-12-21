@@ -9,8 +9,8 @@
 }(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
   var CONFIG = {
-    PAID_LAUNCH_ENABLED: false,
-    CHECKOUT_URL: '',            // Gumroad product URL, filled at launch. Empty = no buy button anywhere.
+    PAID_LAUNCH_ENABLED: true,
+    CHECKOUT_URL: 'https://gigglewave54.gumroad.com/l/certledger-pro',            // Gumroad product URL, filled at launch. Empty = no buy button anywhere.
     PRO_PLAN: 'Pro',
     FREE_PLAN: 'Free',
     PRO_LABEL: 'Pro',
@@ -21,7 +21,8 @@
     NUDGE_AT: 0.8               // Free usage share at which a calm "close to the limit" note appears (flag on only)
   };
   /* What Pro adds — the same lines as the Pro card on index.html (kept in sync by tests). */
-  var PRO_FEATURES = ['Unlimited suppliers and documents', 'Audit packs — A4 print and CSV', 'Renewal request drafts', 'Change log and CSV', 'JSON backup and restore'];
+  /* 0020: Free only counts suppliers and documents; every feature works there, so Pro is sold on room, support and the key. */
+  var PRO_FEATURES = ['Unlimited suppliers and documents', 'Everything in Free, nothing locked', 'Priority email support', 'Licence key for your browsers, no account'];
   var ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   var PREFIX = 'CLPRO';
   var SALT = 'certledger-pro-v1';
@@ -146,7 +147,87 @@
     if (near.length) return { level: 'near', what: near, usage: u };
     return null;
   }
-  return { keyProblem: keyProblem, launchCheck: launchCheck, limitStatus: limitStatus, CONFIG: CONFIG, PREFIX: PREFIX, PRO_FEATURES: PRO_FEATURES, normalize: normalize, isValid: isValid, format: format, mask: mask, make: make,
+  /* 0017: pick the key out of whatever was pasted: the whole line of the email ("Your licence key: CLPRO-..."),
+     quotes, full-width letters from some mail apps, odd dashes or invisible spaces. Returns the key written the
+     usual way, or null when no valid key of THIS product is in the text (a typo, another product's key). */
+  /* 0024: the pasted text the way findKey and keyDetail read it: full-width letters made plain, invisible spaces
+     dropped, capital letters. */
+  function clean(text) {
+    var s = String(text == null ? '' : text);
+    if (s.normalize) s = s.normalize('NFKC');
+    return s.replace(/[\u00ad\u200b-\u200d\u2060\ufeff]/g, '').toUpperCase();
+  }
+  function findKey(text) {
+    var s = clean(text);
+    var at = s.indexOf(PREFIX);
+    while (at !== -1) {
+      var body = '', i = at + PREFIX.length;
+      while (i < s.length && body.length < 12) {
+        var c = s.charAt(i);
+        if (ALPHABET.indexOf(c) !== -1) body += c;
+        else if (/[A-Z0-9]/.test(c)) break; /* a letter or digit keys never use (I, O, 0, 1): not this key */
+        else if (!/[\s\-\u2010-\u2015\u2212\u00ad\u200b-\u200d\u2060\ufeff._:]/.test(c)) break;
+        i++;
+      }
+      if (body.length === 12 && isValid(PREFIX + body)) return format(PREFIX + body);
+      at = s.indexOf(PREFIX, at + 1);
+    }
+    /* 0024: only the three groups of four, without the prefix: still this product's key when its check letters
+       match. Nothing else may be around it, so a stray word never turns into a licence. */
+    var bare = normalize(s);
+    if (bare.length === 12 && isValid(PREFIX + bare)) return format(PREFIX + bare);
+    return null;
+  }
+  /* 0024: why a pasted text gave no key, finer than keyProblem (kept as it was for the launch tools), so Settings
+     can say what to do in the reader's language. Returns { problem, have }: problem is null (a key of this product
+     is in the text, findKey takes it), 'empty', 'other-product' (another of our products' keys, also inside a whole
+     email line), 'gumroad' (a code made by Gumroad, such as an order code or its own licence key, not ours),
+     'letters' (I, O, 0 or 1, which keys never use: typed by hand), 'short' (have = letters and digits after the
+     prefix), 'long' (one to four letters or digits too many), 'no-key' (no prefix and not a key's shape) or
+     'checksum' (the shape of a key, but a letter or digit is wrong). Keys never expire, so there is no 'expired':
+     a key that worked once works again when pasted exactly. Never returns the key or any part of it. */
+  var SEP = /[\s\-\u2010-\u2015\u2212._:]/;
+  var GUMROAD_CODE = /(?:^|[^0-9A-Z])[0-9A-F]{8}-[0-9A-F]{8}-[0-9A-F]{8}-[0-9A-F]{8}(?![0-9A-Z])/;
+  function charsAfter(s, i, max) {
+    var out = '';
+    while (i < s.length && out.length < max) {
+      var c = s.charAt(i);
+      if (/[A-Z0-9]/.test(c)) out += c;
+      else if (!SEP.test(c)) break;
+      i++;
+    }
+    return out;
+  }
+  function keyDetail(text) {
+    var s = clean(text), k = normalize(s), m, re = /(?:^|[^A-Z0-9])([A-Z]{2}PRO)/g;
+    if (!k) return { problem: 'empty' };
+    if (findKey(s)) return { problem: null };
+    if (GUMROAD_CODE.test(s)) return { problem: 'gumroad' };
+    while ((m = re.exec(s))) {
+      var body = charsAfter(s, m.index + m[0].length, 12);
+      if (m[1] !== PREFIX && body.length === 12 && !/[IO01]/.test(body)) return { problem: 'other-product' };
+    }
+    var at = s.indexOf(PREFIX);
+    if (at === -1) {
+      if (k.length !== 12) return { problem: 'no-key' };
+      return { problem: /[IO01]/.test(k) ? 'letters' : 'checksum' };
+    }
+    var got = charsAfter(s, at + PREFIX.length, 12);
+    if (/[IO01]/.test(got)) return { problem: 'letters' };
+    if (got.length < 12) return { problem: 'short', have: got.length };
+    var extra = k.indexOf(PREFIX) === 0 ? k.length - PREFIX.length - 12 : 0;
+    if (extra >= 1 && extra <= 4) return { problem: 'long' };
+    return { problem: 'checksum' };
+  }
+  /* 0017: the key carried by a licence link (app.html#/activate?key=...). The part after # never reaches a server. */
+  function keyFromHash(hash) {
+    var m = /^#\/activate(?:\?|\/)(?:key=)?([^&#]*)/.exec(String(hash || ''));
+    if (!m) return null;
+    var raw = m[1];
+    try { raw = decodeURIComponent(raw.replace(/\+/g, ' ')); } catch (e) { /* keep as typed */ }
+    return findKey(raw);
+  }
+  return { findKey: findKey, keyDetail: keyDetail, keyFromHash: keyFromHash, keyProblem: keyProblem, launchCheck: launchCheck, limitStatus: limitStatus, CONFIG: CONFIG, PREFIX: PREFIX, PRO_FEATURES: PRO_FEATURES, normalize: normalize, isValid: isValid, format: format, mask: mask, make: make,
     enabled: enabled, isSampleWorkspace: isSampleWorkspace, effectivePlan: effectivePlan, keepLicence: keepLicence, canAdd: canAdd, showBuyButton: showBuyButton,
     annualSaving: annualSaving, usage: usage, upgradeNudge: upgradeNudge };
 }));

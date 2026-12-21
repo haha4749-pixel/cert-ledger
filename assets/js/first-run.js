@@ -131,9 +131,9 @@
   }
 
   /* What Free includes, as listed on the Free card of index.html (kept in sync by tests). */
-  var FREE_FEATURES = ['Expiry dashboard and matrix', 'Matrix CSV export', 'JSON backup'];
+  var FREE_FEATURES = ['Expiry dashboard and matrix', 'Audit packs — A4 print and CSV', 'Renewal request drafts', 'Change log, matrix CSV, JSON backup and restore'];
 
-  /* 'Matrix CSV export' -> 'matrix CSV export', 'JSON backup' stays; items joined with semicolons. */
+  /* 'Audit packs — …' -> 'audit packs — …', 'JSON …' stays; items joined with semicolons. */
   function joinList(items) {
     return (items || []).map(function (s) { return /^[A-Z][a-z]/.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s; }).join('; ');
   }

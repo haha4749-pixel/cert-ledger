@@ -9,3 +9,10 @@ __pycache__/
 *.pyc
 *.pyo
 .DS_Store
+
+# Licence key batches made by ops/license-batch.js: real keys, never commit or publish them
+ops/out/
+*.keys.csv
+*.keys.txt
+# Half-written file left only if ops/launch-switch.js is interrupted mid-write
+*.launch-tmp
