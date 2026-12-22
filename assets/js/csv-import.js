@@ -239,11 +239,16 @@
   }
 
   function summary(s) {
-    var out = { total: s.rows.length, valid: 0, invalid: 0, skipped: 0, fixed: 0 };
+    var out = { total: s.rows.length, valid: 0, invalid: 0, skipped: 0, fixed: 0, defaulted: 0 };
+    var dflt = s.schema && s.schema.defaulted;
     s.rows.forEach(function (r) {
       if (r.skipped) out.skipped++;
       else if (r.errors.length) out.invalid++;
-      else { out.valid++; if (r.edited) out.fixed++; }
+      else {
+        out.valid++; if (r.edited) out.fixed++;
+        /* valid rows the schema fills from elsewhere (CertLedger: an own type's default validity) */
+        if (dflt && r.clean && dflt(r.clean, s.ctx)) out.defaulted++;
+      }
     });
     out.ready = !s.headerErrors.length;
     return out;

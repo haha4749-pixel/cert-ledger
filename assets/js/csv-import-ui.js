@@ -111,6 +111,7 @@
         s.headerErrors.map(function (e) { return '<li>' + esc(t('csv.head.' + e.code, e.params || {})) + '</li>'; }).join('') + '</ul></div>';
     }
     if (s.unknown.length) body += '<p class="ci-small ci-muted">' + esc(t('csv.unknownColumns', { cols: s.unknown.join(', ') })) + '</p>';
+    if (!s.headerErrors.length && sm.defaulted) body += '<p class="ci-small ci-muted" id="ci-defaulted">' + esc(t('csv.defaultValidity', { n: sm.defaulted })) + '</p>';
     if (s.truncated) body += '<p class="ci-small ci-warn-text">' + esc(t('csv.truncated', { n: C.MAX_ROWS })) + '</p>';
     if (!s.headerErrors.length) {
       var idx = C.problemRows(s, true);

@@ -1,10 +1,13 @@
 /*
  * CertLedger — CSV import schema for supplier documents (pure, no DOM).
  *
- * ctx = { suppliers: [{ id, name }], docTypes: [{ id, name }], documents: [{ supplierId, typeId, reference }],
+ * ctx = { suppliers: [{ id, name }], docTypes: [{ id, name, custom, defaultValidityMonths }], documents: [{ supplierId, typeId, reference }],
  *         today: 'YYYY-MM-DD', newId: fn(prefix) }
  * The same rules as the document form: real YYYY-MM-DD dates, validity 1–120 whole months,
  * an expiry date or an issue date, expiry not before issue.
+ * 0040: like the form, a type the user added (Settings > Document types) with a default validity fills the
+ * validity of a row that has an issue date, no expiry date and no validity of its own, so the expiry is
+ * calculated (R5). The ten standard types are left as they are; a value in the file always wins.
  */
 (function (root) {
   'use strict';
@@ -12,11 +15,25 @@
 
   function norm(v) { return String(v == null ? '' : v).trim().toLowerCase().replace(/\s+/g, ' '); }
 
+  /* an own type's default validity in whole months (1-120), else 0; CL.DocTypes decides what is own when it is loaded */
+  function ownDefaultMonths(t) {
+    if (!t) return 0;
+    var DT = CL.DocTypes;
+    var own = DT && DT.isOwn ? DT.isOwn(t) : !!t.custom;
+    var n = own ? Number(t.defaultValidityMonths) : 0;
+    return isFinite(n) && Math.floor(n) === n && n >= 1 && n <= 120 ? n : 0;
+  }
+
   function documents(ctx) {
     ctx = ctx || {};
-    var bySupplier = {}, byType = {}, existing = {};
+    var bySupplier = {}, byType = {}, typeById = {}, existing = {};
     (ctx.suppliers || []).forEach(function (s) { if (s.name) bySupplier[norm(s.name)] = s.id; });
-    (ctx.docTypes || []).forEach(function (t) { if (t.name) byType[norm(t.name)] = t.id; if (t.id) byType[norm(t.id)] = t.id; });
+    (ctx.docTypes || []).forEach(function (t) { if (t.name) byType[norm(t.name)] = t.id; if (t.id) { byType[norm(t.id)] = t.id; typeById[t.id] = t; } });
+    /* months the row takes from its type, or 0 when the file already settles the expiry */
+    function typeMonths(c) {
+      if (!c || !c.issuedOn || c.expiresOn || (c.validityMonths != null && c.validityMonths !== '')) return 0;
+      return ownDefaultMonths(typeById[c.type]);
+    }
     (ctx.documents || []).forEach(function (d) {
       if (d.reference && d.status !== 'superseded') existing[d.supplierId + '\u0001' + d.typeId + '\u0001' + norm(d.reference)] = true;
     });
@@ -46,17 +63,19 @@
         if (c.issuedOn && c.expiresOn && c.expiresOn < c.issuedOn) out.push({ field: 'expiresOn', code: 'dateOrder', params: { other: c.issuedOn } });
         return out;
       },
+      defaulted: function (c) { return typeMonths(c) > 0; },
       example: { supplier: 'Anatolia Spice Trading', type: 'GFSI food safety certificate', title: 'FSSC 22000 certificate', reference: 'FSSC-2026-0001', issuer: 'Example Certification', issuedOn: '2026-10-01', expiresOn: '2027-09-30', validityMonths: '', scope: '', fileName: '', fileLink: '', notes: '' },
       toRecord: function (c) {
+        var tm = typeMonths(c);
         return {
           id: ctx.newId ? ctx.newId('doc') : 'doc_' + Math.random().toString(36).slice(2),
           supplierId: c.supplier, typeId: c.type, title: c.title || '', reference: c.reference || '', issuer: c.issuer || '',
-          issuedOn: c.issuedOn || '', expiresOn: c.expiresOn || '', validityMonths: c.validityMonths == null ? '' : c.validityMonths,
+          issuedOn: c.issuedOn || '', expiresOn: c.expiresOn || '', validityMonths: tm || (c.validityMonths == null ? '' : c.validityMonths),
           scope: c.scope || '', fileName: c.fileName || '', fileLink: c.fileLink || '', notes: c.notes || '', status: 'active'
         };
       }
     };
   }
 
-  CL.ImportSchema = { documents: documents };
+  CL.ImportSchema = { documents: documents, ownDefaultMonths: ownDefaultMonths };
 })(typeof window !== 'undefined' ? window : globalThis);
