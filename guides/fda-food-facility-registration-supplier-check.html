@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="../assets/css/site.css">
 <link rel="stylesheet" href="../assets/css/guides.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"FDA Food Facility Registration for Suppliers: Checking the 2026 Renewal and What to Record","description":"What a supplier's FDA food facility registration is and is not, the 2026 renewal period of 1 October to 31 December, what to ask for when there is no certificate, and which date to record so the 2028 renewal shows up in time.","datePublished":"2026-12-21","dateModified":"2026-12-21","author":{"@type":"Organization","name":"CertLedger"},"publisher":{"@type":"Organization","name":"CertLedger"},"mainEntityOfPage":"https://haha4749-pixel.github.io/cert-ledger/guides/fda-food-facility-registration-supplier-check.html"}
+{"@context":"https://schema.org","@type":"Article","headline":"FDA Food Facility Registration for Suppliers: Checking the 2026 Renewal and What to Record","description":"What a supplier's FDA food facility registration is and is not, the 2026 renewal period of 1 October to 31 December, what to ask for when there is no certificate, and which date to record so the 2028 renewal shows up in time.","datePublished":"2026-12-21","dateModified":"2026-12-22","author":{"@type":"Organization","name":"CertLedger"},"publisher":{"@type":"Organization","name":"CertLedger"},"mainEntityOfPage":"https://haha4749-pixel.github.io/cert-ledger/guides/fda-food-facility-registration-supplier-check.html"}
 </script>
 </head>
 <body class="site">
@@ -40,7 +40,7 @@
     <div class="eyebrow">Guide 24 · Importers</div>
     <h1>FDA Food Facility Registration for Suppliers: Checking the 2026 Renewal and What to Record</h1>
     <p class="guide-lead">Every facility that makes, packs or holds food for the United States has to renew its FDA registration between 1 October and 31 December of each even-numbered year, and 2026 is one of those years. A registration that is not renewed is treated as expired. This guide covers what a registration is and is not, what to ask a supplier for when there is no certificate to send, which date belongs in the expiry field of your register, and a short sweep for the first weeks of January 2027.</p>
-    <div class="guide-meta"><span>Updated 21 December 2026</span><span>9 min read</span><span>Record-keeping guidance, not legal advice</span></div>
+    <div class="guide-meta"><span>Updated 22 December 2026</span><span>9 min read</span><span>Record-keeping guidance, not legal advice</span></div>
   </div>
 
   <div class="callout info"><b>Check the rule itself.</b> The references below were checked on 21 December 2026 against 21 CFR Part 1, Subpart H (sections 1.225 to 1.245, as shown on the eCFR) and FDA pages: the constituent update "FDA Reminds Food Facilities of Biennial Renewal Requirements" (29 September 2026), the page on registration fees and private businesses claiming an affiliation with FDA, and the food facility registration frequently asked questions on FDA's animal food pages (the renewal rules are the same for human food facilities). Read the rule and FDA's own pages for the wording, and follow your own procedure where it is stricter.</div>
@@ -124,7 +124,7 @@
   <p>The <a href="expired-supplier-certificate-checklist.html">expired certificate checklist</a> covers the same day for any other document that lapses.</p>
 
   <h2 id="tool">Where CertLedger fits, and where it stops</h2>
-  <p>In the CertLedger build published with these guides, a supplier's FDA food facility registration is one document under the type <b>Business registration / licence</b>, with these fields:</p>
+  <p>CertLedger comes with ten standard document types. The nearest one, <b>Business registration / licence</b>, usually holds the supplier's business licence, and each supplier has one current document per type (rule R4), so give the registration a type of its own: in Settings, under Document types, choose Add document type and pick "FDA food facility registration" (Registration, no default validity, because the date to type is the renewal deadline). A registration then uses these fields:</p>
   <ul>
     <li><b>Title:</b> what it is and the cycle, for example "FDA food facility registration — 2026 renewal".</li>
     <li><b>Reference:</b> the registration number, or "held on file". <b>Issuer:</b> U.S. FDA.</li>
@@ -133,7 +133,7 @@
     <li><b>Notes:</b> the DUNS number, the U.S. agent, "next renewal deadline, not an FDA expiry date" and the date of the supplier's confirmation.</li>
   </ul>
   <p>From those rows, the matrix shows each registration as current, inside the 90, 60 or 30-day window, expired or missing; the audit pack lists every required item that is not current as a follow-up; and a renewal request draft is generated for anything due, expired or missing. Whether a supplier needs the document at all is set per supplier (rule R7). When the 2026 confirmation arrives, the new row becomes the current one and the old row marked superseded is kept as history (rule R4).</p>
-  <p>What it does not do: CertLedger does not look up FDA registrations (the registration list is not public in any case), read PDFs, check that a confirmation is genuine or decide whether a supplier is exempt. The build has a fixed list of ten document types and no FDA-specific type, so the registration shares the business registration type: if you also keep a business licence for the same supplier under that type, the two rows share one current slot (rule R4). The dates are the ones you typed.</p>
+  <p>What it does not do: CertLedger does not look up FDA registrations (the registration list is not public in any case), read PDFs, check that a confirmation is genuine or decide whether a supplier is exempt. If you record the registration under Business registration / licence instead of a type of its own, it shares one current slot with a business licence kept under that type (rule R4). The dates are the ones you typed.</p>
 
   <h2 id="faq">Questions that come up</h2>
   <div class="faq">

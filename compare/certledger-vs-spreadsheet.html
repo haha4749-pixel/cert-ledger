@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="../assets/css/site.css">
 <link rel="stylesheet" href="../assets/css/guides.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"Supplier Certificate Tracking: Spreadsheet vs. a Purpose-Built Register","description":"A spreadsheet can track expiry dates — until scope, fixed lead-time windows, chase notes and audit packs pile up. An honest comparison of where each approach breaks.","datePublished":"2026-12-18","dateModified":"2026-12-18","author":{"@type":"Organization","name":"CertLedger"},"publisher":{"@type":"Organization","name":"CertLedger"},"mainEntityOfPage":"https://haha4749-pixel.github.io/cert-ledger/compare/certledger-vs-spreadsheet.html"}
+{"@context":"https://schema.org","@type":"Article","headline":"Supplier Certificate Tracking: Spreadsheet vs. a Purpose-Built Register","description":"A spreadsheet can track expiry dates — until scope, fixed lead-time windows, chase notes and audit packs pile up. An honest comparison of where each approach breaks.","datePublished":"2026-12-18","dateModified":"2026-12-22","author":{"@type":"Organization","name":"CertLedger"},"publisher":{"@type":"Organization","name":"CertLedger"},"mainEntityOfPage":"https://haha4749-pixel.github.io/cert-ledger/compare/certledger-vs-spreadsheet.html"}
 </script>
 </head>
 <body class="site">
@@ -40,7 +40,7 @@
     <div class="eyebrow">Comparison · Spreadsheet vs. register</div>
     <h1>Supplier Certificate Tracking: Spreadsheet vs. a Purpose-Built Register</h1>
     <p class="guide-lead">A spreadsheet is the right starting point, and for a handful of suppliers it may be all you ever need. Dates in a column, conditional formatting, a monthly filter — that covers expiry awareness. The cracks appear in five specific places: scope, lead-time windows, the difference between missing and not due, the chase record and the audit pack.</p>
-    <div class="guide-meta"><span>Updated 18 December 2026</span><span>7 min read</span><span>Record-keeping guidance, not legal advice</span></div>
+    <div class="guide-meta"><span>Updated 22 December 2026</span><span>7 min read</span><span>Record-keeping guidance, not legal advice</span></div>
   </div>
 
   <div class="callout"><b>Decision support, not legal advice.</b> This page compares record-keeping approaches. It does not determine what your customer or certification body requires you to hold; confirm that with your QA function. No competitor names or prices are used.</div>
@@ -80,12 +80,12 @@
       <tr><td>Audit pack</td><td>Filtered and printed by hand each time</td><td>A4 audit pack (print or PDF) and audit CSV by audit scope; non-current items on the follow-up list</td></tr>
       <tr><td>Data location</td><td>Copies of a file</td><td>This browser's IndexedDB; CSV exports and a JSON backup/restore you keep</td></tr>
       <tr><td>Cost to start</td><td>Free — the xlsx template is free</td><td>Free to use in this build; planned Free tier $0 (5 suppliers / 25 documents), Pro $29/mo or $199/yr. Nothing is charged yet; there is no checkout</td></tr>
-      <tr><td>Limits</td><td>Formula drift, duplicates, no single current record</td><td>Ten fixed document types, file names and links only, no certificate PDF reading, no email sending, no supplier portal, one browser workspace, no login or sync</td></tr>
+      <tr><td>Limits</td><td>Formula drift, duplicates, no single current record</td><td>Ten standard document types plus your own (no custom fields per type), file names and links only, no certificate PDF reading, no email sending, no supplier portal, one browser workspace, no login or sync</td></tr>
     </tbody>
   </table>
 
   <h2 id="limits">Honest limits of the register</h2>
-  <p>CertLedger is single-user and local-first. It does not confirm that a certificate is genuine, does not interpret standards or tell you which documents are required, does not read certificate PDFs (dates, references and issuers are typed), stores file names and links rather than the files, and does not send email. The ten document types are fixed in this build. There is no login, payment, multi-user sync or ERP integration. If your spreadsheet still does the job, keep it — the free template carries the same window rules, a calculated expiry and an audit pack summary sheet.</p>
+  <p>CertLedger is single-user and local-first. It does not confirm that a certificate is genuine, does not interpret standards or tell you which documents are required, does not read certificate PDFs (dates, references and issuers are typed), stores file names and links rather than the files, and does not send email. Document types are the ten standard ones plus any you add, without custom fields per type. There is no login, payment, multi-user sync or ERP integration. If your spreadsheet still does the job, keep it — the free template carries the same window rules, a calculated expiry and an audit pack summary sheet.</p>
 
   <h2 id="start">Start where you are</h2>
   <p>If you want to test your own dates without moving anything, paste your list into the free <a href="../tools/supplier-document-expiry-checker.html">supplier document expiry checker</a>: it sorts each row into expired, 30, 60, 90 days and later, keeps unreadable or ambiguous dates in a "needs a date fix" list, and runs in the page with nothing uploaded. When the sheet starts hiding the truth, open the sample workspace and see the matrix, the drafts and the audit pack on fictional data.</p>

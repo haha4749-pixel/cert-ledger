@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="../assets/css/site.css">
 <link rel="stylesheet" href="../assets/css/guides.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"Packaging Supplier Documents: Declarations, Migration Statements and Specs","description":"Packaging suppliers send declarations and statements with their own expiry logic. A checklist of what to register and when each goes stale.","datePublished":"2026-12-18","dateModified":"2026-12-18","author":{"@type":"Organization","name":"CertLedger"},"publisher":{"@type":"Organization","name":"CertLedger"},"mainEntityOfPage":"https://haha4749-pixel.github.io/cert-ledger/guides/packaging-supplier-document-checklist.html"}
+{"@context":"https://schema.org","@type":"Article","headline":"Packaging Supplier Documents: Declarations, Migration Statements and Specs","description":"Packaging suppliers send declarations and statements with their own expiry logic. A checklist of what to register and when each goes stale.","datePublished":"2026-12-18","dateModified":"2026-12-22","author":{"@type":"Organization","name":"CertLedger"},"publisher":{"@type":"Organization","name":"CertLedger"},"mainEntityOfPage":"https://haha4749-pixel.github.io/cert-ledger/guides/packaging-supplier-document-checklist.html"}
 </script>
 </head>
 <body class="site">
@@ -40,7 +40,7 @@
     <div class="eyebrow">Guide 12 · Packaging</div>
     <h1>Packaging Supplier Documents: Declarations, Migration Statements and Specs</h1>
     <p class="guide-lead">Packaging documents fail differently from ingredient documents. There is often no certificate with a bold expiry date; instead there is a declaration signed two years ago, a statement about recycled content, and a specification sheet that quietly changed when the film supplier changed. Nothing expires loudly, so nothing gets reviewed — until a customer asks for current declarations for every packaging component in a product.</p>
-    <div class="guide-meta"><span>Updated 18 December 2026</span><span>8 min read</span><span>Record-keeping guidance, not legal advice</span></div>
+    <div class="guide-meta"><span>Updated 22 December 2026</span><span>8 min read</span><span>Record-keeping guidance, not legal advice</span></div>
   </div>
 
   <div class="callout"><b>Decision support, not legal advice.</b> Whether a declaration covers a particular material, food and condition is a question for your technical or regulatory team and, where relevant, the enforcement authority. Rules and standards were checked on 18 December 2026; confirm the current text and the edition your site is certified against.</div>
@@ -63,7 +63,7 @@
 
   <h2 id="checklist">What to register for each component</h2>
   <table>
-    <thead><tr><th>Document</th><th>Document type in CertLedger's fixed list</th><th>What to write in title / scope</th></tr></thead>
+    <thead><tr><th>Document</th><th>Standard document type in CertLedger</th><th>What to write in title / scope</th></tr></thead>
     <tbody>
       <tr><td>Food-contact declaration or statement of compliance (plastics, paper, inks, adhesives, coatings)</td><td>Food-contact declaration</td><td>Component in the title; food types, time, temperature and surface-area-to-volume condition in scope</td></tr>
       <tr><td>Recycled-content or sustainability statement</td><td>No separate type: Food-contact declaration or Specification sheet</td><td>Component in the title; percentage and basis claimed in scope</td></tr>
@@ -71,7 +71,7 @@
       <tr><td>Allergen statement for a packaging component, where relevant</td><td>Allergen declaration</td><td>Component and allergens as declared</td></tr>
     </tbody>
   </table>
-  <p>One document record per component document: a packaging supplier is one supplier record, the component is named in the document title, and the conditions sit in the scope field. CertLedger's ten document types are fixed in this build, so there is no separate recycled-content type and no separate migration-statement type — put the document under the closest type above and name it accurately in the title.</p>
+  <p>One document record per component document: a packaging supplier is one supplier record, the component is named in the document title, and the conditions sit in the scope field. None of CertLedger's ten standard document types is a recycled-content statement or a migration statement: put the document under the closest type above and name it accurately in the title, or add a type of its own in Settings, under Document types, when you track it separately for every packaging supplier.</p>
 
   <h2 id="review">Giving an undated declaration a review date</h2>
   <p>Because these documents often carry no expiry date, give them a review date instead: twelve months from issue is a workable default, or sooner if the supplier notifies a material change. The review request is short — confirm the declaration still stands, or send the reissued version — and it can ride along with the monthly combined request used for expiring certificates.</p>
@@ -98,7 +98,7 @@
     <details><summary>One row per supplier or per component?</summary>
       <p>Per component document. The supplier is the supplier record; the component is in the document title; the conditions are in the scope field. Components are what customers ask about.</p></details>
     <details><summary>Does CertLedger have a recycled-content document type?</summary>
-      <p>No — the ten document types are fixed in this build. Record a recycled-content statement under Food-contact declaration or Specification sheet and name it in the title and scope.</p></details>
+      <p>Not among the ten standard types. Add it as a type of your own in Settings, under Document types, or record the statement under Food-contact declaration or Specification sheet and name it in the title and scope.</p></details>
     <details><summary>Where do the migration conditions go?</summary>
       <p>In the scope field of the document record: food types, time and temperature of contact, and any surface-area-to-volume condition, copied from the declaration.</p></details>
     <details><summary>How long is a declaration of compliance valid?</summary>

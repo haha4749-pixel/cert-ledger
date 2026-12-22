@@ -141,13 +141,13 @@
   <p>Reference numbers themselves belong with the delivery or invoice they cover, because Article 5(3) ties them to the products supplied. A supplier register is the place for the supplier's details, its role and the date it last confirmed them.</p>
 
   <h2 id="tool">Where CertLedger fits, and where it stops</h2>
-  <p>The CertLedger build published with these guides has a fixed list of ten document types and no type for an EUDR supplier confirmation, a due diligence statement or a reference number. Each supplier has one current document per type (rule R4), so a confirmation recorded under a type the supplier already uses would replace that document as the current one; use a type the supplier does not otherwise need, with a clear title, or keep it in your EUDR file until a matching type exists. Where you do record the annual confirmation, these are the fields it uses:</p>
+  <p>CertLedger comes with ten standard document types, and none of them is an EUDR supplier confirmation, so add it as a type of your own: in Settings, under Document types, choose Add document type and pick "EUDR supplier confirmation" (Declaration, default validity 12 months), or name it the way your procedure does. Each supplier has one current document per type (rule R4), so a type of its own keeps the confirmation from replacing a certificate or a declaration the supplier already sends. The annual confirmation then uses these fields:</p>
   <ul>
     <li><b>Title:</b> what it is, for example "EUDR role confirmation — operator, cocoa butter — 2027".</li>
     <li><b>Reference:</b> the supplier's letter or email reference. <b>Issuer:</b> the supplier.</li>
     <li><b>Scope:</b> the relevant products and their codes, for example 1804 and 1803.</li>
     <li><b>Issue date and expiry date:</b> the date of the confirmation, and the next confirmation due. If an expiry date is entered, it is used as typed; rule R5 only calculates an expiry, from the issue date and a validity period in months, when there is none.</li>
-    <li><b>Validity (months):</b> the period your procedure sets, for example 12.</li>
+    <li><b>Validity (months):</b> the period your procedure sets, for example 12; the type's default fills it in on a new record.</li>
     <li><b>Notes:</b> the supplier's role for each product (operator, micro or small primary operator, downstream operator or trader), whether it passes reference numbers or declaration identifiers, and where those numbers are kept.</li>
   </ul>
   <p>Whether a supplier needs a document at all is set per supplier (rule R7), so only suppliers of relevant products carry the requirement. From those rows, the matrix shows each document as current, inside the 90, 60 or 30-day window, expired or missing; the audit pack lists every required item that is not current; and a request draft is generated for anything due, expired or missing.</p>

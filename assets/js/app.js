@@ -8,6 +8,8 @@
   'use strict';
 
   var E = CL.Engine, S = CL.Store, Docs = CL.Docs, Sample = CL.Sample;
+  /* 0039: Settings → Document types, the reader's own types next to the ten standard ones (doc-types.js; absent = no editor) */
+  var DT = CL.DocTypes || null;
   var I18N = CL.I18n || null;
   function tr(key, vars) { return I18N ? I18N.t(key, vars) : key; }
   /* 5th pass: English stays in the code as the fallback when a key is not in the dictionary */
@@ -60,6 +62,13 @@
     Lite: { suppliers: Infinity, documents: Infinity },
     sample: { suppliers: Infinity, documents: Infinity }
   };
+  /* 0039: document types of the reader's own on Free (the ten standard types never count). Other plans: no limit.
+     Enforced like the other limits: only with PAID_LAUNCH_ENABLED (license.js canAdd). Nothing is deleted when a
+     workspace holds more (a backup, or a licence removed): only adding another is held. */
+  var OWN_TYPE_LIMITS = { Free: 3 };
+  function ownTypeLimit() { var n = OWN_TYPE_LIMITS[currentPlan()]; return n == null ? Infinity : n; }
+  function ownTypeCount() { return DT ? state.docTypes.filter(DT.isOwn).length : 0; }
+  function canAddOwnType() { return !L || L.canAdd(ownTypeCount(), ownTypeLimit()).allowed; }
   /* Plan name on the chip: the loaded sample (flag on) reads 'Sample', every other plan as stored. */
   function planLabel(plan) { return plan === 'sample' ? 'Sample' : plan; }
 
@@ -126,15 +135,19 @@
      numbers, says nothing was imported and how to stay on Free. Printing and exporting are never held up by Free. */
   function upgradeModal(what, batch) {
     var f = PLAN_LIMITS.Free;
-    var kind = what === 'supplier' ? 'suppliers' : 'documents';
+    var kind = what === 'supplier' ? 'suppliers' : (what === 'doctype' ? 'doctypes' : 'documents');
     var over = batch && batch.n > batch.cap;
-    var reached = esc(pt('paid.reached.' + kind, kind === 'suppliers' ? 'You have reached the supplier limit.' : 'You have reached the document limit.'));
+    var reached = kind === 'doctypes'
+      ? esc(pt('paid.reached.doctypes', 'You have reached the limit of {n} document types of your own.', { n: OWN_TYPE_LIMITS.Free }))
+      : esc(pt('paid.reached.' + kind, kind === 'suppliers' ? 'You have reached the supplier limit.' : 'You have reached the document limit.'));
     var lead = over
       ? esc(pt('paid.batch.count', 'Rows ready in this file: {n}. Room left on Free: {cap}. Nothing was imported.', { n: batch.n, cap: batch.cap })) + ' ' +
         (batch.cap > 0 ? esc(pt('paid.batch.trim', 'To stay on Free, remove rows until no more than {cap} remain, then import again.', { cap: batch.cap })) : reached)
       : reached;
+    if (kind === 'doctypes') lead = esc(pt('paid.dtFree', 'It also keeps {n} document types of your own; the ten standard types do not count.', { n: OWN_TYPE_LIMITS.Free })) + ' ' + lead;
     var body = '<p>' + esc(pt('paid.freeKeeps', 'The Free plan keeps {limits}.', { limits: limitsText(f) })) + ' ' + lead + '</p>' +
       usageHtml(f) +
+      (kind === 'doctypes' ? '<div class="usage"><div class="usage-row"><span>' + esc(pt('paid.u.doctypes', 'Your document types')) + '</span><span class="mono">' + ownTypeCount() + ' / ' + OWN_TYPE_LIMITS.Free + '</span></div></div>' : '') +
       '<p style="margin-top:12px"><b>' + esc(L.CONFIG.PRO_LABEL) + '</b> · ' + esc(paidPrice()) + ' ' + esc(pt('paid.saves', '(the yearly price saves ${n})', { n: L.annualSaving() })) + '</p>' +
       proFeaturesHtml() +
       '<p class="small muted">' + esc(pt('paid.kept', 'Nothing you have recorded is deleted or locked: existing records stay editable, printable and exportable.')) + ' ' +
@@ -714,7 +727,8 @@
       '<span class="small muted">' + bs.counts.current + ' of ' + bs.counts.total + ' required items current</span><span class="spacer"></span>' +
       '<select id="add-req-select" style="width:auto;min-width:210px"><option value="">Add required document type…</option>' +
       state.docTypes.filter(function (t) { return !hasRequirement(s.id, t.id); }).map(function (t) { return '<option value="' + esc(t.id) + '">' + esc(t.name) + '</option>'; }).join('') +
-      '</select><button type="button" class="btn btn-sm" data-act="add-req" data-supplier="' + esc(s.id) + '">Add</button></div>' +
+      '</select><button type="button" class="btn btn-sm" data-act="add-req" data-supplier="' + esc(s.id) + '">Add</button>' +
+      (DT ? '<button type="button" class="btn btn-sm btn-ghost" data-act="new-doctype">New type</button>' : '') + '</div>' +
       '<div class="card-body" style="padding:0"><div class="table-wrap" style="border:0;border-radius:0"><table class="data">' +
       '<thead><tr><th>Document type</th><th>Required</th><th>Status</th><th>Expires</th><th>Reference / issuer</th><th>File</th><th>Actions</th></tr></thead>' +
       '<tbody>' + (rows.length ? rows.join('') : '<tr><td colspan="7" class="muted">No document types required yet. Pick one above.</td></tr>') + '</tbody></table></div></div></div>';
@@ -1044,7 +1058,7 @@
       '</div></div>' +
       '</div>' +
 
-      '<div class="stack">' +
+      '<div class="stack">' + docTypesCard() +
       '<div class="card"><div class="card-head"><h2>What is stored</h2></div><div class="card-body"><dl class="kv">' +
       '<dt>Suppliers</dt><dd>' + state.suppliers.length + '</dd>' +
       '<dt>Document types</dt><dd>' + state.docTypes.length + '</dd>' +
@@ -1064,6 +1078,88 @@
       '</ul></div></div>' +
       '</div></div>';
     return html;
+  }
+
+  /* 0039: the ten standard document types and the reader's own (assets/js/doc-types.js). Standard types are listed
+     read-only; an own type can be renamed (its id stays, so documents and requirements stay attached) or deleted
+     while nothing uses it. Own types are kept in the docTypes store and travel in the JSON backup like the others. */
+  function typeData() { return { documents: state.documents, requirements: state.requirements, audits: state.audits }; }
+  function standardTypeRecords() { return JSON.parse(JSON.stringify((Sample && Sample.build().docTypes) || [])); }
+  function ownDefaultMonths(typeId) {
+    var t = typeById(typeId);
+    var n = t && DT && DT.isOwn(t) ? Number(t.defaultValidityMonths) || 0 : 0;
+    return n >= 1 && n <= 120 ? n : 0;
+  }
+  function docTypesCard() {
+    if (!DT) return '';
+    var list = DT.sorted(state.docTypes);
+    var data = typeData();
+    var missing = DT.missingStandard(state.docTypes, standardTypeRecords());
+    var own = list.filter(DT.isOwn).length;
+    var ownRows = list.filter(DT.isOwn).map(function (t) {
+      var u = DT.usage(t.id, data);
+      var m = Number(t.defaultValidityMonths) || 0;
+      return '<tr><td><b>' + esc(t.name) + '</b><div class="small">' + esc(t.category || '') + ' · ' +
+        (m ? m + (m === 1 ? ' month' : ' months') + ' default validity' : 'no default validity, type the date') + ' · ' +
+        u.documents + (u.documents === 1 ? ' document' : ' documents') + ', required from ' + u.requirements + '</div>' +
+        (t.note ? '<div class="small muted">' + esc(t.note) + '</div>' : '') + '</td>' +
+        '<td style="white-space:nowrap;text-align:right"><button type="button" class="btn btn-sm" data-act="edit-doctype" data-id="' + esc(t.id) + '">Edit</button> ' +
+        '<button type="button" class="btn btn-sm btn-danger" data-act="delete-doctype" data-id="' + esc(t.id) + '">Delete</button></td></tr>';
+    });
+    var std = list.filter(DT.isStandard);
+    return '<div class="card" id="doc-types"><div class="card-head"><h2>Document types</h2><span class="spacer"></span>' +
+      '<span class="small muted">' + list.length + (list.length === 1 ? ' type' : ' types') + ' · ' + own + ' your own</span></div><div class="card-body">' +
+      '<p class="small" style="color:var(--ink-2)">The ten standard types come with every workspace and stay as they are. Add your own for anything else you collect from suppliers, such as an EUDR supplier confirmation, an FDA food facility registration, a continuing guaranty or an onsite audit report. Each type is a column in the matrix, and each supplier has one current document per type (R4).</p>' +
+      '<div class="row"><button type="button" class="btn btn-primary" data-act="new-doctype">Add document type</button>' +
+      (missing.length ? '<button type="button" class="btn" data-act="restore-doctypes">Add the ' + missing.length + ' missing standard ' + (missing.length === 1 ? 'type' : 'types') + '</button>' : '') +
+      '</div>' +
+      (paidLaunch() && ownTypeLimit() !== Infinity
+        ? '<p class="small muted" data-own-limit="1" style="margin:8px 0 0">Free keeps ' + ownTypeLimit() + ' document types of your own (' + own + ' used); ' + esc(L.CONFIG.PRO_LABEL) + ' has no limit. The ten standard types do not count.</p>'
+        : '') +
+      '<p class="small muted" style="margin:12px 0 0"><b>Standard (' + std.length + '):</b> ' +
+      (std.length ? std.map(function (t) { return '<span class="tag" data-std="1">' + esc(t.name) + '</span>'; }).join(' ') : 'none in this workspace') + '</p>' +
+      (ownRows.length ? '' : '<p class="small muted" style="margin:8px 0 0">No types of your own yet.</p>') +
+      '</div>' +
+      (ownRows.length
+        ? '<div class="table-wrap" style="border:0;border-radius:0"><table class="data"><thead><tr><th>Your type</th><th></th></tr></thead><tbody>' + ownRows.join('') + '</tbody></table></div>'
+        : '') +
+      '</div>';
+  }
+
+  function openDocTypeModal(type) {
+    if (!DT) return;
+    var t = type || {};
+    var m = Number(t.defaultValidityMonths) || 0;
+    var sugg = type ? [] : DT.suggestions(state.docTypes);
+    openModal(type ? 'Edit document type' : 'Add document type',
+      (sugg.length ? '<div class="field"><span>Start from a common record (every field can be changed)</span><div class="row tight">' +
+        sugg.map(function (s) { return '<button type="button" class="btn btn-sm" data-act="doctype-suggest" data-key="' + esc(s.key) + '">' + esc(s.name) + '</button>'; }).join('') + '</div></div>' : '') +
+      '<input type="hidden" id="dt-id" value="' + esc(t.id || '') + '">' +
+      '<label class="field"><span>Name *</span><input type="text" id="dt-name" maxlength="' + DT.NAME_MAX + '" value="' + esc(t.name || '') + '" placeholder="e.g. EUDR supplier confirmation"></label>' +
+      '<div class="field-row">' +
+      '<label class="field"><span>Category</span><select id="dt-category">' + DT.CATEGORIES.map(function (c) { return '<option' + ((t.category || 'Declaration') === c ? ' selected' : '') + '>' + c + '</option>'; }).join('') + '</select></label>' +
+      '<label class="field"><span>Default validity (months)</span><input type="number" id="dt-validity" min="0" max="120" value="' + (m ? m : '') + '" placeholder="none"></label></div>' +
+      '<p class="field-hint" style="margin:-4px 0 10px">Filled into a new document of this type, so an issue date gives the expiry (R5). Leave it empty when each document carries its own printed date. An expiry date typed on the document is always used as typed.</p>' +
+      '<label class="field"><span>Note (shown under the type in Settings)</span><textarea id="dt-note" maxlength="' + DT.NOTE_MAX + '" style="min-height:60px">' + esc(t.note || '') + '</textarea></label>' +
+      (type ? '<p class="small muted">Renaming keeps every document and requirement of this type attached to it.</p>' : ''),
+      '<button type="button" class="btn" data-act="close-modal">Cancel</button><button type="button" class="btn btn-primary" data-act="save-doctype">' + (type ? 'Save type' : 'Add type') + '</button>');
+  }
+
+  function saveDocType() {
+    if (!DT) return;
+    var id = $('#dt-id').value;
+    var old = id ? typeById(id) : null;
+    if (id && !old) { closeModal(); render(); return; }
+    var input = { name: $('#dt-name').value, category: $('#dt-category').value, defaultValidityMonths: $('#dt-validity').value, note: $('#dt-note').value };
+    if (!old && !canAddOwnType()) { upgradeModal('doctype'); return; }
+    var chk = DT.validate(input, state.docTypes, id || null);
+    if (!chk.ok) { toast(chk.errors[0].message, true); return; }
+    var obj = old ? DT.edit(old, input) : DT.build(input, S.newId('dtu'));
+    save('docTypes', obj).then(function () {
+      var m = obj.defaultValidityMonths ? obj.defaultValidityMonths + ' months default validity' : 'no default validity';
+      return log(old ? 'doctype.updated' : 'doctype.added', 'docType', obj.name,
+        (old && old.name !== obj.name ? 'Renamed from ' + old.name + '. ' : '') + obj.category + ', ' + m + '.');
+    }).then(function () { closeModal(); toast(old ? 'Document type saved' : 'Document type added'); render(); });
   }
 
   /* ----------------------------------------------------------------- forms */
@@ -1106,13 +1202,14 @@
     var d = doc || {};
     var supId = doc ? doc.supplierId : supplierId;
     var tpId = doc ? doc.typeId : typeId;
+    var tpDef = doc ? 0 : ownDefaultMonths(tpId); /* 0039: an own type's default validity, filled in for a new document only */
     openModal(doc ? 'Edit document' : 'Add document',
       '<input type="hidden" id="doc-id" value="' + esc(doc ? doc.id : '') + '">' +
       '<input type="hidden" id="doc-supplier" value="' + esc(supId || '') + '">' +
       '<div class="field-row">' +
       '<label class="field"><span>Supplier *</span><select id="doc-supplier-select">' +
       state.suppliers.map(function (s) { return '<option value="' + esc(s.id) + '"' + (s.id === supId ? ' selected' : '') + '>' + esc(s.name) + '</option>'; }).join('') + '</select></label>' +
-      '<label class="field"><span>Document type *</span><select id="doc-type">' +
+      '<label class="field"><span>Document type *</span><select id="doc-type"' + (doc ? '' : ' data-change="doc-type"') + '>' +
       '<option value="">Choose…</option>' +
       state.docTypes.map(function (t) { return '<option value="' + esc(t.id) + '"' + (t.id === tpId ? ' selected' : '') + '>' + esc(t.name) + '</option>'; }).join('') + '</select></label></div>' +
       '<label class="field"><span>Title (optional)</span><input type="text" id="doc-title" value="' + esc(d.title || '') + '" placeholder="e.g. BRCGS Food Safety Issue 9 certificate"></label>' +
@@ -1122,8 +1219,8 @@
       '<div class="field-row three">' +
       '<label class="field"><span>Issue date (YYYY-MM-DD)</span><input type="text" id="doc-issued" value="' + esc(d.issuedOn || '') + '" placeholder="2026-11-30"></label>' +
       '<label class="field"><span>Expiry date (YYYY-MM-DD)</span><input type="text" id="doc-expires" value="' + esc(d.expiresOn || '') + '" placeholder="2027-11-30"></label>' +
-      '<label class="field"><span>Validity (months)</span><input type="number" id="doc-validity" min="1" max="120" value="' + esc(d.validityMonths == null ? '' : d.validityMonths) + '" placeholder="12"></label></div>' +
-      '<p class="field-hint" style="margin:-4px 0 10px">If the document has no expiry date, enter the issue date and a validity period in months: the expiry is calculated from them (R5). Leave both blank only if the sheet carries no date at all.</p>' +
+      '<label class="field"><span>Validity (months)</span><input type="number" id="doc-validity" min="1" max="120" value="' + esc(d.validityMonths == null ? (tpDef || '') : d.validityMonths) + '"' + (tpDef ? ' data-from-type="1"' : '') + ' placeholder="12"></label></div>' +
+      '<p class="field-hint" style="margin:-4px 0 10px">If the document has no expiry date, enter the issue date and a validity period in months: the expiry is calculated from them (R5). Leave both blank only if the sheet carries no date at all.' + (DT ? ' Your own document types can fill the validity in (Settings → Document types).' : '') + '</p>' +
       '<label class="field"><span>Scope / sites covered</span><input type="text" id="doc-scope" value="' + esc(d.scope || '') + '"></label>' +
       '<div class="field-row">' +
       '<label class="field"><span>File name</span><input type="text" id="doc-filename" value="' + esc(d.fileName || '') + '"></label>' +
@@ -1411,6 +1508,38 @@
         break;
       }
       case 'import-docs': importDocuments(); break;
+      case 'new-doctype': if (!canAddOwnType()) { upgradeModal('doctype'); break; } openDocTypeModal(null); break;
+      case 'edit-doctype': { var edt = typeById(el.getAttribute('data-id')); if (edt && DT && DT.isOwn(edt)) openDocTypeModal(edt); break; }
+      case 'save-doctype': saveDocType(); break;
+      case 'doctype-suggest': {
+        var sg = DT && DT.suggestion(el.getAttribute('data-key'));
+        if (!sg) break;
+        if ($('#dt-name')) $('#dt-name').value = sg.name;
+        if ($('#dt-category')) $('#dt-category').value = sg.category;
+        if ($('#dt-validity')) $('#dt-validity').value = sg.defaultValidityMonths ? String(sg.defaultValidityMonths) : '';
+        if ($('#dt-note')) $('#dt-note').value = sg.note;
+        break;
+      }
+      case 'delete-doctype': {
+        var dtid = el.getAttribute('data-id');
+        var dtt = typeById(dtid);
+        if (!DT || !dtt) break;
+        var can = DT.canDelete(dtt, typeData());
+        if (!can.ok) { toast(can.message, true); break; }
+        if (!window.confirm('Delete the document type ' + dtt.name + '? Nothing uses it.')) break;
+        remove('docTypes', dtid).then(function () { return log('doctype.deleted', 'docType', dtt.name, 'Own document type deleted; no document, requirement or audit used it.'); })
+          .then(function () { toast('Document type deleted'); render(); });
+        break;
+      }
+      case 'restore-doctypes': {
+        if (!DT) break;
+        var miss = DT.missingStandard(state.docTypes, standardTypeRecords());
+        if (!miss.length) break;
+        miss.reduce(function (p, t) { return p.then(function () { return save('docTypes', t); }); }, Promise.resolve())
+          .then(function () { return log('doctype.added', 'docType', miss.length === 1 ? miss[0].name : miss.length + ' standard document types', miss.map(function (t) { return t.name; }).join(', ') + '.'); })
+          .then(function () { toast(miss.length === 1 ? 'Standard document type added' : miss.length + ' standard document types added'); render(); });
+        break;
+      }
       case 'add-doc': closeModal(); openDocumentModal(el.getAttribute('data-supplier'), el.getAttribute('data-type') || '', null); break;
       case 'edit-doc': closeModal(); openDocumentModal(null, null, docById(el.getAttribute('data-id'))); break;
       case 'save-doc': saveDocument(); break;
@@ -1504,6 +1633,15 @@
     var what = el.getAttribute('data-change');
     if (what === 'matrix-filter') { state.ui.matrixStatus = el.value; render(); }
     else if (what === 'import-file') { importFile(el.files && el.files[0]); }
+    else if (what === 'doc-type') {
+      /* 0039: a new document follows its type's default validity until the reader types a value of their own */
+      var vf = $('#doc-validity');
+      if (vf && (vf.value === '' || vf.getAttribute('data-from-type') === '1')) {
+        var dm = ownDefaultMonths(el.value);
+        vf.value = dm ? String(dm) : '';
+        vf.setAttribute('data-from-type', dm ? '1' : '');
+      }
+    }
   });
 
   window.addEventListener('hashchange', function () {

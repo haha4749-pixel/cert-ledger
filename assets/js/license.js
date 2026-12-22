@@ -21,8 +21,9 @@
     NUDGE_AT: 0.8               // Free usage share at which a calm "close to the limit" note appears (flag on only)
   };
   /* What Pro adds — the same lines as the Pro card on index.html (kept in sync by tests). */
-  /* 0020: Free only counts suppliers and documents; every feature works there, so Pro is sold on room, support and the key. */
-  var PRO_FEATURES = ['Unlimited suppliers and documents', 'Everything in Free, nothing locked', 'Priority email support', 'Licence key for your browsers, no account'];
+  /* 0020: Free only counts suppliers and documents; every feature works there, so Pro is sold on room, support and the key.
+     0039: Free also counts document types of the reader's own (3; the ten standard types do not count). */
+  var PRO_FEATURES = ['Unlimited suppliers, documents and own document types', 'Everything in Free, nothing locked', 'Priority email support', 'Licence key for your browsers, no account'];
   var ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   var PREFIX = 'CLPRO';
   var SALT = 'certledger-pro-v1';

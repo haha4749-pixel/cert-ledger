@@ -36,6 +36,9 @@
           "paid.limits": "{a} suppliers and {b} documents",
           "paid.reached.suppliers": "You have reached the supplier limit.",
           "paid.reached.documents": "You have reached the document limit.",
+    "paid.reached.doctypes": "You have reached the limit of {n} document types of your own.",
+    "paid.dtFree": "It also keeps {n} document types of your own; the ten standard types do not count.",
+    "paid.u.doctypes": "Your document types",
           "paid.raise": "{label} ({price}) removes the supplier and document limits.",
           "paid.kept": "Nothing you have recorded is deleted or locked: existing records stay editable, printable and exportable.",
           "paid.refund": "Refunds within {days} days.",
@@ -76,7 +79,7 @@
           "paid.usedAria": "{label} used",
           "paid.u.suppliers": "Suppliers",
           "paid.u.documents": "Documents",
-          "paid.feat.0": "Unlimited suppliers and documents",
+          "paid.feat.0": "Unlimited suppliers, documents and own document types",
           "paid.feat.1": "Everything in Free, nothing locked",
           "paid.feat.2": "Priority email support",
           "paid.feat.3": "Licence key for your browsers, no account",
@@ -96,7 +99,7 @@
           "paid.ownStart": "Your own workspace: add your first supplier",
           "paid.cleared": "Workspace cleared",
           "faq.pro.qOn": "What does Pro add, and how do I get it?",
-          "faq.pro.aOn": "Free keeps 5 suppliers and 25 documents and holds no feature back: the expiry dashboard, the matrix, audit packs (A4 print and CSV), renewal request drafts, the change log, matrix CSV export and JSON backup and restore all work on Free. Pro removes the supplier and document limits and adds priority email support, for $29/month or $199/year. Checkout gives you a licence key that unlocks Pro in this browser, with no account; everything you recorded on Free stays."
+          "faq.pro.aOn": "Free keeps 5 suppliers and 25 documents, plus 3 document types of your own, and holds no feature back: the expiry dashboard, the matrix, audit packs (A4 print and CSV), renewal request drafts, the change log, matrix CSV export and JSON backup and restore all work on Free. Pro removes these limits and adds priority email support, for $29/month or $199/year. Checkout gives you a licence key that unlocks Pro in this browser, with no account; everything you recorded on Free stays."
       },
       "es": {
           "paid.fixed": "{label} activado en este dispositivo. Se ha dejado fuera el texto que rodeaba la clave.",
@@ -123,6 +126,9 @@
           "paid.limits": "{a} proveedores y {b} documentos",
           "paid.reached.suppliers": "Ha alcanzado el límite de proveedores.",
           "paid.reached.documents": "Ha alcanzado el límite de documentos.",
+    "paid.reached.doctypes": "Ha alcanzado el límite de {n} tipos de documento propios.",
+    "paid.dtFree": "También guarda {n} tipos de documento propios; los diez tipos estándar no cuentan.",
+    "paid.u.doctypes": "Sus tipos de documento",
           "paid.raise": "{label} ({price}) elimina los límites de proveedores y documentos.",
           "paid.kept": "No se borra ni se bloquea nada de lo que ha registrado: los registros existentes se pueden seguir editando, imprimiendo y exportando.",
           "paid.refund": "Reembolso en {days} días.",
@@ -163,7 +169,7 @@
           "paid.usedAria": "{label} usados",
           "paid.u.suppliers": "Proveedores",
           "paid.u.documents": "Documentos",
-          "paid.feat.0": "Proveedores y documentos ilimitados",
+          "paid.feat.0": "Proveedores, documentos y tipos de documento propios ilimitados",
           "paid.feat.1": "Todo lo de Free, nada bloqueado",
           "paid.feat.2": "Soporte prioritario por correo",
           "paid.feat.3": "Clave de licencia para sus navegadores, sin cuenta",
@@ -183,7 +189,7 @@
           "paid.ownStart": "Su propio espacio de trabajo: añada su primer proveedor",
           "paid.cleared": "Espacio de trabajo vaciado",
           "faq.pro.qOn": "¿Qué añade Pro y cómo lo consigo?",
-          "faq.pro.aOn": "Free guarda 5 proveedores y 25 documentos y no reserva ninguna función: el panel de caducidades, la matriz, los paquetes de auditoría (impresión A4 y CSV), los borradores de solicitud de renovación, el registro de cambios, la exportación CSV de la matriz y la copia de seguridad JSON y restauración funcionan en Free. Pro elimina los límites de proveedores y documentos y añade soporte prioritario por correo, por 29 US$ al mes o 199 US$ al año. El pago le da una clave de licencia que activa Pro en este navegador, sin cuenta; todo lo que registró en Free se conserva."
+          "faq.pro.aOn": "Free guarda 5 proveedores y 25 documentos, más 3 tipos de documento propios, y no reserva ninguna función: el panel de caducidades, la matriz, los paquetes de auditoría (impresión A4 y CSV), los borradores de solicitud de renovación, el registro de cambios, la exportación CSV de la matriz y la copia de seguridad JSON y restauración funcionan en Free. Pro elimina estos límites y añade soporte prioritario por correo, por 29 US$ al mes o 199 US$ al año. El pago le da una clave de licencia que activa Pro en este navegador, sin cuenta; todo lo que registró en Free se conserva."
       },
       "fr": {
           "paid.fixed": "{label} activé sur cet appareil. Le texte autour de la clé a été ignoré.",
@@ -210,6 +216,9 @@
           "paid.limits": "{a} fournisseurs et {b} documents",
           "paid.reached.suppliers": "Vous avez atteint la limite de fournisseurs.",
           "paid.reached.documents": "Vous avez atteint la limite de documents.",
+    "paid.reached.doctypes": "Vous avez atteint la limite de {n} types de document personnels.",
+    "paid.dtFree": "Il conserve aussi {n} types de document personnels ; les dix types standard ne comptent pas.",
+    "paid.u.doctypes": "Vos types de document",
           "paid.raise": "{label} ({price}) supprime les limites de fournisseurs et de documents.",
           "paid.kept": "Rien de ce que vous avez enregistré n’est supprimé ni verrouillé : les enregistrements existants restent modifiables, imprimables et exportables.",
           "paid.refund": "Remboursement sous {days} jours.",
@@ -250,7 +259,7 @@
           "paid.usedAria": "{label} utilisés",
           "paid.u.suppliers": "Fournisseurs",
           "paid.u.documents": "Documents",
-          "paid.feat.0": "Fournisseurs et documents illimités",
+          "paid.feat.0": "Fournisseurs, documents et types de document personnels illimités",
           "paid.feat.1": "Tout ce que contient Free, rien de verrouillé",
           "paid.feat.2": "Assistance prioritaire par e-mail",
           "paid.feat.3": "Clé de licence pour vos navigateurs, sans compte",
@@ -270,7 +279,7 @@
           "paid.ownStart": "Votre propre espace de travail : ajoutez votre premier fournisseur",
           "paid.cleared": "Espace de travail vidé",
           "faq.pro.qOn": "Qu’apporte Pro et comment l’obtenir ?",
-          "faq.pro.aOn": "Free conserve 5 fournisseurs et 25 documents et ne réserve aucune fonction : le tableau des échéances, la matrice, les dossiers d’audit (impression A4 et CSV), les brouillons de demande de renouvellement, le journal des modifications, l’export CSV de la matrice et la sauvegarde et restauration JSON fonctionnent sur Free. Pro supprime les limites de fournisseurs et de documents et ajoute une assistance prioritaire par e-mail, pour 29 $ US par mois ou 199 $ US par an. Le paiement vous donne une clé de licence qui active Pro dans ce navigateur, sans compte ; tout ce que vous avez enregistré sur Free est conservé."
+          "faq.pro.aOn": "Free conserve 5 fournisseurs et 25 documents, plus 3 types de document personnels, et ne réserve aucune fonction : le tableau des échéances, la matrice, les dossiers d’audit (impression A4 et CSV), les brouillons de demande de renouvellement, le journal des modifications, l’export CSV de la matrice et la sauvegarde et restauration JSON fonctionnent sur Free. Pro supprime ces limites et ajoute une assistance prioritaire par e-mail, pour 29 $ US par mois ou 199 $ US par an. Le paiement vous donne une clé de licence qui active Pro dans ce navigateur, sans compte ; tout ce que vous avez enregistré sur Free est conservé."
       }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
